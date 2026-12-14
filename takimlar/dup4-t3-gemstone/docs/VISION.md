@@ -53,3 +53,23 @@ Bu, beş sınıflı pilotun operatör denemesidir. Ayrı klasöre 20–50 temsil
     python -m src.vision.runtime kayit.mp4 --config configs/tezgah.json --mode tidl --artifacts artifacts01 --limit 500 --out tidl.jsonl
 
 Sağlayıcı veya model özeti eşleşmezse çalıştırma kesilir. Yalnız sağlayıcı görünmesi hızlandırma kanıtı değildir. Profil, derleyici özeti, sınıf bazlı F1 değişimi, ölçüm hatası, hatalı kapatma sayısı, FPS, P95, tepe RAM ve kesintisiz çalışma süresini kaydedin. CPU fallback raporlanmalıdır. Nihai model değişince yeniden derleyin. Yerel süreler kart sonucu değildir. Kartta çalıştırma ve gerçek kamera doğrulaması henüz yapılmadı.
+
+## V1.3 • Tekrar kontrol ve veri denetimi
+
+GitHub dalındaki güncel kodu kullanın. Drive pilot paketinden model, örnek video ve sentetik veriyi alın. Aşağıdaki komutlar takım klasöründe çalışır.
+
+    python -m training.audit synthetic
+    python -m unittest discover tests -v
+    python -m src.vision.runtime examples/demo.avi --model model/pilot.onnx --events examples/events.jsonl --out deneme.jsonl
+
+Kayıtlı video için sıfırdan başlayan her kareye en fazla bir operatör olayı girilir. Örnek olaylar senaryo girdisidir. Gerçek görüntüden otomatik çıkarılmadı. Belirtilmeyen karelerde OBSERVE, belirtilmeyen bölgelerde UNKNOWN kullanılır. Canlı kamerada önceden yazılmış olaylar kabul edilmez. Oturum kimliği otomatik üretilir. Bir oturumu yeniden oynatmak için --session-id kullanılabilir. Yeni kayıt için eski kimliği kullanmayın.
+
+Birce için examples/recheck.jsonl ilk üç karenin 15 ayrı Observation mesajını içerir. Aynı session_id ve frame_id değerlerini gruplayın. Örnekte B1 için OBSERVE → CHANGE → RECHECK uygulanır. Kalibrasyon yoksa gap_mm null kalır. RECHECK tek başına başarı anlamına gelmez. Canlı operatör olayları ve değişen parçanın kimliği ortak uygulamada bağlanmalıdır.
+
+## 14 Aralık • Geliştirme testi
+
+- 140 eğitim, 20 doğrulama, 40 test görüntüsü. Etiket dosyaları, sınıf ve kutu sınırları geçerli. Aynı piksel dizisi tekrarlanmadı. Benzer sahneler ve fiziksel oturum bağımsızlığı bu kontrolden çıkarılamaz.
+- Sentetik testte mil 39, rulman 33, pul 35, segman 33, kapak 36 doğru kutu. Her sınıfta F1 ve recall 1,00. Güven ve IoU eşikleri 0,50. Gerçek yanlış montaj onayı oranı ölçülmedi.
+- Yapay şeritlerde 0,1 mm/piksel varsayımıyla 4–24 piksel arası 21 açıklık sınandı. Fazladan kenar ve çözünürlük değişiminde ölçüm reddedildi. Ayrı birim testinde 0,8 mm boşluk E02 üretti, değişim sonrası yeni 0,5 mm ölçümü örnek sınırda kabul edildi.
+- Yerel CPU, 10 sentetik video karesi, 50 benzersiz şemaya uygun gözlem. Kısa denemede 50,90 FPS, P95 22,91 ms, işlem tepe belleği 124,02 MiB. Başlangıçta model yükleme süresi hariç. Bunlar O1 performansı değildir.
+- O1 için aynı çalışma çıktısındaki seconds, elapsed_fps, p95_ms ve peak_process_mib alanlarını kaydedin. Gerçek eşikler, yük altında süreklilik, TIDL hızlandırma, yanlış onay ve bağımsız kabul kaptanla ölçülecek.

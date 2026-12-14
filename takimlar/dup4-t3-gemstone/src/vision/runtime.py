@@ -85,6 +85,8 @@ def main():
     p.add_argument('--config',default='configs/vision.json')
     p.add_argument('--limit',type=int,default=120)
     p.add_argument('--out',default='observations.jsonl')
+    p.add_argument('--events',help='Operator JSONL indexed by video frame')
+    p.add_argument('--session-id')
     p.add_argument('--gst',action='store_true')
     a=p.parse_args()
     if a.mode=='compile':
@@ -96,9 +98,14 @@ def main():
         (Path(a.artifacts)/'sha256.txt').write_text(hashlib.sha256(Path(a.model).read_bytes()).hexdigest())
         print(s.end_profiling());return
     cfg=json.loads(Path(a.config).read_text())
+    from .events import read_events
+    import uuid
+    cfg['session_id']=a.session_id or uuid.uuid4().hex
+    events=read_events(a.events,cfg['slots'])
     s=session(a.model,a.mode,a.artifacts)
     still=Path(a.source).suffix.lower() in ['.png','.jpg','.jpeg']
     live=a.source.isdigit() or a.gst
+    if live and a.events:raise ValueError('Use operator annotations on recorded frames only')
     cap=None
     if not still:
         cap=cv.VideoCapture(int(a.source) if a.source.isdigit() else a.source,cv.CAP_GSTREAMER if a.gst else cv.CAP_ANY)
@@ -113,11 +120,18 @@ def main():
             if not ok or img is None:break
             ms=round((time.perf_counter()-start)*1000 if live else cap.get(cv.CAP_PROP_POS_MSEC) if cap else 0)
             dets=detect(s,img)
-            obs=observe(img,dets,cfg,i,ms)
+            event,vis=events.pop(i,('OBSERVE',{}))
+            obs=observe(img,dets,cfg,i,ms,event,vis)
             handle.write(json.dumps(dict(observations=obs,detections=dets))+'\n')
             times.append(1000*(time.perf_counter()-tick))
     if cap:cap.release()
     if not times:raise RuntimeError('no frames')
-    print(dict(frames=len(times),elapsed_fps=len(times)/(time.perf_counter()-start),p95_ms=np.percentile(times,95)))
+    if events:raise ValueError('Unprocessed events: '+str(sorted(events)))
+    import resource,sys
+    elapsed=time.perf_counter()-start
+    rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    print(json.dumps(dict(mode=a.mode,session_id=cfg['session_id'],frames=len(times),
+        seconds=elapsed,elapsed_fps=len(times)/elapsed,p95_ms=float(np.percentile(times,95)),
+        peak_process_mib=rss/(1048576 if sys.platform=='darwin' else 1024))))
     if a.mode=='tidl':print(s.end_profiling())
 if __name__=='__main__':main()

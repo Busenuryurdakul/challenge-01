@@ -1,0 +1,32 @@
+{
+  "train": {
+    "images": 140,
+    "boxes": {
+      "shaft": 130,
+      "bearing": 131,
+      "washer": 130,
+      "circlip": 132,
+      "cover": 115
+    }
+  },
+  "val": {
+    "images": 20,
+    "boxes": {
+      "bearing": 17,
+      "washer": 19,
+      "circlip": 19,
+      "cover": 19,
+      "shaft": 17
+    }
+  },
+  "test": {
+    "images": 40,
+    "boxes": {
+      "shaft": 39,
+      "washer": 35,
+      "circlip": 33,
+      "cover": 36,
+      "bearing": 33
+    }
+  }
+}

@@ -3,8 +3,12 @@ test_contract (test_pipeline.Test.test_contract) ... ok
 test_geometry (test_pipeline.Test.test_geometry) ... ok
 test_scenarios (test_pipeline.Test.test_scenarios) ... ok
 test_unknown (test_pipeline.Test.test_unknown) ... ok
+test_ambiguous (test_recheck.Recheck.test_ambiguous) ... ok
+test_event_isolation (test_recheck.Recheck.test_event_isolation) ... ok
+test_geometry_grid (test_recheck.Recheck.test_geometry_grid) ... ok
+test_recheck (test_recheck.Recheck.test_recheck) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.130s
+Ran 9 tests in 0.124s
 
 OK

@@ -1,0 +1,3 @@
+{"frame_id":0,"event_type":"OBSERVE","visibility":{"B1":"VISIBLE"}}
+{"frame_id":1,"event_type":"CHANGE","visibility":{"B1":"OCCLUDED"}}
+{"frame_id":2,"event_type":"RECHECK","visibility":{"B1":"VISIBLE"}}
