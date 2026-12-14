@@ -16,9 +16,30 @@ from .storage import yaz
 class GorselBaglanti:
     """Tebarek görüntü modülünün yeri. Çıkarım bu sınıfta yoktur."""
 
+    def __init__(self, modul=None):
+        self.modul = modul
+
     def gozlem(self, cerceve):
-        del cerceve
-        raise UygulamaHatasi("gorsel_modul_yok")
+        if self.modul is None or not hasattr(self.modul, "gozlem"):
+            raise UygulamaHatasi("gorsel_modul_yok")
+        from vision.adapter import model_kapisi, uyarla
+
+        if not isinstance(cerceve, dict):
+            raise UygulamaHatasi("cerceve_yok")
+        if "model" in cerceve:
+            model_kapisi(cerceve.get("model"))
+        satirlar = self.modul.gozlem(cerceve)
+        return uyarla(
+            satirlar,
+            decision_point_id=cerceve.get("decision_point_id"),
+            source=cerceve.get("source"),
+            image=cerceve.get("image"),
+            session_id=cerceve.get("session_id"),
+            event_type=cerceve.get("event_type"),
+            timestamp_ms=cerceve.get("timestamp_ms"),
+            frame_id=cerceve.get("frame_id"),
+            kalibrasyon=cerceve.get("calibration"),
+        )
 
 
 class KararBaglanti:
