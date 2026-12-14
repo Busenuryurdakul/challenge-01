@@ -1,0 +1,100 @@
+"""Yerel operatör kaydı. Yalnız 127.0.0.1 ve izinli yollar.
+
+    py -3 src/ui_server.py --kayit kayitlar
+"""
+
+import json
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.error import URLError
+from urllib.parse import unquote, urlparse
+from urllib.request import urlopen
+
+KOK = Path(__file__).resolve().parents[1]
+if str(KOK / "src") not in sys.path:
+    sys.path.insert(0, str(KOK / "src"))
+
+from ui_feed import anlik
+
+
+IZINLI = {
+    "/ui/index.html": (KOK / "ui" / "index.html", "text/html; charset=utf-8"),
+    "/ui/app.js": (KOK / "ui" / "app.js", "text/javascript; charset=utf-8"),
+    "/ui/style.css": (KOK / "ui" / "style.css", "text/css; charset=utf-8"),
+    "/examples/observation.json": (KOK / "examples" / "observation.json", "application/json; charset=utf-8"),
+    "/examples/decision.json": (KOK / "examples" / "decision.json", "application/json; charset=utf-8"),
+    "/examples/recovery.json": (KOK / "examples" / "recovery.json", "application/json; charset=utf-8"),
+    "/examples/verification.json": (KOK / "examples" / "verification.json", "application/json; charset=utf-8"),
+    "/configs/assembly_recipe.json": (KOK / "configs" / "assembly_recipe.json", "application/json; charset=utf-8"),
+}
+
+
+class YerelArayuz(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self.send_error(403)
+            return
+        yol = unquote(urlparse(self.path).path)
+        if ".." in yol or "\\" in yol or "expected.json" in yol:
+            self.send_error(404)
+            return
+        if yol in ("/", "/ui", "/ui/"):
+            self.send_response(302)
+            self.send_header("Location", "/ui/index.html")
+            self.end_headers()
+            return
+        if yol == "/api/durum":
+            govde = json.dumps(
+                anlik(self.server.kayit_koku),
+                ensure_ascii=False,
+            ).encode("utf-8")
+            self._govde(200, "application/json; charset=utf-8", govde)
+            return
+        izin = IZINLI.get(yol)
+        if izin is None or not izin[0].is_file():
+            self.send_error(404)
+            return
+        self._govde(200, izin[1], izin[0].read_bytes())
+
+    def log_message(self, bicim, *args):
+        return
+
+    def _govde(self, kod, tur, govde):
+        self.send_response(kod)
+        self.send_header("Content-Type", tur)
+        self.send_header("Content-Length", str(len(govde)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(govde)
+
+
+def ac_sunucu(kayit_koku, port=8765):
+    sunucu = ThreadingHTTPServer(("127.0.0.1", port), YerelArayuz)
+    sunucu.kayit_koku = Path(kayit_koku)
+    return sunucu
+
+
+def cek(port):
+    try:
+        with urlopen("http://127.0.0.1:{0}/api/durum".format(port), timeout=2) as yanit:
+            return json.loads(yanit.read().decode("utf-8"))
+    except (URLError, TimeoutError, OSError, json.JSONDecodeError):
+        return {"bagli": False, "uyari": "baglanti_kesildi", "cikarim_yapildi": False}
+
+
+def main():
+    kayit = KOK / "kayitlar"
+    port = 8765
+    argumanlar = sys.argv[1:]
+    if "--kayit" in argumanlar:
+        kayit = Path(argumanlar[argumanlar.index("--kayit") + 1])
+    if "--port" in argumanlar:
+        port = int(argumanlar[argumanlar.index("--port") + 1])
+    sunucu = ac_sunucu(kayit, port)
+    print("http://127.0.0.1:{0}/ui/".format(sunucu.server_address[1]))
+    sunucu.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

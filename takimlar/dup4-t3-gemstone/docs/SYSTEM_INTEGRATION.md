@@ -18,4 +18,4 @@ Gözlem ve karar aynı oturum ve aynı karar noktasına bağlanır. Zaman damgas
 
 JSON kayıtları `oturum/karar_noktasi/` altındadır. `expected.json` ve `evaluation_only` rolü bu katmana giremez.
 
-Canlı operatör ekranı ve `degerlendir.sh` bu aşamada bağlanmaz. Micro F1 hesabı değişmez. Resmî `sonuc.json` üretilmez.
+Operatör ekranı `src/ui_server.py` ile yalnız `127.0.0.1` üzerinden bu JSON kayıtlarını okur. `expected.json` sunulmaz. `PLAN_FOUND` uygulanmış düzeltme olarak gösterilmez. Kamera, model ve O1 çıkarımı bu bağlantıda yoktur. `degerlendir.sh` bağlanmaz. Micro F1 hesabı değişmez. Resmî `sonuc.json` üretilmez.

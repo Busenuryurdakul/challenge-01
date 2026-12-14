@@ -5,8 +5,15 @@ var durum = {
   karar: null,
   recovery: null,
   dogrulama: null,
-  recete: null
+  recete: null,
+  kurtarmaNeden: null,
+  dogrulamaNeden: null,
+  canliKaynak: false,
+  eski: false,
+  baglanti: null
 };
+
+var canli = { acik: false, zamanlayici: null };
 
 var PARCA_ADLARI = {
   shaft: "Mil",
@@ -57,15 +64,35 @@ var ORNEKLER = {
 };
 
 document.getElementById("ornek-yukle").addEventListener("click", ornekleriYukle);
+document.getElementById("canli-izle").addEventListener("click", canliDegistir);
 document.getElementById("kayitlari-temizle").addEventListener("click", function () {
-  durum = { gozlem: null, karar: null, recovery: null, dogrulama: null, recete: null };
+  canliDurdur();
+  durum = {
+    gozlem: null,
+    karar: null,
+    recovery: null,
+    dogrulama: null,
+    recete: null,
+    kurtarmaNeden: null,
+    dogrulamaNeden: null,
+    canliKaynak: false,
+    eski: false,
+    baglanti: null
+  };
   notYaz("Kayıtlar ekrandan kaldırıldı.");
   ciz();
 });
 
 Array.prototype.forEach.call(document.querySelectorAll("[data-kaldir]"), function (dugme) {
   dugme.addEventListener("click", function () {
-    durum[dugme.getAttribute("data-kaldir")] = null;
+    var alanAdi = dugme.getAttribute("data-kaldir");
+    durum[alanAdi] = null;
+    if (alanAdi === "recovery") {
+      durum.kurtarmaNeden = null;
+    }
+    if (alanAdi === "dogrulama") {
+      durum.dogrulamaNeden = null;
+    }
     notYaz("Seçilen kayıt ekrandan kaldırıldı. Yeni sonuç üretilmedi.");
     ciz();
   });
@@ -76,6 +103,12 @@ baglaDosya("dosya-karar", "karar");
 baglaDosya("dosya-recovery", "recovery");
 baglaDosya("dosya-dogrulama", "dogrulama");
 baglaDosya("dosya-recete", "recete");
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-ekran]"), function (dugme) {
+  dugme.addEventListener("click", function () {
+    ekranAc(dugme.getAttribute("data-ekran"));
+  });
+});
 
 ciz();
 
@@ -94,6 +127,7 @@ function baglaDosya(kimlik, alan) {
     }
     var okuyucu = new FileReader();
     okuyucu.onload = function () {
+      elleMod();
       try {
         durum[alan] = JSON.parse(okuyucu.result);
         notYaz(dosya.name + " yüklendi.");
@@ -108,6 +142,7 @@ function baglaDosya(kimlik, alan) {
 }
 
 function ornekleriYukle() {
+  elleMod();
   var anahtarlar = Object.keys(ORNEKLER);
   var kalan = anahtarlar.length;
   var hataVar = false;
@@ -151,6 +186,16 @@ function ciz() {
   verifyCiz();
   receteCiz();
   baglantiCiz();
+  ozetCiz();
+}
+
+function ekranAc(ad) {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gorunum]"), function (bolum) {
+    bolum.hidden = bolum.getAttribute("data-gorunum") !== ad;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ekran]"), function (dugme) {
+    dugme.className = "menu-oge" + (dugme.getAttribute("data-ekran") === ad ? " aktif" : "");
+  });
 }
 
 function modCiz() {
@@ -164,6 +209,15 @@ function calismaModu() {
   var kaynak = alan(durum.gozlem, "source");
   var receteRolu = alan(durum.recete, "role");
   var receteDurumu = alan(alan(durum.recete, "verification"), "status");
+  if (durum.canliKaynak) {
+    if (!durum.gozlem && !durum.karar && !durum.recovery && !durum.dogrulama) {
+      return { yazi: "Canlı kayıt yok", sinif: "notr" };
+    }
+    if (kaynak === "camera") {
+      return { yazi: "Kamera kaydı, çıkarım yapılmadı", sinif: "uyari" };
+    }
+    return { yazi: "Temsilî çalışma", sinif: "temsil" };
+  }
   if (!durum.gozlem && !durum.karar && !durum.recovery && !durum.dogrulama) {
     return { yazi: "Kayıt yok", sinif: "notr" };
   }
@@ -210,6 +264,10 @@ function kameraCiz() {
   var kok = document.getElementById("kamera");
   var gozlem = durum.gozlem;
   if (!gozlem) {
+    var kaynakBos = document.getElementById("kamera-kaynak");
+    if (kaynakBos) {
+      kaynakBos.textContent = "";
+    }
     kok.innerHTML = "<p class=\"bos\">Gözlem kaydı yok. Görüntü ve kutu uydurulmadı.</p>";
     return;
   }
@@ -224,9 +282,14 @@ function kameraCiz() {
       return;
     }
     var kutu = parca.bbox;
-    kutuHtml += "<div class=\"kutu\" style=\"left:" + yuzde(kutu[0], genislik) + ";top:" + yuzde(kutu[1], yukseklik) + ";width:" + yuzde(kutu[2], genislik) + ";height:" + yuzde(kutu[3], yukseklik) + "\"><span>" + kacis(parcaAdi(parca)) + "</span></div>";
+    var sinif = kutuSinifi(parca.part_id);
+    kutuHtml += "<div class=\"kutu " + sinif + "\" style=\"left:" + yuzde(kutu[0], genislik) + ";top:" + yuzde(kutu[1], yukseklik) + ";width:" + yuzde(kutu[2], genislik) + ";height:" + yuzde(kutu[3], yukseklik) + "\"><span>" + kacis(parcaAdi(parca)) + "</span></div>";
   });
-  kok.innerHTML = "<p class=\"meta\"><span>Kaynak</span><strong>" + kacis(kaynakYaz(gozlem.source)) + "</strong></p><p class=\"meta\"><span>Olay ve kare</span><strong>" + kacis(degerYaz(gozlem.event_type)) + " · " + kacis(degerYaz(gozlem.frame_id)) + "</strong></p><div class=\"kare\" style=\"aspect-ratio:" + (genislik && yukseklik ? genislik + " / " + yukseklik : "16 / 9") + "\"><p class=\"kare-not\">" + kacis(yol) + " " + kacis(olcu) + "</p>" + kutuHtml + "</div>";
+  var kaynak = document.getElementById("kamera-kaynak");
+  if (kaynak) {
+    kaynak.textContent = kaynakYaz(gozlem.source) + " · " + degerYaz(gozlem.frame_id);
+  }
+  kok.innerHTML = "<div class=\"kare\" style=\"aspect-ratio:" + (genislik && yukseklik ? genislik + " / " + yukseklik : "16 / 9") + "\"><p class=\"kare-not\">" + kacis(yol) + " " + kacis(olcu) + "</p>" + kutuHtml + "</div>";
 }
 
 function parcalarCiz() {
@@ -298,13 +361,13 @@ function planCiz() {
   var plan = durum.recovery;
   var kok = document.getElementById("plan");
   if (!plan) {
-    kok.innerHTML = "<p class=\"cagri\">Recovery mesajı yok. Bu, fiziksel yolun bulunamadığı anlamına gelmez. Arama sınırı Recovery şemasına yazılmaz.</p>";
+    kok.innerHTML = "<p class=\"cagri\">" + kacis(kurtarmaBosMetin()) + "</p>";
     return;
   }
   var durumYazi = planDurumYaz(plan.status);
   var cagri = "";
   if (plan.status === "PLAN_FOUND") {
-    cagri = "<p class=\"cagri\">Plan bulundu. Bu, düzeltmenin uygulandığı anlamına gelmez.</p>";
+    cagri = "<p class=\"cagri\">Plan bulundu. Bu, düzeltmenin uygulandığı anlamına gelmez. Uygulanmadı.</p>";
   } else if (plan.status === "NO_VALID_PLAN") {
     cagri = "<p class=\"cagri hata\">Geçerli plan yok. Bu etiket arama sınırı değildir.</p>";
   } else if (plan.status === "NOT_REQUIRED") {
@@ -339,7 +402,8 @@ function islemlerCiz() {
 function verifyCiz() {
   var kayit = durum.dogrulama;
   if (!kayit) {
-    document.getElementById("verify").innerHTML = "<p class=\"bos\">Doğrulama kaydı yok. Sonuç üretilmedi.</p>";
+    var neden = durum.dogrulamaNeden ? nedenYaz(durum.dogrulamaNeden) : "Doğrulama kaydı yok. Sonuç üretilmedi.";
+    document.getElementById("verify").innerHTML = "<p class=\"bos\">" + kacis(neden) + "</p>";
     return;
   }
   var sonuc = kayit.result;
@@ -390,15 +454,172 @@ function baglantiCiz() {
     ["Kamera dosyası", goruntuYolu ? "yol kayıtta var" : "yok"],
     ["O1 bağlantısı", "kayıt yok"]
   ];
+  if (durum.baglanti === false) {
+    satirlar.push(["Canlı bağlantı", "kesildi"]);
+  } else if (durum.eski) {
+    satirlar.push(["Canlı kayıt", "eski"]);
+  } else if (durum.canliKaynak) {
+    satirlar.push(["Canlı kayıt", "yerel dosya, çıkarım yok"]);
+  }
   document.getElementById("baglanti").innerHTML = "<ul class=\"liste\">" + satirlar.map(function (satir) {
     return "<li>" + kacis(satir[0]) + " · " + kacis(satir[1]) + "</li>";
   }).join("") + "</ul>";
   var ozet = document.getElementById("baglanti-ozet");
+  if (durum.baglanti === false) {
+    ozet.textContent = "Bağlantı kesildi";
+    ozet.className = "rozet hata";
+    return;
+  }
+  if (durum.eski) {
+    ozet.textContent = "Eski kayıt";
+    ozet.className = "rozet uyari";
+    return;
+  }
   var yuklu = [durum.gozlem, durum.karar, durum.recovery, durum.dogrulama].filter(Boolean).length;
-  ozet.textContent = yuklu ? yuklu + "/4 mesaj yüklü · O1 kaydı yok" : "Bağlantı kaydı yok";
+  ozet.className = "rozet notr";
+  ozet.textContent = yuklu ? yuklu + "/4 mesaj yüklü · çıkarım yok" : "Bağlantı kaydı yok";
+}
+
+function ozetCiz() {
+  var kodlar = (durum.karar && durum.karar.error_codes) || [];
+  var rozet = document.getElementById("hata-sayisi");
+  if (rozet) {
+    rozet.hidden = !kodlar.length;
+    rozet.textContent = kodlar.length ? String(kodlar.length) : "";
+  }
+  document.getElementById("kpi").innerHTML = [
+    kpi("Çalışma", calismaModu().yazi),
+    kpi("Hata kodu", durum.karar ? String(kodlar.length) : "kayıt yok"),
+    kpi("Algılanan parça", durum.gozlem ? String((durum.gozlem.parts || []).length) : "kayıt yok"),
+    kpi("Recovery işlemi", durum.recovery && (durum.recovery.operation_count === 0 || durum.recovery.operation_count) ? String(durum.recovery.operation_count) : "kayıt yok")
+  ].join("");
+  uyarilarCiz();
+  oneriCiz();
+  dagilimCiz(kodlar);
+  ilerlemeCiz();
+}
+
+function kpi(etiket, deger) {
+  return "<article class=\"kpi-kart\"><span>" + kacis(etiket) + "</span><strong>" + kacis(deger) + "</strong></article>";
+}
+
+function uyarilarCiz() {
+  var kok = document.getElementById("uyarilar");
+  var bulgular = (durum.karar && durum.karar.findings) || [];
+  if (!durum.karar) {
+    kok.innerHTML = "<p class=\"bos\">Karar kaydı yok. Uyarı uydurulmadı.</p>";
+    return;
+  }
+  if (!bulgular.length) {
+    kok.innerHTML = "<p class=\"bos\">Bu kararda bulgu yok.</p>";
+    return;
+  }
+  kok.innerHTML = "<ul class=\"liste\">" + bulgular.map(function (bulgu) {
+    return "<li><strong>" + kacis(degerYaz(bulgu.error_code)) + "</strong> " + kacis(degerYaz(bulgu.part_id)) + "<br>" + kacis(degerYaz(bulgu.explanation)) + "</li>";
+  }).join("") + "</ul>";
+}
+
+function oneriCiz() {
+  var kok = document.getElementById("oneri");
+  var plan = durum.recovery;
+  if (!plan) {
+    kok.innerHTML = "<p class=\"bos\">" + kacis(kurtarmaBosMetin()) + "</p>";
+    return;
+  }
+  var ilk = (plan.ordered_actions || [])[0];
+  var metin = plan.status === "PLAN_FOUND"
+    ? "Plan bulundu. Uygulanmış düzeltme değildir. Uygulanmadı."
+    : plan.status === "NO_VALID_PLAN"
+      ? "Geçerli plan yok. Bu etiket arama sınırı değildir."
+      : plan.status === "NOT_REQUIRED"
+        ? "Kayıt plan gerekmediğini söylüyor. Montaj tamamlandı demek değildir."
+        : "Plan durumu kayıtta yok.";
+  var adim = ilk
+    ? "<p>" + kacis(eylemYaz(ilk.action)) + " · " + kacis(degerYaz(ilk.part_id || ilk.region_id)) + (ilk.description ? "<br>" + kacis(ilk.description) : "") + "</p>"
+    : "<p class=\"bos\">Sıralı işlem yok.</p>";
+  kok.innerHTML = "<p class=\"cagri\">" + kacis(metin) + "</p>" + adim;
+}
+
+function dagilimCiz(kodlar) {
+  var kok = document.getElementById("dagilim");
+  if (!durum.karar) {
+    kok.innerHTML = "<p class=\"bos\">Hata dağılımı için karar kaydı yok.</p>";
+    return;
+  }
+  if (!kodlar.length) {
+    kok.innerHTML = "<p class=\"bos\">Bu kararda hata kodu yok.</p>";
+    return;
+  }
+  var sayilar = {};
+  ((durum.karar && durum.karar.findings) || []).forEach(function (bulgu) {
+    if (!bulgu.error_code) {
+      return;
+    }
+    sayilar[bulgu.error_code] = (sayilar[bulgu.error_code] || 0) + 1;
+  });
+  var enCok = 0;
+  kodlar.forEach(function (kod) {
+    enCok = Math.max(enCok, sayilar[kod] || 0);
+  });
+  kok.innerHTML = "<p class=\"bos\">Çubuk, bu karardaki bulgu sayısıdır. Ayrı kayıt sayısı yazılmaz.</p>" + kodlar.map(function (kod, sira) {
+    var adet = sayilar[kod] || 0;
+    var genislik = enCok ? (adet / enCok * 100) : 0;
+    var sinif = sira === 1 ? " ikinci" : sira > 1 ? " ucuncu" : "";
+    return "<div class=\"cubuk" + sinif + "\"><span>" + kacis(kod) + "</span><i><b style=\"width:" + genislik + "%\"></b></i><strong>" + adet + "</strong></div>";
+  }).join("");
+}
+
+function ilerlemeCiz() {
+  var kok = document.getElementById("ilerleme");
+  var parcalar = (durum.karar && durum.karar.parts) || [];
+  if (!parcalar.length) {
+    kok.innerHTML = "";
+    return;
+  }
+  var tam = parcalar.filter(function (parca) {
+    return parca.assembly_state === "FULL" && parca.visibility === "VISIBLE";
+  }).length;
+  var cubuklar = parcalar.map(function (parca) {
+    var sinif = parca.assembly_state === "FULL" && parca.visibility === "VISIBLE"
+      ? "dolu"
+      : parca.assembly_state === "PARTIAL"
+        ? "kismi"
+        : "eksik";
+    return "<span class=\"" + sinif + "\" title=\"" + kacis(parcaAdi(parca)) + "\"></span>";
+  }).join("");
+  kok.innerHTML = "<p class=\"bos\">Tam ve görünür parça: " + tam + " / " + parcalar.length + ". UNKNOWN ve örtülü parça tamam sayılmaz.</p><div class=\"adimlar\">" + cubuklar + "</div>";
+}
+
+function kutuSinifi(partId) {
+  var parcalar = (durum.karar && durum.karar.parts) || [];
+  var bulunan = null;
+  parcalar.forEach(function (parca) {
+    if (parca.part_id === partId) {
+      bulunan = parca;
+    }
+  });
+  if (!bulunan) {
+    return "";
+  }
+  if (bulunan.assembly_state === "UNKNOWN" || bulunan.visibility === "OCCLUDED" || bulunan.visibility === "UNKNOWN") {
+    return "belirsiz";
+  }
+  if (bulunan.assembly_state === "FULL") {
+    return "tam";
+  }
+  if (bulunan.assembly_state === "PARTIAL") {
+    return "kismi";
+  }
+  if (bulunan.assembly_state === "MISSING") {
+    return "yok";
+  }
+  return "";
 }
 
 function gercekBasariMi() {
+  if (durum.canliKaynak) {
+    return false;
+  }
   var kaynak = alan(durum.gozlem, "source");
   var recete = durum.recete || {};
   var dogrulama = recete.verification || {};
@@ -505,6 +726,106 @@ function benzersiz(liste) {
   return liste.filter(function (deger, sira) {
     return liste.indexOf(deger) === sira;
   });
+}
+
+function elleMod() {
+  canliDurdur();
+  durum.canliKaynak = false;
+  durum.eski = false;
+  durum.baglanti = null;
+  durum.kurtarmaNeden = null;
+  durum.dogrulamaNeden = null;
+}
+
+function canliDegistir() {
+  if (canli.acik) {
+    canliDurdur();
+    notYaz("Canlı izleme durdu. Elle yükleme duruyor.");
+    ciz();
+    return;
+  }
+  canli.acik = true;
+  document.getElementById("canli-izle").textContent = "Canlı kaydı durdur";
+  canliCek();
+  canli.zamanlayici = setInterval(canliCek, 2000);
+}
+
+function canliDurdur() {
+  canli.acik = false;
+  if (canli.zamanlayici) {
+    clearInterval(canli.zamanlayici);
+    canli.zamanlayici = null;
+  }
+  var dugme = document.getElementById("canli-izle");
+  if (dugme) {
+    dugme.textContent = "Canlı kaydı izle";
+  }
+}
+
+function canliCek() {
+  fetch("/api/durum", { cache: "no-store" })
+    .then(function (yanit) {
+      if (!yanit.ok) {
+        throw new Error("yok");
+      }
+      return yanit.json();
+    })
+    .then(canliUygula)
+    .catch(function () {
+      durum.baglanti = false;
+      notYaz("Bağlantı kesildi. Son başarılı kayıt ekranda duruyor.");
+      ciz();
+    });
+}
+
+function canliUygula(paket) {
+  if (!paket || paket.hata === "kismi_json" || paket.hata === "gercek_cevap_sizintisi") {
+    notYaz("Kısmi veya yasak kayıt okunmadı. Ekrandaki son tutarlı kayıt duruyor.");
+    return;
+  }
+  durum.canliKaynak = true;
+  durum.baglanti = true;
+  durum.eski = paket.eski === true;
+  durum.gozlem = paket.gozlem || null;
+  durum.karar = paket.karar || null;
+  durum.recovery = paket.kurtarma ? paket.kurtarma.mesaj : null;
+  durum.kurtarmaNeden = paket.kurtarma ? paket.kurtarma.neden : null;
+  durum.dogrulama = paket.dogrulama ? paket.dogrulama.mesaj : null;
+  durum.dogrulamaNeden = paket.dogrulama ? paket.dogrulama.neden : null;
+  if (paket.uyari === "oturum_farkli" || paket.uyari === "karar_noktasi_farkli") {
+    notYaz("Oturum veya karar noktası aynı değil. Ekran bunları birleştirmez.");
+  } else if (paket.uyari === "kronoloji") {
+    notYaz("Zaman sırası tutmuyor. Kayıt birleştirilmiş sonuç sayılmaz.");
+  } else if (paket.uyari === "kayit_yok") {
+    notYaz("Canlı kayıt klasöründe mesaj yok.");
+  } else if (paket.eski) {
+    notYaz("Eski kayıt. Yeni kayıt gelmedi.");
+  } else if (paket.temsil) {
+    notYaz("Temsilî çalışma kaydı. Canlı çıkarım yapılmadı.");
+  } else {
+    notYaz("Yerel kayıt güncellendi. Çıkarım yapılmadı.");
+  }
+  ciz();
+}
+
+function kurtarmaBosMetin() {
+  if (durum.kurtarmaNeden) {
+    return "Recovery mesajı yok. Neden: " + nedenYaz(durum.kurtarmaNeden);
+  }
+  return "Recovery mesajı yok. Bu, fiziksel yolun bulunamadığı anlamına gelmez. Arama sınırı Recovery şemasına yazılmaz.";
+}
+
+function nedenYaz(kod) {
+  if (kod === "arama_siniri") {
+    return "arama sınırı. Bu, fiziksel yolun bulunamadığı anlamına gelmez.";
+  }
+  if (kod === "kanit_bekleniyor") {
+    return "yeni kanıt bekleniyor. Plan uygulanmış düzeltme değildir.";
+  }
+  if (kod === "uretim_kapisi") {
+    return "üretim kapısı kapalı.";
+  }
+  return String(kod);
 }
 
 function notYaz(yazi) {
