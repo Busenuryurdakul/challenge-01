@@ -1,0 +1,10 @@
+{
+  "model_sha256": "10adcfe6e0411eebe847f169c5b27ee0db6c4ae8f42f9f827b80ce338b4ee780",
+  "source": "synthetic",
+  "frames": 40,
+  "messages": 80,
+  "boxes_with_simulated_visibility": 175,
+  "providers": [
+    "CPUExecutionProvider"
+  ]
+}
