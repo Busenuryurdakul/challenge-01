@@ -1,0 +1,157 @@
+"""Mesaj akışı. Görüntü ve karar algoritması çağrı noktasında kalır."""
+
+from pathlib import Path
+
+from edge.healthcheck import denetle
+from recovery.mcra import uretim_kapisi_acik
+from recovery.recover import kurtar
+from recovery.verify import dogrula_plani
+
+from .contracts import mesaj_dogrula
+from .init import UygulamaHatasi
+from .session import Oturum
+from .storage import yaz
+
+
+class GorselBaglanti:
+    """Tebarek görüntü modülünün yeri. Çıkarım bu sınıfta yoktur."""
+
+    def gozlem(self, cerceve):
+        del cerceve
+        raise UygulamaHatasi("gorsel_modul_yok")
+
+
+class KararBaglanti:
+    """Birce karar motorunun yeri. DAMA ve ADG bu sınıfta yoktur."""
+
+    def karar(self, gozlem):
+        del gozlem
+        raise UygulamaHatasi("karar_motoru_yok")
+
+
+class Hatti:
+    def __init__(self, mod, recete, kayit_koku, gorsel=None, karar_motoru=None):
+        if mod not in ("representative", "production"):
+            raise UygulamaHatasi("mod_gecersiz")
+        self.mod = mod
+        self.recete = recete
+        self.kayit_koku = Path(kayit_koku)
+        self.gorsel = gorsel
+        self.karar_motoru = karar_motoru
+        self.oturum = Oturum()
+
+    def isle(self, gozlem, karar, yeni_gozlemler=None, yeni_karar=None, dugum_siniri=None):
+        if self.mod == "production":
+            return self._gercek_dur()
+        if not isinstance(self.recete, dict) or self.recete.get("role") != "representative":
+            return _dur(["recete_uygunsuz"])
+        mesaj_dogrula("observation", gozlem)
+        mesaj_dogrula("decision", karar)
+        self.oturum.ekle(gozlem, "observation")
+        self.oturum.ekle(karar, "decision")
+        if gozlem["session_id"] != karar["session_id"]:
+            raise UygulamaHatasi("oturum_farkli")
+        if gozlem["decision_point_id"] != karar["decision_point_id"]:
+            raise UygulamaHatasi("karar_noktasi_farkli")
+        sonuc = kurtar(
+            self.recete,
+            karar,
+            ortam="test",
+            dugum_siniri=dugum_siniri,
+        )
+        dogrulama = _dogrulama(self.recete, sonuc, gozlem, karar, yeni_gozlemler, yeni_karar, self.oturum)
+        kayit = _paket(gozlem, karar, sonuc, dogrulama, temsil=True)
+        self._sakla(kayit)
+        return kayit
+
+    def _gercek_dur(self):
+        nedenler = []
+        if not uretim_kapisi_acik(self.recete):
+            nedenler.append("recete_dogrulanmadi")
+        saglik = denetle()
+        model = (saglik.get("model") or {}).get("durum")
+        if model != "OKUNDU":
+            nedenler.append("model_yok")
+        kamera = saglik.get("kamera") or {}
+        if kamera.get("gstreamer_acildi") is not True:
+            nedenler.append("kamera_yok")
+        if self.gorsel is None:
+            nedenler.append("gorsel_modul_yok")
+        if self.karar_motoru is None:
+            nedenler.append("karar_motoru_yok")
+        return {
+            "durdu": True,
+            "nedenler": nedenler,
+            "gozlem": None,
+            "karar": None,
+            "kurtarma": None,
+            "dogrulama": None,
+            "o1": saglik,
+            "temsil": False,
+            "cikarim_yapildi": False,
+        }
+
+    def _sakla(self, kayit):
+        oturum = kayit["gozlem"]["session_id"]
+        nokta = kayit["gozlem"]["decision_point_id"]
+        yaz(self.kayit_koku, oturum, nokta, "observation.json", kayit["gozlem"])
+        yaz(self.kayit_koku, oturum, nokta, "decision.json", kayit["karar"])
+        yaz(self.kayit_koku, oturum, nokta, "recovery_durum.json", kayit["kurtarma"])
+        yaz(self.kayit_koku, oturum, nokta, "verification_durum.json", kayit["dogrulama"])
+
+
+def _dogrulama(recete, sonuc, gozlem, karar, yeni_gozlemler, yeni_karar, oturum):
+    if sonuc.mesaj is None:
+        return {"mesaj": None, "neden": sonuc.neden, "uygulandi": False}
+    if sonuc.mesaj.get("status") != "PLAN_FOUND":
+        return {"mesaj": None, "neden": sonuc.neden, "uygulandi": False}
+    if not yeni_gozlemler or yeni_karar is None:
+        return {"mesaj": None, "neden": "kanit_bekleniyor", "uygulandi": False}
+    for kayit in yeni_gozlemler:
+        mesaj_dogrula("observation", kayit)
+        if kayit["timestamp_ms"] <= karar["timestamp_ms"]:
+            raise UygulamaHatasi("kronoloji")
+        oturum.ekle(kayit, "observation")
+    mesaj_dogrula("decision", yeni_karar)
+    if yeni_karar["timestamp_ms"] <= karar["timestamp_ms"]:
+        raise UygulamaHatasi("kronoloji")
+    oturum.ekle(yeni_karar, "decision")
+    dogrulama = dogrula_plani(recete, sonuc.mesaj, [gozlem, *yeni_gozlemler], yeni_karar, ortam="test")
+    return {
+        "mesaj": dogrulama.mesaj,
+        "neden": dogrulama.neden,
+        "uygulandi": False,
+        "gercek_basari": dogrulama.gercek_basari,
+    }
+
+
+def _paket(gozlem, karar, sonuc, dogrulama, temsil):
+    return {
+        "durdu": False,
+        "nedenler": [],
+        "gozlem": gozlem,
+        "karar": karar,
+        "kurtarma": {
+            "mesaj": sonuc.mesaj,
+            "neden": sonuc.neden,
+            "arama_durumu": sonuc.arama_durumu,
+            "cozum_yok": sonuc.cozum_yok,
+            "uygulandi": False,
+        },
+        "dogrulama": dogrulama,
+        "temsil": temsil,
+        "cikarim_yapildi": False,
+    }
+
+
+def _dur(nedenler):
+    return {
+        "durdu": True,
+        "nedenler": nedenler,
+        "gozlem": None,
+        "karar": None,
+        "kurtarma": None,
+        "dogrulama": None,
+        "temsil": True,
+        "cikarim_yapildi": False,
+    }
