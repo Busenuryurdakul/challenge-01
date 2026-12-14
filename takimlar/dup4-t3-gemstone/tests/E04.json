@@ -1,0 +1,53 @@
+{
+  "inputs": [
+    [
+      [
+        {
+          "session_id": "A",
+          "frame_id": 0,
+          "timestamp_ms": 0,
+          "part_id": "W1",
+          "visibility": "OCCLUDED",
+          "bbox": null,
+          "confidence": 0,
+          "gap_mm": null,
+          "event_type": "CLOSE",
+          "evidence_id": "A-0-W1"
+        }
+      ],
+      null,
+      []
+    ]
+  ],
+  "output": [
+    {
+      "error_codes": [
+        "E04"
+      ],
+      "findings": [
+        {
+          "code": "E04",
+          "part_id": "B1",
+          "point": "Rulman yuvası",
+          "reason": "Kapatma için geçerli doğrulama kanıtı yok."
+        },
+        {
+          "code": "E04",
+          "part_id": "C1",
+          "point": "Segman kanalı",
+          "reason": "Kapatma için geçerli doğrulama kanıtı yok."
+        },
+        {
+          "code": "E04",
+          "part_id": "W1",
+          "point": "Mil omzu",
+          "reason": "Kapatma için geçerli doğrulama kanıtı yok."
+        }
+      ],
+      "inspect": [
+        "W1"
+      ],
+      "evidence": []
+    }
+  ]
+}

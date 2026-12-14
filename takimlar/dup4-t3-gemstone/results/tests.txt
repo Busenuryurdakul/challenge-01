@@ -1,0 +1,10 @@
+test_alternatives (test_pipeline.Test.test_alternatives) ... ok
+test_contract (test_pipeline.Test.test_contract) ... ok
+test_geometry (test_pipeline.Test.test_geometry) ... ok
+test_scenarios (test_pipeline.Test.test_scenarios) ... ok
+test_unknown (test_pipeline.Test.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.130s
+
+OK

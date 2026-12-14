@@ -1,0 +1,46 @@
+{
+  "inputs": [
+    [
+      [
+        {
+          "session_id": "A",
+          "frame_id": 0,
+          "timestamp_ms": 0,
+          "part_id": "C1",
+          "visibility": "VISIBLE",
+          "bbox": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "confidence": 0.92,
+          "gap_mm": null,
+          "event_type": "INSTALL",
+          "evidence_id": "A-0-C1"
+        }
+      ],
+      "C1",
+      []
+    ]
+  ],
+  "output": [
+    {
+      "error_codes": [
+        "E03"
+      ],
+      "findings": [
+        {
+          "code": "E03",
+          "part_id": "C1",
+          "point": "Segman kanalı",
+          "reason": "B1 ön koşulu doğrulanmadan takma girişimi."
+        }
+      ],
+      "inspect": [],
+      "evidence": [
+        "C1"
+      ]
+    }
+  ]
+}

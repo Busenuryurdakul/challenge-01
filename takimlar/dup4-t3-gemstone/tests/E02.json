@@ -1,0 +1,44 @@
+{
+  "inputs": [
+    [
+      [
+        {
+          "session_id": "A",
+          "frame_id": 0,
+          "timestamp_ms": 0,
+          "part_id": "B1",
+          "visibility": "VISIBLE",
+          "bbox": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "confidence": 0.92,
+          "gap_mm": 0.8,
+          "event_type": "OBSERVE",
+          "evidence_id": "A-0-B1"
+        }
+      ],
+      null,
+      []
+    ]
+  ],
+  "output": [
+    {
+      "error_codes": [
+        "E02"
+      ],
+      "findings": [
+        {
+          "code": "E02",
+          "part_id": "B1",
+          "point": "Rulman yuvası",
+          "reason": "Boşluk 0.8 mm, izin verilen 0.5 mm."
+        }
+      ],
+      "inspect": [],
+      "evidence": []
+    }
+  ]
+}

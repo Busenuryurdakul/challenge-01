@@ -1,0 +1,29 @@
+{
+  "clean": {
+    "n": 176,
+    "yolo_tp": 176,
+    "yolo_fp": 0,
+    "yolo_fn": 0,
+    "yolo_recall": 1.0,
+    "mobile_correct": 176,
+    "mobile_accuracy": 1.0
+  },
+  "blur": {
+    "n": 176,
+    "yolo_tp": 61,
+    "yolo_fp": 2,
+    "yolo_fn": 115,
+    "yolo_recall": 0.3465909090909091,
+    "mobile_correct": 99,
+    "mobile_accuracy": 0.5625
+  },
+  "occlusion": {
+    "n": 176,
+    "yolo_tp": 144,
+    "yolo_fp": 9,
+    "yolo_fn": 32,
+    "yolo_recall": 0.8181818181818182,
+    "mobile_correct": 153,
+    "mobile_accuracy": 0.8693181818181818
+  }
+}

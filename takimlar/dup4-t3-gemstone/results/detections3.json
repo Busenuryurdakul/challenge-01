@@ -1,0 +1,77 @@
+[
+  {
+    "name": "shaft",
+    "bbox": [
+      9,
+      25,
+      93,
+      85
+    ],
+    "center": [
+      51.0,
+      55.0
+    ],
+    "axis_deg": 149.06,
+    "confidence": 0.9976423978805542
+  },
+  {
+    "name": "bearing",
+    "bbox": [
+      122,
+      121,
+      197,
+      197
+    ],
+    "center": [
+      159.5,
+      159.0
+    ],
+    "axis_deg": null,
+    "confidence": 0.9981979131698608
+  },
+  {
+    "name": "washer",
+    "bbox": [
+      231,
+      128,
+      296,
+      194
+    ],
+    "center": [
+      263.5,
+      161.0
+    ],
+    "axis_deg": null,
+    "confidence": 0.9983986616134644
+  },
+  {
+    "name": "circlip",
+    "bbox": [
+      15,
+      228,
+      87,
+      303
+    ],
+    "center": [
+      51.0,
+      265.5
+    ],
+    "axis_deg": null,
+    "confidence": 0.9787269830703735
+  },
+  {
+    "name": "cover",
+    "bbox": [
+      16,
+      121,
+      90,
+      194
+    ],
+    "center": [
+      53.0,
+      157.5
+    ],
+    "axis_deg": null,
+    "confidence": 0.9959723949432373
+  }
+]

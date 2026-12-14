@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    [
+      [
+        {
+          "session_id": "A",
+          "frame_id": 0,
+          "timestamp_ms": 0,
+          "part_id": "W1",
+          "visibility": "VISIBLE",
+          "bbox": null,
+          "confidence": 0,
+          "gap_mm": null,
+          "event_type": "OBSERVE",
+          "evidence_id": "A-0-W1"
+        }
+      ],
+      null,
+      [
+        "W1"
+      ]
+    ]
+  ],
+  "output": [
+    {
+      "error_codes": [
+        "E01"
+      ],
+      "findings": [
+        {
+          "code": "E01",
+          "part_id": "W1",
+          "point": "Mil omzu",
+          "reason": "Görünür bağlantı noktasında yokluk ayrıca doğrulandı."
+        }
+      ],
+      "inspect": [],
+      "evidence": []
+    }
+  ]
+}

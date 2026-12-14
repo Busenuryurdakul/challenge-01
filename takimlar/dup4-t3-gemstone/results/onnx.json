@@ -1,0 +1,34 @@
+{
+  "errors": [
+    0.0003509521484375,
+    0.0003662109375,
+    0.000823974609375,
+    0.000579833984375,
+    0.000396728515625
+  ],
+  "operators": [
+    "Add",
+    "Concat",
+    "Constant",
+    "Conv",
+    "Div",
+    "Gather",
+    "MatMul",
+    "MaxPool",
+    "Mul",
+    "Reshape",
+    "Resize",
+    "Shape",
+    "Sigmoid",
+    "Slice",
+    "Softmax",
+    "Split",
+    "Sub",
+    "Transpose"
+  ],
+  "shape": [
+    1,
+    9,
+    2100
+  ]
+}

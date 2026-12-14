@@ -1,0 +1,17 @@
+{
+  "session_id": "demo",
+  "frame_id": 0,
+  "timestamp_ms": 0,
+  "part_id": "S1",
+  "bbox": [
+    135,
+    236,
+    185,
+    293
+  ],
+  "confidence": 0.9784754514694214,
+  "visibility": "UNKNOWN",
+  "gap_mm": null,
+  "evidence_id": "demo-0-S1",
+  "event_type": "OBSERVE"
+}
