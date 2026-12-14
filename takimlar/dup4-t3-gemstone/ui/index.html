@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUP4 Operatör</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <div>
+      <p class="marka">DUP4 · T3 Gemstone</p>
+      <h1>Operatör ekranı</h1>
+    </div>
+    <div class="ust-durum">
+      <p id="mod" class="rozet temsil">Kayıt yok</p>
+      <p id="baglanti-ozet" class="rozet notr">Bağlantı kaydı yok</p>
+    </div>
+  </header>
+
+  <section class="uyari" id="uyari">
+    Bu ekran yeni karar, plan veya doğrulama üretmez. Yalnız yüklenen kayıtları gösterir.
+  </section>
+
+  <section class="araclar">
+    <button type="button" id="ornek-yukle">Temsilî örnekleri yükle</button>
+    <button type="button" id="kayitlari-temizle">Kayıtları temizle</button>
+    <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+    <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+    <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+    <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+    <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+  </section>
+
+  <section class="araclar ikinci" aria-label="Eksik veri görünümü">
+    <button type="button" data-kaldir="gozlem">Gözlemi kaldır</button>
+    <button type="button" data-kaldir="karar">Kararı kaldır</button>
+    <button type="button" data-kaldir="recovery">Recovery kaydını kaldır</button>
+    <button type="button" data-kaldir="dogrulama">Doğrulama kaydını kaldır</button>
+  </section>
+
+  <p id="yukleme-notu" class="not"></p>
+
+  <main>
+    <section class="kart genis" id="panel-oturum">
+      <h2>Oturum ve karar noktası</h2>
+      <div id="oturum"></div>
+    </section>
+
+    <section class="kart kamera" id="panel-kamera">
+      <h2>Kamera görüntüsü</h2>
+      <div id="kamera"></div>
+    </section>
+
+    <section class="kart" id="panel-parcalar">
+      <h2>Algılanan parçalar</h2>
+      <div id="parcalar"></div>
+    </section>
+
+    <section class="kart" id="panel-durumlar">
+      <h2>Montaj durumları</h2>
+      <div id="durumlar"></div>
+    </section>
+
+    <section class="kart" id="panel-predict">
+      <h2>Predict risk</h2>
+      <div id="predict"></div>
+    </section>
+
+    <section class="kart" id="panel-detect">
+      <h2>Detect</h2>
+      <div id="detect"></div>
+    </section>
+
+    <section class="kart" id="panel-plan">
+      <h2>MCRA düzeltme planı</h2>
+      <div id="plan"></div>
+    </section>
+
+    <section class="kart" id="panel-islemler">
+      <h2>Sıralı Recovery işlemleri</h2>
+      <div id="islemler"></div>
+    </section>
+
+    <section class="kart" id="panel-verify">
+      <h2>Verify</h2>
+      <div id="verify"></div>
+    </section>
+
+    <section class="kart" id="panel-recete">
+      <h2>Reçete doğrulama</h2>
+      <div id="recete"></div>
+    </section>
+
+    <section class="kart" id="panel-baglanti">
+      <h2>Sistem bağlantısı</h2>
+      <div id="baglanti"></div>
+    </section>
+  </main>
+
+  <footer>
+    Micro F1 bu ekranda hesaplanmaz. Temsilî kayıt yarışma skoru değildir.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

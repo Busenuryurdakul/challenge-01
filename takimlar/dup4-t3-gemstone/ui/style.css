@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light;
+  --zemin: #f3f1ec;
+  --kagit: #fffcf8;
+  --murekkep: #172033;
+  --soluk: #5e6a78;
+  --cizgi: #d7d1c7;
+  --baslik: #101a2b;
+  --celik: #1d4e63;
+  --uyari: #8a4b12;
+  --uyari-zemin: #f8efe4;
+  --hata: #7d2e2e;
+  --hata-zemin: #f8ecec;
+  --olumlu: #1d5a45;
+  --olumlu-zemin: #e7f2ed;
+  --notr-zemin: #eef2f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  color: var(--murekkep);
+  background: var(--zemin);
+  line-height: 1.45;
+}
+
+.ust {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.25rem 1.5rem;
+  background: var(--baslik);
+  color: #f7f4ee;
+}
+
+.marka {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #c8b89a;
+}
+
+h1, h2 { font-weight: 600; }
+
+h1 { margin: 0.15rem 0 0; font-size: 1.6rem; }
+
+h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+
+.ust-durum { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+
+.rozet, .cip {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+.rozet.temsil, .cip.uyari { background: var(--uyari-zemin); color: var(--uyari); }
+.rozet.notr, .cip.notr { background: var(--notr-zemin); color: var(--murekkep); }
+.rozet.hata, .cip.hata { background: var(--hata-zemin); color: var(--hata); }
+.rozet.olumlu, .cip.olumlu { background: var(--olumlu-zemin); color: var(--olumlu); }
+
+.uyari, .not {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--uyari-zemin);
+  color: var(--uyari);
+}
+
+.not { background: transparent; color: var(--soluk); min-height: 1.2rem; }
+
+.araclar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem 0;
+}
+
+.araclar.ikinci { padding-top: 0.5rem; }
+
+button, .dosya {
+  border: 1px solid var(--cizgi);
+  background: var(--kagit);
+  color: var(--murekkep);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover, .dosya:hover { border-color: var(--celik); }
+
+.dosya { display: grid; gap: 0.15rem; }
+.dosya input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.dosya span { color: var(--soluk); font-size: 0.78rem; }
+
+main {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.9rem;
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+
+.kart {
+  background: var(--kagit);
+  border: 1px solid var(--cizgi);
+  border-radius: 10px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.kart.genis, .kart.kamera { grid-column: 1 / -1; }
+
+.bos { margin: 0; color: var(--soluk); }
+
+.tablo, .liste { width: 100%; border-collapse: collapse; }
+
+.tablo th, .tablo td, .liste li {
+  text-align: left;
+  padding: 0.4rem 0.3rem;
+  border-bottom: 1px solid var(--cizgi);
+  vertical-align: top;
+}
+
+.liste { margin: 0; padding: 0; list-style: none; }
+
+.meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin: 0 0 0.75rem; }
+.meta div { min-width: 8rem; }
+.meta span { display: block; color: var(--soluk); font-size: 0.78rem; }
+
+.kare {
+  position: relative;
+  width: min(100%, 720px);
+  background: #1a2433;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.kare-not {
+  position: absolute;
+  z-index: 1;
+  left: 0.75rem;
+  top: 0.75rem;
+  margin: 0;
+  color: #f4efe6;
+  background: rgba(16, 26, 43, 0.72);
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  max-width: 80%;
+}
+
+.kutu {
+  position: absolute;
+  border: 2px solid #e2c48a;
+  color: #f8f1e4;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.kutu span {
+  display: inline-block;
+  background: rgba(16, 26, 43, 0.8);
+  padding: 0 0.2rem;
+}
+
+.cagri {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: var(--uyari-zemin);
+  color: var(--uyari);
+}
+
+.cagri.hata { background: var(--hata-zemin); color: var(--hata); }
+.cagri.olumlu { background: var(--olumlu-zemin); color: var(--olumlu); }
+
+footer {
+  padding: 0 1.5rem 1.5rem;
+  color: var(--soluk);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .ust { flex-direction: column; align-items: flex-start; }
+  main { grid-template-columns: 1fr; padding-left: 0.75rem; padding-right: 0.75rem; }
+  .ust, .uyari, .araclar, footer { padding-left: 0.75rem; padding-right: 0.75rem; }
+  h1 { font-size: 1.35rem; }
+}
