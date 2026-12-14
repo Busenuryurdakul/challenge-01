@@ -1,0 +1,22 @@
+{
+  "o1_uzerinde": false,
+  "tidl_dogrulandi": false,
+  "metrik": null,
+  "izler": {
+    "env_dosyasi": false,
+    "edgeai_overlay": false,
+    "ubuntu_22_04": false,
+    "sdk_11_izi": false,
+    "makine_aarch64": false
+  },
+  "eksikler": [
+    "env_dosyasi",
+    "edgeai_overlay",
+    "ubuntu_22_04",
+    "sdk_11_izi",
+    "makine_aarch64",
+    "tidl_saglayici_calistirilmadi",
+    "kamera_kaydi_yok"
+  ],
+  "canli_kok": false
+}

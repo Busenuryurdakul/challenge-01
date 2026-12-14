@@ -1,0 +1,6 @@
+{
+  "model/robust.onnx": "1192a0f83cb42efe4c214310c7bb1c6efff5ddb649502fe3874dc32909de64b6",
+  "model/robust.pt": "a6980fbfe161da7cc2415705d39ffff33f23b62273b8aed095e04b9b13a045ac",
+  "pilot.onnx": "3972b560167a05ef47b9ffa56191d9ceb1aa705fe787db13795b3510b55c14c0",
+  "pilot.pt": "bcb4cad226352265f072b94de9f482c412a8032e70d445f00dd96cce77ccd213"
+}
