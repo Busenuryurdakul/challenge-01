@@ -40,7 +40,7 @@ Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyas�
 - Karar motoru bağlı değildir. Üretim çağrısı `karar_motoru_yok` ile durur.
 - V1.3 ONNX bu depoda yoktur. TIDL derlemesi ve kart oturumu yoktur.
 - Üretim reçetesi doğrulanmamıştır. E02 toleransı null'dur.
-- Bağımsız fiziksel oturum yoktur. Micro F1, FPS, P95 ve RAM ölçülmemiştir.
+- Bağımsız fiziksel oturum yoktur. Micro F1, FPS, P95 ve RAM ölçülmemiştir. Yerel süre satırı `o1_olcumu: false` taşır ve kart sonucu değildir.
 - Demo videosu ve başvuru formu teslim edilmemiştir.
 - Ultralytics ağırlıklarının AGPL-3.0 koşulları takımın MIT metniyle çözülmemiştir.
 - Çalışma ağacında izlenmeyen eski deneme ve kaydedilmemiş dosyalar vardır. Teslim commit'ine alınmazlar.

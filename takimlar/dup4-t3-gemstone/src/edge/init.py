@@ -17,6 +17,26 @@ def takim_koku():
     return Path(__file__).resolve().parents[2]
 
 
+def guvenli_yol(ham, kok=None):
+    """Göreli yolu takım köküne bağlar. Kökün dışına çıkan göreli yolu reddeder."""
+    if isinstance(ham, Path):
+        ham = str(ham)
+    if not isinstance(ham, str) or not ham or "\x00" in ham:
+        raise ErisimHatasi("model_erisilemedi")
+    kok = takim_koku() if kok is None else Path(kok)
+    try:
+        kok = kok.resolve()
+        aday = Path(ham)
+        if aday.is_absolute():
+            return aday
+        hedef = (kok / aday).resolve()
+    except OSError as exc:
+        raise ErisimHatasi("model_erisilemedi") from exc
+    if hedef != kok and kok not in hedef.parents:
+        raise ErisimHatasi("model_erisilemedi")
+    return hedef
+
+
 def ayar_yukle(yol=None):
     if yol is None:
         yol = takim_koku() / "configs" / "edge_config.json"

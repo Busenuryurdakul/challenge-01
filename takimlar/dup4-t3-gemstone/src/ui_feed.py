@@ -7,12 +7,13 @@ from pathlib import Path
 from core.contracts import sizinti_var
 
 
-KAYIT_ADLARI = (
+MESAJ_ADLARI = (
     "observation.json",
     "decision.json",
     "recovery_durum.json",
     "verification_durum.json",
 )
+KAYIT_ADLARI = MESAJ_ADLARI + ("kayit_turu.json",)
 
 
 def anlik(kayit_koku, simdi=None, eski_saniye=120):
@@ -38,10 +39,12 @@ def anlik(kayit_koku, simdi=None, eski_saniye=120):
     kurtarma = _sarmal(dosyalar.get("recovery_durum.json"))
     dogrulama = _sarmal(dosyalar.get("verification_durum.json"))
     uyari = _tutarlilik(gozlem, karar, kurtarma, dogrulama)
+    temsil = _temsil(dosyalar.get("kayit_turu.json"), gozlem)
     return {
         "bagli": True,
         "cikarim_yapildi": False,
-        "temsil": bool(gozlem) and gozlem.get("source") == "representative",
+        "temsil": temsil,
+        "uretim": False,
         "eski": damga is not None and (simdi - damga) > eski_saniye,
         "tutarli": uyari is None,
         "uyari": uyari,
@@ -61,6 +64,7 @@ def _bos():
         "bagli": True,
         "cikarim_yapildi": False,
         "temsil": False,
+        "uretim": False,
         "eski": False,
         "tutarli": True,
         "uyari": None,
@@ -95,7 +99,7 @@ def _son_klasor(kok):
 
 def _damga(klasor):
     zamanlar = []
-    for ad in KAYIT_ADLARI:
+    for ad in MESAJ_ADLARI:
         yol = klasor / ad
         if yol.is_file():
             zamanlar.append(yol.stat().st_mtime)
@@ -125,6 +129,12 @@ def _oku(klasor):
 class _Okuma(Exception):
     def __init__(self, kod):
         self.kod = kod
+
+
+def _temsil(tur, gozlem):
+    if isinstance(tur, dict) and tur.get("temsil") is True:
+        return True
+    return isinstance(gozlem, dict) and gozlem.get("source") == "representative"
 
 
 def _sarmal(kayit):

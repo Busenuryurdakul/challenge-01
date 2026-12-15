@@ -9,6 +9,8 @@ var durum = {
   kurtarmaNeden: null,
   dogrulamaNeden: null,
   canliKaynak: false,
+  temsil: false,
+  uretim: false,
   eski: false,
   baglanti: null
 };
@@ -206,6 +208,9 @@ function modCiz() {
 }
 
 function calismaModu() {
+  if (durum.temsil) {
+    return { yazi: "Temsilî çalışma", sinif: "temsil" };
+  }
   var kaynak = alan(durum.gozlem, "source");
   var receteRolu = alan(durum.recete, "role");
   var receteDurumu = alan(alan(durum.recete, "verification"), "status");
@@ -731,6 +736,8 @@ function benzersiz(liste) {
 function elleMod() {
   canliDurdur();
   durum.canliKaynak = false;
+  durum.temsil = false;
+  durum.uretim = false;
   durum.eski = false;
   durum.baglanti = null;
   durum.kurtarmaNeden = null;
@@ -784,6 +791,8 @@ function canliUygula(paket) {
     return;
   }
   durum.canliKaynak = true;
+  durum.temsil = paket.temsil === true;
+  durum.uretim = false;
   durum.baglanti = true;
   durum.eski = paket.eski === true;
   durum.gozlem = paket.gozlem || null;

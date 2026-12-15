@@ -98,6 +98,17 @@ def main():
     p.add_argument('--session-id')
     p.add_argument('--gst',action='store_true')
     a=p.parse_args()
+    import sys
+    kok=Path(__file__).resolve().parents[2]
+    src=str(kok/'src')
+    if src not in sys.path:sys.path.insert(0,src)
+    from edge.init import ErisimHatasi, guvenli_yol
+    from vision.yerel_olcum import yerel_ozet
+    try:
+        a.model=str(guvenli_yol(a.model))
+        a.config=str(guvenli_yol(a.config))
+    except ErisimHatasi as exc:
+        raise ValueError(exc.kod) from exc
     if a.mode=='compile':
         imgs=sorted(f for f in Path(a.source).rglob('*') if f.suffix.lower() in ('.png','.jpg','.jpeg'))[:50]
         if len(imgs)<20: raise ValueError('Provide >=20 representative train images')
@@ -139,8 +150,8 @@ def main():
     import resource,sys
     elapsed=time.perf_counter()-start
     rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    print(json.dumps(dict(mode=a.mode,session_id=cfg['session_id'],frames=len(times),
+    print(json.dumps(yerel_ozet(dict(mode=a.mode,session_id=cfg['session_id'],frames=len(times),
         seconds=elapsed,elapsed_fps=len(times)/elapsed,p95_ms=float(np.percentile(times,95)),
-        peak_process_mib=rss/(1048576 if sys.platform=='darwin' else 1024))))
+        peak_process_mib=rss/(1048576 if sys.platform=='darwin' else 1024),o1_olcumu=False,olcum_yeri='yerel'))))
     if a.mode=='tidl':print(s.end_profiling())
 if __name__=='__main__':main()

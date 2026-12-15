@@ -41,10 +41,10 @@ def _bos():
 def _oku():
     try:
         import onnxruntime as ort
-    except Exception as exc:
+    except ImportError as exc:
         raise ErisimHatasi("onnxruntime_yok") from exc
     try:
         saglayicilar = list(ort.get_available_providers())
-    except Exception as exc:
+    except (OSError, RuntimeError, TypeError, AttributeError) as exc:
         raise ErisimHatasi("saglayici_okunamadi") from exc
     return {"surum": getattr(ort, "__version__", None), "saglayicilar": saglayicilar}

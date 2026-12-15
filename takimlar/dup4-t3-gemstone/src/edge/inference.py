@@ -1,8 +1,6 @@
 """Model kapısı ve çevrimdışı çıkarım reddi. Oturum çalıştırılmaz."""
 
-from pathlib import Path
-
-from .init import ErisimHatasi
+from .init import ErisimHatasi, guvenli_yol
 
 
 BEKLENEN = (320, 320)
@@ -35,7 +33,7 @@ def model_denetimi(ayar, oku=None):
     if yol is None:
         return bos
     try:
-        dosya = Path(yol)
+        dosya = guvenli_yol(yol)
         var = dosya.is_file()
     except OSError as exc:
         raise ErisimHatasi("model_erisilemedi") from exc
@@ -53,7 +51,7 @@ def cikarim_iste(model_yolu, kart_uzerinde):
     if model_yolu is None:
         raise ErisimHatasi("model_yok")
     try:
-        var = Path(model_yolu).is_file()
+        var = guvenli_yol(model_yolu).is_file()
     except OSError as exc:
         raise ErisimHatasi("model_erisilemedi") from exc
     if not var:
@@ -70,7 +68,7 @@ def cikarim_iste(model_yolu, kart_uzerinde):
 def _meta_oku(yol):
     try:
         import onnxruntime as ort
-    except Exception:
+    except ImportError:
         return {
             "durum": NOT_TESTED,
             "girdiler": None,
@@ -82,7 +80,7 @@ def _meta_oku(yol):
         oturum = ort.InferenceSession(str(yol), providers=["CPUExecutionProvider"])
         girdiler = [_uc(uc) for uc in oturum.get_inputs()]
         ciktilar = [_uc(uc) for uc in oturum.get_outputs()]
-    except Exception:
+    except _model_hatalari():
         return {
             "durum": "ERISIM",
             "girdiler": None,
@@ -97,6 +95,29 @@ def _meta_oku(yol):
         "giris_320": _giris_320(girdiler),
         "neden": None,
     }
+
+
+def _model_hatalari():
+    turler = [OSError, ValueError, RuntimeError]
+    try:
+        import onnxruntime.capi.onnxruntime_pybind11_state as durum
+    except ImportError:
+        return tuple(turler)
+    for ad in (
+        "Fail",
+        "InvalidArgument",
+        "InvalidGraph",
+        "InvalidProtobuf",
+        "NoModel",
+        "NoSuchFile",
+        "RuntimeException",
+        "EPFail",
+        "EngineError",
+    ):
+        sinif = getattr(durum, ad, None)
+        if isinstance(sinif, type) and issubclass(sinif, Exception):
+            turler.append(sinif)
+    return tuple(turler)
 
 
 def _uc(uc):

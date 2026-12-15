@@ -119,6 +119,7 @@ class Hatti:
         yaz(self.kayit_koku, oturum, nokta, "decision.json", kayit["karar"])
         yaz(self.kayit_koku, oturum, nokta, "recovery_durum.json", kayit["kurtarma"])
         yaz(self.kayit_koku, oturum, nokta, "verification_durum.json", kayit["dogrulama"])
+        yaz(self.kayit_koku, oturum, nokta, "kayit_turu.json", {"temsil": True, "uretim": False})
 
 
 def _dogrulama(recete, sonuc, gozlem, karar, yeni_gozlemler, yeni_karar, oturum):
