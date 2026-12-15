@@ -78,3 +78,11 @@ python3.13 real_train.py /veri/montaj --train
 ```
 
 İkinci komut ayrı bir eğitim başlatır. Test grubunu model seçiminde kullanmayın.
+
+## Ek doğrulama • 14 Aralık 2026
+
+Bu bölüm yerel pakete aittir. Tüm örnekler sentetiktir. Sınıf bazlı kesinlik, duyarlılık ve F1 değerleri results/class_scores.csv dosyasındadır. Yansıma testinde pul sınıfının duyarlılığı %80, F1 değeri %88,89 oldu. Gerçek veri toplarken yansımalı pul örneklerine öncelik verilmeli.
+
+40 karelik video denemesinde A modunda eksik parça içeren 17 karenin tamamı doğrulanamadı, 23 kare geçerli sayıldı. D modunda ölçek bulunmadığından 40 kare de doğrulanamadı. Bu denemede yanlış onay görülmemesi sahadaki hata oranını göstermez. Geçerli gözlem, nihai montaj onayı anlamına gelmez.
+
+İdeal şeritlerde 123 ölçümün ortalama mutlak hatası 0,0167 mm, en büyük hata 0,05 mm oldu. Beş geçersiz kontrol reddedildi. Gerçek kamera kalibrasyonu, bulanıklık eşiğinin sahada ayarlanması, gerçek görüntülerle GPU eğitimi ve O1/TIDL testi bekliyor.

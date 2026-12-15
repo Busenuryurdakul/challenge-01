@@ -1,0 +1,24 @@
+{
+  "source": "synthetic",
+  "geometry": {
+    "valid": 123,
+    "attempts": 123,
+    "mae_mm": 0.016667,
+    "max_mm": 0.05,
+    "rejected_controls": 5
+  },
+  "video": {
+    "A": {
+      "faults": 17,
+      "false_accept": 0,
+      "valid": 23,
+      "unverified": 17
+    },
+    "D": {
+      "faults": 17,
+      "false_accept": 0,
+      "valid": 0,
+      "unverified": 40
+    }
+  }
+}

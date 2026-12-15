@@ -1,3 +1,11 @@
+# 15 Aralık • Saha hazırlığı
+
+Kamera önizlemesi ve etiketleme için DUP4-Saha.zip dosyasını ayrı klasöre çıkarıp BASLA.md adımlarını izle. Yeni gerçek veri eğitimi için training/notebooks/05_DUP4_GPU.ipynb ile DUP4-Saha.zip ve kendi physical_v1.zip arşivini kullan. 04 önceki eğitim sürümüdür.
+
+Sentetik ölçümleri tekrar üretmek için 03_DUP4_Vision.ipynb ve DUP4-Vision-Final.zip birlikte kullanılır. Bu arşiv 77 testli önceki anlık görüntüdür. Beş saha testiyle güncel toplam 82. Tam test için bu dizinin temiz kopyasında setup.py çalıştır, Final arşivinden model/, pilot.pt, pilot.onnx, independent/ ve synthetic/ öğelerini buraya kopyala. PYTHONPATH=src:. python -m pytest -q tests komutunu çalıştır.
+
+Gerçek görüntüler, kalibrasyon, GPU eğitim sonucu ve O1 doğrulaması bekleniyor. Sentetik skorlar saha kabulü için kullanılamaz.
+
 # 14 Aralık 2026 • YOLO v2 ve Decision Engine
 
 GitHub kopyasında ilk olarak bu dizinde python3 setup.py çalıştırın. Takımın ortak modülleri ve testleri yerel dizine kopyalanır. Ağırlıklar ekip Drive klasöründeki DUP4_14_Aralik_2026.zip arşivinde weights.json ile aynı yollardadır. Arşivi ayrı klasöre açarsanız setup.py adımına ihtiyaç yoktur. Colab için training/notebooks/02_DUP4_14_Aralik.ipynb defterini açın. Ortak klasör kısayolu veya ZIP yüklemesi desteklenir.
