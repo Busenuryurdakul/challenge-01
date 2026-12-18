@@ -1,0 +1,4 @@
+# Paket SHA-256 özetleri dosya baytlarına bağlıdır. Satır sonu dönüşümü özeti bozar.
+o1-uctan-uca/** -text
+o1-v20-aday/** -text
+licenses/** -text

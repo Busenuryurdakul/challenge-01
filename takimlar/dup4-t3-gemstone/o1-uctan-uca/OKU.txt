@@ -1,0 +1,32 @@
+DUP4 T3 GEMSTONE O1 uçtan uca entegrasyon paketi.
+
+Bu paket mevcut o1-aktarim görüntü test paketinin yerine geçmez. o1-aktarim silinmedi.
+
+Kapsam:
+- görüntü modülü ve Observation uyarlaması
+- karar motoru, DAMA, ADG
+- MCRA, Recover, Verify
+- ana uygulama
+- operatör arayüzü
+- değerlendirme çalıştırıcısı
+- yapılandırmalar ve dondurulmuş şemalar
+
+Ağırlık:
+V19 .onnx ve .pt dosyaları lisans kararı verilmeden bu pakete konmaz.
+Yerel ürün yolu model/v19_best.onnx olarak kalır. Dosya yokken görüntü kapısı model_yok verir.
+Bu paket herkese açık ağırlık yayını değildir.
+
+Üretim:
+configs/assembly_recipe.json UNVERIFIED kalır. production_plan_allowed false kalır.
+KararBaglanti.hazir() false kalır. Üretim Recover/Verify kapıları kapalıdır.
+
+Yerel doğrulama:
+    py -3 dogrula.py
+
+Temsilî zincir kaydı:
+    py -3 calistir.py --kayit kayitlar
+
+Operatör ekranı, yalnız 127.0.0.1:
+    py -3 src/ui_server.py --kayit kayitlar --port 8768
+
+Kart FPS, TIDL, fiziksel montaj ve yarışma skoru bu paketle üretilmez.

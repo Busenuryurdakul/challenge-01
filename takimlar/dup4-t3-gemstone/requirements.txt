@@ -1,0 +1,2 @@
+# Ek Python paketi gerekmez. Çıkarım, eğitim ve değerlendirme Python 3.10 standart kütüphanesiyle çalışır.
+# Jüri Heyeti bu dosyayı `pip install -r requirements.txt` ile kurar; kurulacak satır yoktur.

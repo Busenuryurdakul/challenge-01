@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DUP4 · Montaj tezgâhı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sayfa">
+    <header class="ust">
+      <div class="logo">
+        <span class="logo-isaret" aria-hidden="true"></span>
+        <div>
+          <strong>DUP4</strong>
+          <span>T3 Gemstone</span>
+        </div>
+      </div>
+      <nav aria-label="Ekranlar">
+        <button type="button" class="menu-oge aktif" data-ekran="genel">Genel bakış</button>
+        <button type="button" class="menu-oge" data-ekran="denetim">Canlı denetim</button>
+        <button type="button" class="menu-oge" data-ekran="karar">Karar</button>
+        <button type="button" class="menu-oge" data-ekran="mcra">Düzeltme</button>
+        <button type="button" class="menu-oge" data-ekran="kayit">Kayıtlar</button>
+      </nav>
+      <div class="ust-durum">
+        <p id="mod" class="rozet notr">Kayıt yok</p>
+        <p id="baglanti-ozet" class="rozet notr">Bağlantı kaydı yok</p>
+        <button type="button" id="canli-izle">Canlı kaydı izle</button>
+        <button type="button" id="ornek-yukle">Örnek</button>
+      </div>
+    </header>
+
+    <div class="baslik-satir">
+      <h1 id="sayfa-baslik">Genel bakış</h1>
+      <p id="yukleme-notu" class="not"></p>
+    </div>
+
+    <section class="gorunum genel" data-gorunum="genel">
+      <section class="kart ozet">
+        <h2>Montaj özeti</h2>
+        <div class="halka" id="halka">
+          <div>
+            <strong id="halka-deger">—</strong>
+            <span id="halka-alt">kayıt yok</span>
+          </div>
+        </div>
+        <div class="serit" id="kpi"></div>
+        <div id="durumlar"></div>
+        <div id="ilerleme"></div>
+      </section>
+
+      <section class="kart sahne" id="kamera-yuvasi-genel">
+        <div id="kamera-blok">
+          <div class="kart-baslik">
+            <h2>Kamera</h2>
+            <p id="kamera-kaynak" class="soluk"></p>
+          </div>
+          <div id="kamera"></div>
+        </div>
+      </section>
+
+      <section class="kart izle">
+        <h2>Hata izleme</h2>
+        <div id="izleme"></div>
+      </section>
+
+      <section class="akis" aria-label="Karar döngüsü">
+        <p>Kamera</p>
+        <p>Predict</p>
+        <p>Detect</p>
+        <p>MCRA</p>
+        <p>Verify</p>
+      </section>
+    </section>
+
+    <section class="gorunum denetim" data-gorunum="denetim" hidden>
+      <section class="kart" id="kamera-yuvasi-denetim"></section>
+      <section class="kart">
+        <h2>Algılanan parçalar</h2>
+        <div id="parcalar"></div>
+      </section>
+    </section>
+
+    <section class="gorunum karar" data-gorunum="karar" hidden>
+      <section class="kart">
+        <h2>Predict</h2>
+        <div id="predict"></div>
+      </section>
+      <section class="kart">
+        <h2>Detect <span id="hata-sayisi" class="nufus" hidden></span></h2>
+        <div id="uyarilar"></div>
+        <div id="detect"></div>
+        <div id="dagilim"></div>
+      </section>
+      <section class="kart">
+        <h2>DAMA montaj geçmişi</h2>
+        <div id="dama"></div>
+      </section>
+      <section class="kart">
+        <h2>ADG bağımlılıkları</h2>
+        <div id="adg"></div>
+      </section>
+    </section>
+
+    <section class="gorunum mcra" data-gorunum="mcra" hidden>
+      <section class="kart">
+        <h2>MCRA düzeltme</h2>
+        <div id="oneri"></div>
+        <div id="plan"></div>
+      </section>
+      <section class="kart">
+        <h2>İşlem geçmişi</h2>
+        <div id="islemler"></div>
+      </section>
+    </section>
+
+    <section class="gorunum kayit" data-gorunum="kayit" hidden>
+      <section class="kart">
+        <h2>Verify</h2>
+        <div id="verify"></div>
+        <p class="dipnot">Micro F1 bu ekranda hesaplanmaz.</p>
+      </section>
+      <section class="kart">
+        <h2>Oturum</h2>
+        <div id="oturum"></div>
+      </section>
+      <section class="kart">
+        <h2>Reçete</h2>
+        <div id="recete"></div>
+      </section>
+      <section class="kart">
+        <h2>Bağlantı</h2>
+        <div id="baglanti"></div>
+      </section>
+      <section class="kart genis">
+        <h2>Kayıt yükle veya kaldır</h2>
+        <p class="bos">Yalnız yüklenen kayıtlar gösterilir.</p>
+        <div class="araclar">
+          <button type="button" id="kayitlari-temizle">Kayıtları temizle</button>
+          <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+          <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+          <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+          <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+          <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+        </div>
+        <div class="araclar" aria-label="Eksik veri görünümü">
+          <button type="button" data-kaldir="gozlem">Gözlemi kaldır</button>
+          <button type="button" data-kaldir="karar">Kararı kaldır</button>
+          <button type="button" data-kaldir="recovery">Recovery kaydını kaldır</button>
+          <button type="button" data-kaldir="dogrulama">Doğrulama kaydını kaldır</button>
+        </div>
+      </section>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
