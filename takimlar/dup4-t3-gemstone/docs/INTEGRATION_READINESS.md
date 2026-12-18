@@ -36,11 +36,11 @@ Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyas�
 
 ## Gerçek engeller
 
-- İzlenen `degerlendir.sh`, `model/` ve `test-seti/` yoktur.
-- Karar motoru bağlı değildir. Üretim çağrısı `karar_motoru_yok` ile durur.
-- V1.3 ONNX bu depoda yoktur. TIDL derlemesi ve kart oturumu yoktur.
+- `degerlendir.sh` ve boş sıralı `test-seti/` paylaşılır. `model/v19_best.onnx` yerelde durur; AGPL-3.0 koşulları karşılanmadığı için depoya konmaz.
+- Karar motoru temsilî çağrıda `karar_uret` üretir. `hazir()` false kalır. Üretim çağrısı `karar_motoru_yok` ile durur.
+- V19 ONNX yerelde durur. TIDL derlemesi yoktur. Kart CPU kaydı `docs/O1_CPU_KAYITLARI.md` içindedir ve `o1_olcumu` false kalır.
 - Üretim reçetesi doğrulanmamıştır. E02 toleransı null'dur.
 - Bağımsız fiziksel oturum yoktur. Micro F1, FPS, P95 ve RAM ölçülmemiştir. Yerel süre satırı `o1_olcumu: false` taşır ve kart sonucu değildir.
 - Demo videosu ve başvuru formu teslim edilmemiştir.
 - Ultralytics ağırlıklarının AGPL-3.0 koşulları takımın MIT metniyle çözülmemiştir.
-- Çalışma ağacında izlenmeyen eski deneme ve kaydedilmemiş dosyalar vardır. Teslim commit'ine alınmazlar.
+- Eski kare/daire denemesi, O1 çalışma kayıtları ve yayımlanmayan ağırlıklar paylaşımın dışında kalır.

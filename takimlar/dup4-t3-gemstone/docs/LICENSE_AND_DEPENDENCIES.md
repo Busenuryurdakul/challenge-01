@@ -17,13 +17,13 @@ Depoda Ultralytics, OpenCV, NumPy veya ONNX Runtime kaynak ağacı yoktur. `src/
 | OpenCV | Apache-2.0 | Aynı dosyada `opencv-python`. Tekerlek içi ek bileşenler taranmadı |
 | ONNX Runtime pip paketi | MIT | Aynı dosyada `onnxruntime`. Karttaki TI derlemesi bu paket değildir |
 | jsonschema | MIT | Yalnız yerel şema testi. Jüri dosyasına yazılmaz |
-| Ultralytics YOLO paketi ve yayınladığı başlangıç ağırlıkları | AGPL-3.0 | Depoda ne paket ne ağırlık vardır |
+| Ultralytics YOLO paketi ve yayınladığı başlangıç ağırlıkları | AGPL-3.0 | Paket kaynak ağacı depoda yoktur. `model/v19_best.pt` ve `model/v19_best.onnx` bu ağırlıktan türetilmiştir |
 
 PyTorch, Colab not defterinde adıyla geçer. Bu denetim sabit bir PyTorch sürümünün lisans dosyasını okumadı.
 
 ## Ağırlıklar
 
-Yazılım lisansı ile ağırlık lisansı ayrıdır. MIT `LICENSE`, bir ONNX veya `.pt` dosyasının lisansını değiştirmez. Ultralytics başlangıç ağırlığı kullanılırsa AGPL-3.0 koşulları o ağırlık ve ondan türeyen model için ayrıca durur. Bu depoda `pilot.onnx` ve `pilot.pt` yoktur. Dış arşivdeki sentetik pilot, bu klasörün MIT metnine girmez.
+Yazılım lisansı ile ağırlık lisansı ayrıdır. MIT `LICENSE`, bir ONNX veya `.pt` dosyasının lisansını değiştirmez. `model/v19_best.pt` ve `model/v19_best.onnx` Ultralytics YOLO11n başlangıç ağırlığından türetilmiştir. AGPL-3.0 koşulları bu ağırlık ve türetilmiş model için ayrıca durur. Takımın MIT metni bu koşulların yerine geçmez. Birlikte dağıtım çözülmedi. Bu yüzden ağırlık dosyaları depoya konmaz. Uyumluluk iddiası yoktur.
 
 AGPL-3.0 güçlü copyleft lisansıdır. Takımın MIT metni onun yerine geçmez. Birlikte dağıtımın nasıl yapılacağı bu notta çözülmedi.
 

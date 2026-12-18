@@ -96,10 +96,13 @@ def test_bagimsiz_oturum_ve_kronoloji():
 
 
 def test_eski_deneme_duruyor_ve_cevap_sizmiyor():
-    assert (KOK / "test-seti" / "goruntuler" / "kare").is_dir()
-    assert (KOK / "test-seti" / "goruntuler" / "daire").is_dir()
+    assert (KOK / "kutu-test-seti" / "goruntuler").is_dir()
+    assert (KOK / "kutu-test-seti" / "etiketler").is_dir()
+    assert not (KOK / "test-seti" / "goruntuler").exists()
     assert not (KOK / "test-seti" / "session_001").exists()
-    assert not (KOK / "test-seti" / "manifest.json").exists()
+    manifest = json.loads((KOK / "test-seti" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["physical_data_collected"] is False
+    assert manifest["sessions"] == []
     for yol in (KOK / "src" / "recovery").glob("*.py"):
         assert "expected.json" not in yol.read_text(encoding="utf-8")
     assert "expected.json" not in (KOK / "ui" / "app.js").read_text(encoding="utf-8")

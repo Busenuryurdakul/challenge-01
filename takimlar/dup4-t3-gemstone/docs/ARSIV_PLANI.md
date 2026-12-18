@@ -4,7 +4,7 @@ Bu plan uygulanmadı. Dosya silinmedi ve taşınmadı. V1.3 dosyaları `takimlar
 
 Yedek klasörü deponun dışındadır:
 
-`C:\Users\MOSTER\Documents\GitHub\dup4-arsiv\sekil-tanima\`
+`challenge-01` git kökünün kardeşindeki yerel yedek klasörü. Kişisel makine yolu bu nota yazılmaz.
 
 Bu yol `challenge-01` git kökünün kardeşidir. İçine kopyalanan dosya commit edilmez.
 

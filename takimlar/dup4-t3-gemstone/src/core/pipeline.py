@@ -43,11 +43,26 @@ class GorselBaglanti:
 
 
 class KararBaglanti:
-    """Birce karar motorunun yeri. DAMA ve ADG bu sınıfta yoktur."""
+    """Tek Observation alır. Reçete ve hafıza kurucudadır.
+
+    decision_engine.py yoktur. Reçete verilmeden karar üretilmez.
+    """
+
+    def __init__(self, recete=None, hafiza=None):
+        self.recete = recete
+        self.hafiza = hafiza
+
+    def hazir(self):
+        """Yan etkisiz. decision_engine.py olmadığı için üretim motoru hazır değildir."""
+        return False
 
     def karar(self, gozlem):
-        del gozlem
-        raise UygulamaHatasi("karar_motoru_yok")
+        if self.recete is None:
+            raise UygulamaHatasi("karar_motoru_yok")
+        from decision.karar import karar_uret
+
+        self.hafiza, karar = karar_uret(self.recete, gozlem, self.hafiza)
+        return karar
 
 
 class Hatti:

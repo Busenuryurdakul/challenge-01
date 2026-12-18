@@ -88,7 +88,7 @@ def observe(img,dets,cfg,index,ms,event='OBSERVE',visible=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('source',help='image, video, camera index or calibration folder')
-    p.add_argument('--model',default='model/pilot.onnx')
+    p.add_argument('--model',default='model/v19_best.onnx')
     p.add_argument('--mode',choices=['compile','tidl','cpu'],default='cpu')
     p.add_argument('--artifacts',default='artifacts')
     p.add_argument('--config',default='configs/vision.json')

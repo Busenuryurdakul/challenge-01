@@ -18,7 +18,8 @@ from app import KararBaglanti
 from core.init import UygulamaHatasi
 from evaluation.metrics import hesapla
 from evaluation.report import sonuc_govdesi
-from evaluation.runner import calistir, cikarim_paketi, uygulama_durumu
+from evaluation.runner import calistir, cikarim_paketi, karar_noktalarini_isle, uygulama_durumu
+from evaluation.init import DegerlendirmeHatasi
 from olcum.calistir import sonucu_dogrula
 from recovery.mcra import uretim_kapisi_acik
 
@@ -52,16 +53,20 @@ def test_kare_daire_resmi_sonuc_yazmaz():
             json.dumps({"metrik_adi": "dogruluk", "metrik_degeri": 1, "fps": 10}) + "\n",
             encoding="utf-8",
         )
-        kod = calistir(KOK / "test-seti", cikti, KOK / "model")
+        kare = cikti / "kare"
+        (kare / "goruntuler").mkdir(parents=True)
+        kod = calistir(kare, cikti, KOK / "model")
         assert kod == 1
         assert not (cikti / "sonuc.json").exists()
         durum = json.loads((cikti / "sonuc.durum.json").read_text(encoding="utf-8"))
         assert durum["neden"] == "kare_daire_seti"
         assert durum["resmi_sonuc"] is False
         assert "metrik_degeri" not in durum
-    assert (KOK / "degerlendir.sh").read_text(encoding="utf-8").find("agirliklar.json") > 0
-    assert (KOK / "test-seti" / "goruntuler").is_dir()
-    assert (KOK / "model" / "agirliklar.json").is_file()
+    assert (KOK / "degerlendir.sh").read_text(encoding="utf-8").find("calistir_v13.py") > 0
+    assert (KOK / "kutu-test-seti" / "goruntuler").is_dir()
+    assert (KOK / "kutu-test-seti" / "etiketler").is_dir()
+    assert (KOK / "model" / "README.md").is_file()
+    assert "AGPL-3.0" in (KOK / "model" / "README.md").read_text(encoding="utf-8")
 
 
 def test_oturum_tahmin_payda_ve_sizinti():
@@ -84,14 +89,16 @@ def test_oturum_tahmin_payda_ve_sizinti():
         assert calistir(kok / "test", kok / "cikti", kok / "model", _recete(), _tahminler([]), karar_motoru=_Motor()) == 1
         assert json.loads((kok / "cikti" / "sonuc.durum.json").read_text(encoding="utf-8"))["neden"] == "sifir_payda"
         _manifest(kok / "test", fizik=True)
+        _gozlemleri_yaz(kok / "test" / "oturum_a")
         sizinti = _tahminler(["E01"])
         sizinti["D"][0]["expected_error_codes"] = ["E01"]
         motor = _Motor()
         assert calistir(kok / "test", kok / "cikti", kok / "model", _recete(), sizinti, karar_motoru=motor) == 1
         assert json.loads((kok / "cikti" / "sonuc.durum.json").read_text(encoding="utf-8"))["neden"] == "gercek_cevap_sizintisi"
-        assert motor.paketler
-        assert "error_codes" not in motor.paketler[-1]
-        assert "expected.json" not in json.dumps(motor.paketler[-1])
+        assert [paket["decision_point_id"] for paket in motor.paketler] == ["T01", "T02"]
+        assert [paket["timestamp_ms"] for paket in motor.paketler] == [1000, 2000]
+        assert all("error_codes" not in paket and "frames" not in paket for paket in motor.paketler)
+        assert "expected.json" not in json.dumps(motor.paketler)
         assert not (kok / "cikti" / "sonuc.json").exists()
 
 
@@ -154,7 +161,10 @@ def test_recete_ve_uygulama_kapisi():
         kayit = uygulama_durumu(disk, kayit_koku)
     assert kayit["gozlem"] is None
     assert kayit["cikarim_yapildi"] is False
-    assert "model_yok" in kayit["nedenler"]
+    if (KOK / "model" / "v19_best.onnx").is_file():
+        assert "model_yok" not in kayit["nedenler"]
+    else:
+        assert "model_yok" in kayit["nedenler"]
     assert "karar_motoru_yok" in kayit["nedenler"]
     try:
         KararBaglanti().karar({"frames": []})
@@ -162,6 +172,66 @@ def test_recete_ve_uygulama_kapisi():
         assert exc.kod == "karar_motoru_yok"
     else:
         raise AssertionError("karar motoru varmış gibi çalıştı")
+
+
+def test_karar_noktalari_ayri_ve_hafiza_korunur():
+    ilk = _gozlem("T01", 1000)
+    sonra = _gozlem("T02", 2000)
+    motor = _Motor()
+    karar_noktalarini_isle(motor, [sonra, ilk])
+    assert [paket["decision_point_id"] for paket in motor.paketler] == ["T01", "T02"]
+    try:
+        karar_noktalarini_isle(motor, [ilk, _gozlem("T01", 3000)])
+    except DegerlendirmeHatasi as exc:
+        assert exc.kod == "oturum_gecersiz"
+    else:
+        raise AssertionError("tekrarlanan karar noktası işlendi")
+    try:
+        karar_noktalarini_isle(motor, [ilk, {"frames": []}])
+    except DegerlendirmeHatasi as exc:
+        assert exc.kod == "gozlem_gecersiz"
+    else:
+        raise AssertionError("kare paketi gözlem sayıldı")
+    recete = json.loads((KOK / "tests" / "fixtures" / "assembly_recipe_mock.json").read_text(encoding="utf-8"))
+    bag = KararBaglanti(recete)
+    assert bag.hazir() is False
+    karar_noktalarini_isle(bag, [sonra, ilk])
+    assert bag.hazir() is False
+    assert bag.hafiza["processed"] == ["T01", "T02"]
+    assert bag.hafiza["last_timestamp_ms"] == 2000
+    assert bag.hafiza["session_status"] == "ACTIVE"
+
+
+def _gozlem(nokta, zaman, oturum="oturum_a"):
+    return {
+        "schema_version": "1.3.0",
+        "session_id": oturum,
+        "decision_point_id": nokta,
+        "frame_id": "kare_{0}".format(nokta),
+        "timestamp_ms": zaman,
+        "source": "representative",
+        "event_type": "OBSERVE",
+        "image": {"width": 320, "height": 320},
+        "parts": [
+            {
+                "part_id": "shaft_1",
+                "class_id": 0,
+                "class_name": "shaft",
+                "bbox": [1, 1, 2, 2],
+                "confidence": 0.5,
+                "visibility": "VISIBLE",
+                "gap_mm": None,
+                "evidence_id": "ev_{0}".format(nokta),
+            }
+        ],
+    }
+
+
+def _gozlemleri_yaz(oturum):
+    kok = oturum / "observations"
+    kok.mkdir()
+    (kok / "z_sonra.json").write_text(json.dumps(_gozlem("T01", 1000)), encoding="utf-8")
+    (kok / "a_once.json").write_text(json.dumps(_gozlem("T02", 2000)), encoding="utf-8")
 
 
 def _manifest(test_koku, fizik):
@@ -240,4 +310,5 @@ if __name__ == "__main__":
     test_oturum_tahmin_payda_ve_sizinti()
     test_sonuc_bicimi_ve_basarisiz_calisma()
     test_recete_ve_uygulama_kapisi()
+    test_karar_noktalari_ayri_ve_hafiza_korunur()
     print("degerlendirme calistirici testleri gecti")

@@ -18,7 +18,7 @@ Kart: T3 Gemstone O1, AM67A. Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubu
 
 Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) + t3-gem-o1-edgeai 11.0.
 
-V1.3 çıkarım hattı henüz kartta çalışmaz. ONNX dosyası bu depoda yoktur. TIDL derlemesi yapılmadı. `requirements.txt` ve `apt.txt` kurulacak satır içermez. `jsonschema` yalnız yerel sözleşme denetimi içindir ve jüri kurulumuna yazılmaz. Geliştirme makinesindeki görüntü paket aralıkları `requirements-vision.txt` dosyasındadır. Bu dosya O1 üzerine kurulmaz.
+V19 ONNX dosyasının yerel yolu `model/v19_best.onnx` olur. AGPL-3.0 dağıtım koşulları karşılanmadığı için ağırlık bu depoya konmaz. Dosya yokken kenar kapısı `model_yok` verir. TIDL derlemesi yapılmadı. Kart üzerindeki TIDL hızlandırması ölçülmedi. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Referans ortam OpenCV, NumPy ve ONNX Runtime sağlar. `jsonschema` yalnız yerel sözleşme denetimi içindir ve jüri kurulumuna yazılmaz. Geliştirme makinesindeki görüntü paket aralıkları `requirements-vision.txt` dosyasındadır. Bu dosya O1 üzerine kurulmaz.
 
 Takım klasöründen sözleşme denetimi:
 
@@ -26,13 +26,19 @@ Takım klasöründen sözleşme denetimi:
 py -3 tests/test_contracts.py
 ```
 
-Aynı klasörden hazırlık değerlendirmesi. Argüman yokken komut çıkış 2 verir ve `sonuc.json` yazmaz:
+Aynı klasörden V19 kutu değerlendirmesi:
+
+```bash
+py -3 src/degerlendir.py --test-seti kutu-test-seti --model model/v19_best.onnx --sonuc kutu-sonuc.json
+```
+
+Karar noktası Micro F1 hazırlığı ayrı durur. Argüman yokken komut çıkış 2 verir ve `sonuc.json` yazmaz:
 
 ```bash
 py -3 src/evaluation/calistir_v13.py --test-seti test-seti --cikti <klasör>
 ```
 
-`degerlendir_v13.sh` aynı `TEST_SETI` ve `CIKTI_DIZINI` değişkenlerini okur. Jüri girişi `degerlendir.sh` olarak kalır. Bu hazırlık o dosyayı değiştirmez. Eski kare/daire denemesi V1.3 ürünü değildir.
+`degerlendir.sh` aynı `TEST_SETI` ve `CIKTI_DIZINI` değişkenlerini okur ve V1.3 çalıştırıcısını çağırır. Kutu F1 bu betikte yazılmaz. Bağımsız sıralı oturum yokken `sonuc.json` yazılmaz.
 
 Jüri komutu repo kökündendir:
 
@@ -48,29 +54,31 @@ py -3 src/ui_server.py --kayit kayitlar
 
 ## Model
 
-- **Mimari:** Hafif YOLO. Giriş 320×320. Parça sınıfları mil, rulman, pul, segman ve kapaktır. Montaj durumu model sınıfı değildir. Kısmi oturma, kalibrasyon doğrulanırsa OpenCV ile ölçülecektir. Kalibrasyon yokken `gap_mm` null kalır.
-- **Model biçimi:** Eğitim PyTorch ve Ultralytics ile Colab üzerinde planlandı. Kart aktarımı ONNX ve ONNX Runtime, hızlandırıcı yolu TIDL olarak seçildi. Bu depoda ağırlık dosyası yoktur.
-- **Model dosyaları:** `model/` altında V1.3 ONNX dosyası yoktur.
-- **Görev türü:** Montaj hatası tespiti. Çıktı, karar noktasındaki hata kodu kümesidir.
-- **Başarım metriği ve gerekçesi:** Karar noktası bazlı Micro F1. Aynı anda birden fazla hata kodu olabildiği için tek oturum etiketi kullanılmaz. MCRA başarısı ve Verify F1 dışındadır.
-- **Eğitim verisi:** Aynı düzeneğin özgün oturumları toplanacaktır. Eğitim Google Colab'da, veri Google Drive'da duracaktır. Fiziksel veri henüz toplanmadı. Sentetik çizim, bağımsız kabul seti değildir.
-- **Test verisi:** Hedef, sıralı oturumlardır: `frames/`, `expected.json`, `manifest.json`. Oturumlar kümelere bölünmez. Bağımsız fiziksel set henüz yoktur.
-- **Eğitim süreci:** Ortam not defteri `training/notebooks/00_environment_setup.ipynb` içindedir. Fiziksel eğitim başlamadı. Kartta eğitim zorunlu değildir.
+- **Mimari:** YOLO11n. Giriş 320×320. Parça sınıfları mil, rulman, pul, segman ve kapaktır. Montaj durumu model sınıfı değildir. Kısmi oturma, kalibrasyon doğrulanırsa OpenCV ile ölçülecektir. Kalibrasyon yokken `gap_mm` null kalır.
+- **Model biçimi:** Eğitim PyTorch ve Ultralytics ile yapıldı. Kart aktarımı ONNX ve ONNX Runtime, hızlandırıcı yolu TIDL olarak seçildi. TIDL derlemesi bu depoda yoktur.
+- **Model dosyaları:** Yerel ürün dosyaları `model/v19_best.onnx` ve `model/v19_best.pt` olur. Özetler `model/README.md` içindedir. Ağırlıklar AGPL-3.0 koşulları karşılanmadığı için depoya konmaz. V19 ilk tur ağırlığıdır; ikinci tur doğrulama mAP50-95 değerini düşürdüğü için ürün dosyası ilk turdur.
+- **Görev türü:** Parça kutusu tespiti. Karar noktası hata kodu ayrı katmandadır.
+- **Başarım metriği ve gerekçesi:** Karar noktası bazlı Micro F1. Jüri `degerlendir.sh` V1.3 çalıştırıcısını çağırır. Kutu F1 ayrı ölçümdür; IoU 0,50 ve güven eşiği 0,50. Aynı anda birden fazla hata kodu olabildiği için tek oturum etiketi kullanılmaz. MCRA başarısı ve Verify F1 dışındadır.
+- **Eğitim verisi:** Yerelde `training/v19/veri` altında 2.026 eğitim, 172 doğrulama görüntüsü vardır. Ayrıntı `training/v19/OKU.md` içindedir. Video paylaşım izinleri doğrulanmadığı için eğitim görüntüleri bu depoya konmaz.
+- **Test verisi:** `kutu-test-seti/` V19 test bölümünün 301 görüntüsüdür. Bu set kutu F1 içindir. `test-seti/` sıralı montaj oturumu içindir. `manifest.json` fiziksel veri toplanmadığını yazar. `expected.json` henüz yoktur.
+- **Eğitim süreci:** V19, V18 ağırlıklarından iki tur ek eğitimdir. İlk 15 katman sabittir. Betikler `training/v19` içindedir. Kartta eğitim zorunlu değildir.
 - **Hızlandırıcıya derleme:** Seçilen yol TIDL'dir. Derleme yapılmadı.
-- **Hızlandırıcıda / CPU'da çalışan kısım:** YOLO çıkarımı TIDL üzerinde, geometri, DAMA, ADG ve MCRA ARM CPU üzerinde çalışacak biçimde ayrıldı. Bu ayrım kartta ölçülmedi.
-- **Hazır model kullanıldıysa:** Bu depoya V1.3 ağırlığı konmadı. Ultralytics başlangıç ağırlığı kullanılırsa AGPL-3.0 koşulları geçerlidir.
+- **Hızlandırıcıda / CPU'da çalışan kısım:** YOLO çıkarımı TIDL üzerinde, geometri, DAMA, ADG ve MCRA ARM CPU üzerinde çalışacak biçimde ayrıldı. Bu ayrım kartta ölçülmedi. Yerel ölçüm CPU üzerindedir.
+- **Hazır model kullanıldıysa:** Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. AGPL-3.0 koşulları geçerlidir.
 
 ## Sonuçlar
 
-V1.3 hattı için `olcum/calistir.py` sonucu yoktur. FPS, gecikme ve F1 yazılmaz. Geliştirme makinesindeki sentetik kare, fiziksel montaj başarısı değildir.
+Jüri `olcum/calistir.py` sonucu bu makinede yoktur. Aşağıdaki sayılar geliştirme makinesinde, CPU üzerinde, `kutu-test-seti/` 301 görüntüsünde ölçüldü. Kart FPS, TIDL ve karar noktası Micro F1 değildir. O1 üzerindeki CPU kayıtları `docs/O1_CPU_KAYITLARI.md` içindedir. `o1_olcumu` false kalır.
 
 | | Değer |
 |---|---|
+| Kutu F1 (IoU 0,50, güven 0,50) | 0,99807 |
+| Doğru / fazla / kaçan kutu | 1295 / 3 / 2 |
+| FPS (yerel CPU) | 23,6 |
+| Gecikme ortalama / p95 (ms, yerel CPU) | 42,3 / 48,8 |
 | Karar noktası Micro F1 | ölçülmedi |
-| FPS | ölçülmedi |
-| Gecikme ortalama / p95 (ms) | ölçülmedi |
 
-Hızlandırıcılı ve yalnız CPU karşılaştırması yapılmadı.
+Hızlandırıcılı ve yalnız CPU karşılaştırması kartta yapılmadı.
 
 ## Demo videosu
 

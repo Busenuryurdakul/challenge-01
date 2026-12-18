@@ -191,6 +191,14 @@ function ciz() {
   ozetCiz();
 }
 
+var SAYFA = {
+  genel: "Genel bakış",
+  denetim: "Canlı denetim",
+  karar: "Karar motoru",
+  mcra: "Düzeltme",
+  kayit: "Kayıtlar"
+};
+
 function ekranAc(ad) {
   Array.prototype.forEach.call(document.querySelectorAll("[data-gorunum]"), function (bolum) {
     bolum.hidden = bolum.getAttribute("data-gorunum") !== ad;
@@ -198,6 +206,15 @@ function ekranAc(ad) {
   Array.prototype.forEach.call(document.querySelectorAll("[data-ekran]"), function (dugme) {
     dugme.className = "menu-oge" + (dugme.getAttribute("data-ekran") === ad ? " aktif" : "");
   });
+  var baslik = document.getElementById("sayfa-baslik");
+  if (baslik) {
+    baslik.textContent = SAYFA[ad] || SAYFA.genel;
+  }
+  var blok = document.getElementById("kamera-blok");
+  var yuva = document.getElementById(ad === "denetim" ? "kamera-yuvasi-denetim" : "kamera-yuvasi-genel");
+  if (blok && yuva && blok.parentNode !== yuva) {
+    yuva.appendChild(blok);
+  }
 }
 
 function modCiz() {
@@ -280,21 +297,55 @@ function kameraCiz() {
   var genislik = sayi(goruntu.width) ? goruntu.width : null;
   var yukseklik = sayi(goruntu.height) ? goruntu.height : null;
   var olcu = genislik && yukseklik ? genislik + " × " + yukseklik : "görüntü ölçüsü yok";
-  var yol = goruntu.path ? "Dosya yolu kayıtta var." : "Görüntü dosyası kayıtta yok.";
+  var adres = goruntuAdresi(goruntu.path);
   var kutuHtml = "";
-  (gozlem.parts || []).forEach(function (parca) {
-    if (!kutuGecerli(parca.bbox) || !genislik || !yukseklik) {
-      return;
-    }
-    var kutu = parca.bbox;
-    var sinif = kutuSinifi(parca.part_id);
-    kutuHtml += "<div class=\"kutu " + sinif + "\" style=\"left:" + yuzde(kutu[0], genislik) + ";top:" + yuzde(kutu[1], yukseklik) + ";width:" + yuzde(kutu[2], genislik) + ";height:" + yuzde(kutu[3], yukseklik) + "\"><span>" + kacis(parcaAdi(parca)) + "</span></div>";
-  });
+  var foto = "<img class=\"kare-foto\" alt=\"Mil, rulman, pul, segman ve kapak\" src=\"gorsel/parca-seti.png\">";
+  var not = "Kayıtta kare yolu yok. Fotoğraf parça setidir, bu karenin kendisi değildir.";
+  if (adres) {
+    foto = "<img class=\"kare-foto kayit\" alt=\"\" src=\"" + kacis(adres) + "\">";
+    not = "Kayıttaki görüntü.";
+    (gozlem.parts || []).forEach(function (parca) {
+      if (!kutuGecerli(parca.bbox) || !genislik || !yukseklik) {
+        return;
+      }
+      var kutu = parca.bbox;
+      var sinif = kutuSinifi(parca.part_id);
+      kutuHtml += "<div class=\"kutu " + sinif + "\" style=\"left:" + yuzde(kutu[0], genislik) + ";top:" + yuzde(kutu[1], yukseklik) + ";width:" + yuzde(kutu[2], genislik) + ";height:" + yuzde(kutu[3], yukseklik) + "\"><span>" + kacis(parcaAdi(parca)) + "</span></div>";
+    });
+  }
   var kaynak = document.getElementById("kamera-kaynak");
   if (kaynak) {
     kaynak.textContent = kaynakYaz(gozlem.source) + " · " + degerYaz(gozlem.frame_id);
   }
-  kok.innerHTML = "<div class=\"kare\" style=\"aspect-ratio:" + (genislik && yukseklik ? genislik + " / " + yukseklik : "16 / 9") + "\"><p class=\"kare-not\">" + kacis(yol) + " " + kacis(olcu) + "</p>" + kutuHtml + "</div>";
+  kok.innerHTML = "<div class=\"kare\" style=\"aspect-ratio:" + (genislik && yukseklik ? genislik + " / " + yukseklik : "16 / 9") + "\">" + foto + "<p class=\"kare-not\">" + kacis(not) + " " + kacis(olcu) + "</p>" + kutuHtml + "</div>";
+}
+
+function goruntuAdresi(yol) {
+  if (!yol || typeof yol !== "string") {
+    return "";
+  }
+  var temiz = yol.replace(/\\/g, "/");
+  if (/^[a-z]+:/i.test(temiz) || temiz.indexOf("..") !== -1) {
+    return "";
+  }
+  temiz = temiz.replace(/^\/+/, "");
+  if (!/\.(png|jpe?g|webp)$/i.test(temiz)) {
+    return "";
+  }
+  return "/goruntu/" + temiz.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+}
+
+var PARCA_GORSEL = {
+  shaft: "gorsel/mil.png",
+  bearing: "gorsel/rulman.png",
+  washer: "gorsel/pul.png",
+  circlip: "gorsel/segman.png",
+  cover: "gorsel/kapak.png"
+};
+
+function parcaGorsel(parca) {
+  var yol = PARCA_GORSEL[parca.class_name];
+  return yol ? "<img class=\"parca-gorsel\" alt=\"\" src=\"" + yol + "\">" : "";
 }
 
 function parcalarCiz() {
@@ -304,7 +355,7 @@ function parcalarCiz() {
     return;
   }
   var satirlar = (gozlem.parts || []).map(function (parca) {
-    return "<tr><td>" + kacis(parcaAdi(parca)) + "</td><td>" + kacis(degerYaz(parca.part_id)) + "</td><td>" + kacis(gorunurlukYaz(parca.visibility)) + "</td><td>" + kacis(kutuYaz(parca.bbox)) + "</td><td>" + kacis(guvenYaz(parca.confidence)) + "</td><td>" + kacis(olcuYaz(parca.gap_mm)) + "</td></tr>";
+    return "<tr><td>" + parcaGorsel(parca) + kacis(parcaAdi(parca)) + "</td><td>" + kacis(degerYaz(parca.part_id)) + "</td><td>" + kacis(gorunurlukYaz(parca.visibility)) + "</td><td>" + kacis(kutuYaz(parca.bbox)) + "</td><td>" + kacis(guvenYaz(parca.confidence)) + "</td><td>" + kacis(olcuYaz(parca.gap_mm)) + "</td></tr>";
   }).join("");
   document.getElementById("parcalar").innerHTML = satirlar
     ? "<table class=\"tablo\"><thead><tr><th>Parça</th><th>Kimlik</th><th>Görünürlük</th><th>Kutu</th><th>Güven</th><th>Boşluk</th></tr></thead><tbody>" + satirlar + "</tbody></table>"
@@ -324,7 +375,8 @@ function durumlarCiz() {
   }
   var html = parcalar.map(function (parca) {
     var belirsiz = parca.assembly_state === "UNKNOWN" || parca.visibility === "UNKNOWN" || parca.visibility === "OCCLUDED";
-    return "<li><strong>" + kacis(parcaAdi(parca)) + "</strong> " + cip(montajYaz(parca.assembly_state), belirsiz ? "uyari" : "notr") + " <span>" + kacis(gorunurlukYaz(parca.visibility)) + (belirsiz ? " · doğrulanmış sayılmaz" : "") + "</span></li>";
+    var sinif = belirsiz ? "uyari" : parca.assembly_state === "FULL" ? "olumlu" : parca.assembly_state === "PARTIAL" ? "uyari" : parca.assembly_state === "MISSING" ? "hata" : "notr";
+    return "<li class=\"" + sinif + "\">" + parcaGorsel(parca) + "<span><strong>" + kacis(parcaAdi(parca)) + "</strong> " + cip(montajYaz(parca.assembly_state), sinif) + " <span>" + kacis(gorunurlukYaz(parca.visibility)) + (belirsiz ? " · doğrulanmış sayılmaz" : "") + "</span></span></li>";
   }).join("");
   document.getElementById("durumlar").innerHTML = "<ul class=\"liste\">" + html + "</ul>";
 }
@@ -492,20 +544,72 @@ function ozetCiz() {
     rozet.hidden = !kodlar.length;
     rozet.textContent = kodlar.length ? String(kodlar.length) : "";
   }
+  var risk = alan(durum.karar, "risk");
+  var riskSinif = risk === "FAULTY" || risk === "RISKY" ? "hata" : risk === "UNVERIFIED" ? "uyari" : risk === "VALID" ? "olumlu" : "";
+  var parcaSayisi = durum.gozlem ? String((durum.gozlem.parts || []).length) : "kayıt yok";
+  var dogrulama = alan(durum.dogrulama, "result");
+  var dogrulamaSinif = !dogrulama ? "" : dogrulama === "FAILED" ? "hata" : dogrulama === "SUCCESS" && gercekBasariMi() ? "olumlu" : "uyari";
+  var islem = durum.recovery && (durum.recovery.operation_count === 0 || durum.recovery.operation_count) ? String(durum.recovery.operation_count) : "kayıt yok";
+  var fps = alan(durum.gozlem, "fps");
   document.getElementById("kpi").innerHTML = [
-    kpi("Çalışma", calismaModu().yazi),
-    kpi("Hata kodu", durum.karar ? String(kodlar.length) : "kayıt yok"),
-    kpi("Algılanan parça", durum.gozlem ? String((durum.gozlem.parts || []).length) : "kayıt yok"),
-    kpi("Recovery işlemi", durum.recovery && (durum.recovery.operation_count === 0 || durum.recovery.operation_count) ? String(durum.recovery.operation_count) : "kayıt yok")
+    kpi("Denetim", durum.karar ? riskYaz(risk) : "kayıt yok", riskSinif),
+    kpi("Parça", parcaSayisi),
+    kpi("Verify", dogrulama ? String(dogrulama) : "kayıt yok", dogrulamaSinif),
+    kpi("İşlem", islem),
+    kpi("FPS", sayi(fps) ? String(fps) : "kayıt yok"),
+    kpi("O1", "kayıt yok")
   ].join("");
+  halkaCiz();
+  izlemeCiz();
   uyarilarCiz();
   oneriCiz();
   dagilimCiz(kodlar);
   ilerlemeCiz();
 }
 
-function kpi(etiket, deger) {
-  return "<article class=\"kpi-kart\"><span>" + kacis(etiket) + "</span><strong>" + kacis(deger) + "</strong></article>";
+function halkaCiz() {
+  var halka = document.getElementById("halka");
+  var deger = document.getElementById("halka-deger");
+  var alt = document.getElementById("halka-alt");
+  if (!halka || !deger || !alt) {
+    return;
+  }
+  var parcalar = (durum.karar && durum.karar.parts) || [];
+  var tam = parcalar.filter(function (parca) {
+    return parca.assembly_state === "FULL" && parca.visibility === "VISIBLE";
+  }).length;
+  if (!parcalar.length) {
+    halka.style.setProperty("--dolu", "0%");
+    deger.textContent = "—";
+    alt.textContent = "kayıt yok";
+    return;
+  }
+  halka.style.setProperty("--dolu", Math.round(tam / parcalar.length * 100) + "%");
+  deger.textContent = tam + " / " + parcalar.length;
+  alt.textContent = "tam ve görünür";
+}
+
+function izlemeCiz() {
+  var kok = document.getElementById("izleme");
+  if (!kok) {
+    return;
+  }
+  var bulgular = (durum.karar && durum.karar.findings) || [];
+  if (!durum.karar) {
+    kok.innerHTML = "<p class=\"bos\">Karar kaydı yok. Uyarı uydurulmadı.</p>";
+    return;
+  }
+  if (!bulgular.length) {
+    kok.innerHTML = "<p class=\"bos\">Bu kararda bulgu yok.</p>";
+    return;
+  }
+  kok.innerHTML = bulgular.map(function (bulgu) {
+    return "<div class=\"iz-satir\"><span>" + kacis(degerYaz(bulgu.error_code)) + "</span><strong>" + kacis(degerYaz(bulgu.part_id)) + "</strong><em>" + kacis(degerYaz(bulgu.explanation)) + "</em></div>";
+  }).join("");
+}
+
+function kpi(etiket, deger, sinif) {
+  return "<article class=\"kpi-kart " + (sinif || "") + "\"><span>" + kacis(etiket) + "</span><strong>" + kacis(deger) + "</strong></article>";
 }
 
 function uyarilarCiz() {
@@ -528,21 +632,13 @@ function oneriCiz() {
   var kok = document.getElementById("oneri");
   var plan = durum.recovery;
   if (!plan) {
-    kok.innerHTML = "<p class=\"bos\">" + kacis(kurtarmaBosMetin()) + "</p>";
+    kok.innerHTML = "";
     return;
   }
   var ilk = (plan.ordered_actions || [])[0];
-  var metin = plan.status === "PLAN_FOUND"
-    ? "Plan bulundu. Uygulanmış düzeltme değildir. Uygulanmadı."
-    : plan.status === "NO_VALID_PLAN"
-      ? "Geçerli plan yok. Bu etiket arama sınırı değildir."
-      : plan.status === "NOT_REQUIRED"
-        ? "Kayıt plan gerekmediğini söylüyor. Montaj tamamlandı demek değildir."
-        : "Plan durumu kayıtta yok.";
-  var adim = ilk
-    ? "<p>" + kacis(eylemYaz(ilk.action)) + " · " + kacis(degerYaz(ilk.part_id || ilk.region_id)) + (ilk.description ? "<br>" + kacis(ilk.description) : "") + "</p>"
+  kok.innerHTML = ilk
+    ? "<p class=\"bos\">İlk adım</p><p>" + kacis(eylemYaz(ilk.action)) + " · " + kacis(degerYaz(ilk.part_id || ilk.region_id)) + (ilk.description ? "<br>" + kacis(ilk.description) : "") + "</p>"
     : "<p class=\"bos\">Sıralı işlem yok.</p>";
-  kok.innerHTML = "<p class=\"cagri\">" + kacis(metin) + "</p>" + adim;
 }
 
 function dagilimCiz(kodlar) {

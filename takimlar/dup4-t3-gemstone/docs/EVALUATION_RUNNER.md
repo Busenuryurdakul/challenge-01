@@ -1,6 +1,6 @@
 # V1.3 değerlendirme çalıştırıcısı
 
-Bu katman hazırlıktır. `degerlendir.sh` değişmez. Eski kare/daire denemesi `model/` ve `test-seti/` içinde durur. `docs/ARSIV_PLANI.md` yedeği, V1.3 modeli ve sıralı bağımsız oturum hazır olmadan uygulanmaz.
+`degerlendir.sh` V1.3 çalıştırıcısını çağırır. Kutu F1 `kutu-test-seti/` üzerindedir. Eski kare/daire denemesi bu paylaşıma girmez. `docs/ARSIV_PLANI.md` yedeği, sıralı bağımsız oturum hazır olmadan jüri yolunu boşaltmaz.
 
 ## Jüri arayüzü
 
@@ -39,4 +39,4 @@ Sıra şöyledir: kare/daire seti, bağımsız manifest, V1.3 ONNX, oturum kimli
 
 A, B, C ve D aynı karar noktalarında puanlanır. `sonuc.json` içindeki tek sayı, D deneyinin karar noktası Micro F1 değeridir. MCRA ve Verify `rapor.json` içindedir ve F1 alanına eklenmez. Payda sıfırsa gövde yazılmaz.
 
-Bu makinede bağımsız montaj seti, V1.3 ONNX, karar motoru ve doğrulanmış üretim reçetesi yoktur. Eski `agirliklar.json` V1.3 modeli değildir.
+Bu depoda bağımsız montaj seti, yayımlanmış V19 ONNX, üretimde hazır karar motoru ve doğrulanmış üretim reçetesi yoktur. Yerel ağırlık AGPL-3.0 koşulları karşılanmadan konmaz. Eski `agirliklar.json` V1.3 modeli değildir.

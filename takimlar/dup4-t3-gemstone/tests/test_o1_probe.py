@@ -34,7 +34,10 @@ def test_bu_makine_kart_degildir():
     assert sonuc["tidl_dogrulandi"] is False
     assert sonuc["metrik"] is None
     assert "tidl_saglayici_calistirilmadi" in sonuc["eksikler"]
-    assert "v13_onnx_yok" in sonuc["eksikler"]
+    if (KOK / "model" / "v19_best.onnx").is_file():
+        assert "v13_onnx_yok" not in sonuc["eksikler"]
+    else:
+        assert "v13_onnx_yok" in sonuc["eksikler"]
     assert "fps" not in sonuc
 
 

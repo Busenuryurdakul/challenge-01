@@ -273,7 +273,10 @@ def test_verify_f1_disinda():
 def test_resmi_sonuc_yazilmaz():
     kosul = resmi_kosullar()
     assert kosul["bagimsiz_test"] is False
-    assert kosul["calisan_model"] is False
+    if (KOK / "model" / "v19_best.onnx").is_file():
+        assert kosul["calisan_model"] is True
+    else:
+        assert kosul["calisan_model"] is False
     metrik = hesapla(
         [_beklenen(["E01"])],
         [_tahmin(["E01"], "D", "decision_engine")],

@@ -8,12 +8,12 @@ Bu liste izlenen `feature/full-integration` ağacına bakar. Eski kare/daire den
 | --- | --- | --- | --- |
 | `README.md` | Türkçe ve şablon başlıkları duruyor | Kaptan ve üye GitHub adları boş | Başlıklar `sablon/README.md` ile karşılaştırılır |
 | `LICENSE` | MIT gövdesi duruyor | Üçüncü taraf ağırlık lisansı birlikte çözülmedi | `docs/LICENSE_AND_DEPENDENCIES.md` |
-| `src/` | Uygulama, kenar, kurtarma, değerlendirme ve görüntü uyarlaması var | Karar motoru bağlanmadı | `py -3 tests/test_app.py` |
+| `src/` | Uygulama, kenar, kurtarma, değerlendirme, görüntü uyarlaması ve karar paketi var | Üretim `hazir()` false kalır. `karar_motoru_yok` ile durur | `py -3 tests/test_app.py` |
 | `requirements.txt`, `apt.txt` | Kurulacak satır yok | Sabit sürüm gerekirse `paket==sürüm` ve `paket=sürüm` | `olcum/kontrol.py` bağımlılık kuralı. Bu kopyadaki `kontrol.py` değiştirilmiş olduğu için çalıştırılmadı |
 | `docs/` | Mimari, algoritma, O1, lisans ve test planı var | Düzenek fotoğrafı yok | Dosya listesi |
-| `degerlendir.sh` | İzlenen ağaçta yok | Jüri bu adı çalıştırır | `olcum/calistir.py` eksik dosyada `eksik_dosya` döner |
-| `model/` | İzlenen klasör yok | V1.3 ONNX veya üç alanlı `indir.txt` | `kontrol.py` model kuralı |
-| `test-seti/` | İzlenen klasör yok | Eğitimde kullanılmamış sıralı oturum | `manifest.json` ve `expected.json` yalnız puanlama içindir |
+| `degerlendir.sh` | V1.3 çalıştırıcısını çağırır | Bağımsız oturum yokken `sonuc.json` yazılmaz | Çıkış 0 yalnız geçerli `sonuc.json` ile geçerlidir |
+| `model/` | `README.md` boyut ve SHA256 yazar. Ağırlık depoya konmaz | AGPL-3.0 dağıtımı çözülmedi. TIDL derlemesi yok | Dosya yokken kenar kapısı `model_yok` verir |
+| `test-seti/` | Manifest fiziksel veri olmadığını yazar | Sıralı oturum ve `expected.json` yok | Kutu seti `kutu-test-seti/` altındadır |
 
 ## O1 kartına aktarılacak dosyalar
 

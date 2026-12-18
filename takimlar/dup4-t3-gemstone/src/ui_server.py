@@ -12,6 +12,12 @@ from urllib.parse import unquote, urlparse
 from urllib.request import urlopen
 
 KOK = Path(__file__).resolve().parents[1]
+GORSEL_UZANTI = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
 if str(KOK / "src") not in sys.path:
     sys.path.insert(0, str(KOK / "src"))
 
@@ -52,10 +58,37 @@ class YerelArayuz(BaseHTTPRequestHandler):
             self._govde(200, "application/json; charset=utf-8", govde)
             return
         izin = IZINLI.get(yol)
+        if izin is None:
+            izin = self._gorsel(yol)
         if izin is None or not izin[0].is_file():
             self.send_error(404)
             return
         self._govde(200, izin[1], izin[0].read_bytes())
+
+    def _gorsel(self, yol):
+        if yol.startswith("/ui/gorsel/"):
+            ad = yol[len("/ui/gorsel/"):]
+            if not ad or "/" in ad or ad in (".", ".."):
+                return None
+            hedef = (KOK / "ui" / "gorsel" / ad).resolve()
+            beklenen = (KOK / "ui" / "gorsel").resolve()
+            if hedef.parent != beklenen:
+                return None
+            tur = GORSEL_UZANTI.get(hedef.suffix.lower())
+            return (hedef, tur) if tur else None
+        if not yol.startswith("/goruntu/"):
+            return None
+        parcalar = [parca for parca in yol[len("/goruntu/"):].split("/") if parca]
+        if not parcalar or any(parca in (".", "..") for parca in parcalar):
+            return None
+        hedef = (KOK.joinpath(*parcalar)).resolve()
+        kok = KOK.resolve()
+        if hedef != kok and kok not in hedef.parents:
+            return None
+        tur = GORSEL_UZANTI.get(hedef.suffix.lower())
+        if tur is None or hedef.name == "expected.json":
+            return None
+        return (hedef, tur)
 
     def log_message(self, bicim, *args):
         return

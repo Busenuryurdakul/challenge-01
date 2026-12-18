@@ -1,6 +1,6 @@
 # Operatör arayüzü
 
-Ekran `ui/` altındadır. Statik HTML, CSS ve JavaScript'tir. Algoritma çalıştırmaz ve dört mesajın şemasını değiştirmez. Yerleşim, Stitch projesindeki Montaj Zekası panosunun menü ve kart düzenini izler. O panodaki yüzde, FPS, kullanıcı ve üretim adetleri bu ekrana yazılmaz.
+Ekran `ui/` altındadır. Statik HTML, CSS ve JavaScript'tir. Algoritma çalıştırmaz ve dört mesajın şemasını değiştirmez. Görünüm, koyu cam bir fabrika panosudur. Halka, tam ve görünür parça sayısının karar kaydındaki parça sayısına oranıdır. Yüzde, ton, enerji veya kirlilik ölçümü yazılmaz. Genel bakışta kamera ortadadır; canlı denetimde aynı kare o ekrana taşınır. Karar, düzeltme ve kayıtlar ayrı ekranlardır. FPS ve O1 için ölçüm kaydı yoktur.
 
 Kayıtlar üç yoldan gelir:
 
@@ -12,7 +12,7 @@ Boş alan boş kalır. Ölçü, kutu, risk, hata, plan veya doğrulama uydurulma
 
 | Bileşen | Okuduğu yer |
 | --- | --- |
-| Kamera alanı | Observation `image` ve `bbox`. Dosya yolu yoksa görüntü dosyası yok yazılır. |
+| Kamera alanı | Observation `image` ve `bbox`. Dosya yolu varsa kutu o görüntünün üzerindedir. Yol yoksa parça seti fotoğrafı gösterilir ve kutu çizilmez; bu fotoğraf kayıttaki kare değildir. |
 | Algılanan parçalar | Observation `parts` |
 | Montaj durumları | Decision `parts`. `UNKNOWN` ve örtülü parça doğrulanmış sayılmaz. |
 | Predict | Decision `risk` ve `blocked_actions` |
@@ -22,7 +22,7 @@ Boş alan boş kalır. Ölçü, kutu, risk, hata, plan veya doğrulama uydurulma
 | Verify | Verification `result`, `unresolved_errors`, `new_observation_ids` |
 | Oturum | Dört mesajın `session_id`, `decision_point_id`, `timestamp_ms` |
 | Reçete | `verification` ve `production_plan_allowed` |
-| Bağlantı | Hangi kaydın yüklü olduğu. O1 bağlantı kaydı bu ekranda yoktur. |
+| Bağlantı | Hangi kaydın yüklü olduğu. O1, FPS ve gecikme ölçümü bu ekranda yoktur. |
 
 `PLAN_FOUND` plan bulundu demektir. Uygulanmış düzeltme olarak gösterilmez. Recovery mesajı yoksa ekran `recovery_durum.json` içindeki nedeni yazar. Bu neden, yol bulunamadığı anlamına gelmez. `UNVERIFIED` kanıt yetersizliğidir. Temsilî `SUCCESS` gerçek montaj başarısı ve yarışma skoru değildir. Canlı kayıtta `cikarim_yapildi` yoktur.
 
