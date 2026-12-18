@@ -9,6 +9,7 @@ Ultralytics agirliklari AGPL-3.0. Pip onnxruntime O1 ortamina kurulmaz.
 
 import cv2 as cv, numpy as np, time, json, argparse, os, hashlib
 from pathlib import Path
+from .evidence import assess_slot, calibrated_strip, bearing_retry_roi, shift_detection
 NAMES=['shaft','bearing','washer','circlip','cover']
 def prep(img):
     h,w=img.shape[:2];r=min(320/w,320/h)
@@ -59,9 +60,9 @@ def detect(s,img,threshold=.25):
     return result
 
 def gap(frame,cal):
-    if not cal or not cal.get('validated') or list(frame.shape[1::-1])!=cal['size']:return None
-    x,y,r,b=cal['strip'];scale=cal['mm_per_px']
-    if not (0<=x<r<=frame.shape[1] and 0<=y<b<=frame.shape[0] and scale>0):return None
+    checked=calibrated_strip(cal,frame.shape[1::-1])
+    if checked is None:return None
+    (x,y,r,b),scale=checked
     gray=cv.cvtColor(frame[y:b,x:r],cv.COLOR_BGR2GRAY)
     edges=cv.Canny(cv.GaussianBlur(gray,(3,3),0),40,120)
     ids=np.where((edges>0).mean(axis=1)>.65)[0]
@@ -69,20 +70,41 @@ def gap(frame,cal):
     if len(groups)!=2:return None
     return round(float(np.median(groups[1])-np.median(groups[0]))*scale,4)
 
-def observe(img,dets,cfg,index,ms,event='OBSERVE',visible=None):
+def retry_bearing(s,img,dets,cfg,visible):
+    # Deneysel: varsayılan kapalı. Sadece onaylı görünür ve özel ROI ile tek ek geçiş.
+    roi=bearing_retry_roi(dets,cfg,visible,list(img.shape[1::-1]))
+    if roi is None:return dets,False
+    x,y,r,b=roi
+    extra=[shift_detection(d,x,y) for d in detect(s,img[y:b,x:r]) if d['name']=='bearing']
+    return [*dets,*extra],True
+
+def observe(img,dets,cfg,index,ms,event='OBSERVE',visible=None,diagnostics=None):
     if event not in ['OBSERVE','INSTALL','REMOVE','CHANGE','CLOSE','RECHECK']:raise ValueError(event)
-    if cfg['size']!=list(img.shape[1::-1]):raise ValueError('Recalibrate ROI resolution')
+    size=list(img.shape[1::-1])
+    if cfg['size']!=size:raise ValueError('Recalibrate ROI resolution')
     out=[];sid=cfg['session_id']
     for pid,slot in cfg['slots'].items():
-        x,y,r,b=slot['roi']
-        candidates=[d for d in dets if d['name']==slot['name'] and x<=d['center'][0]<r and y<=d['center'][1]<b]
-        d=candidates[0] if len(candidates)==1 else None
-        vis=(visible or {}).get(pid,'UNKNOWN')
-        if vis not in ['VISIBLE','OCCLUDED','UNKNOWN']:raise ValueError(vis)
-        if len(candidates)>1 or (d and d['confidence']<cfg['min_conf']):vis='UNKNOWN'
-        g=gap(img,cfg.get('calibration')) if d and slot['name']=='bearing' and vis=='VISIBLE' else None
+        d,vis,reason=assess_slot(dets,slot,size,cfg['min_conf'],(visible or {}).get(pid,'UNKNOWN'))
+        g=None
+        gap_status='NOT_APPLICABLE'
+        if slot['name']=='bearing':
+            if d and vis=='VISIBLE':
+                if calibrated_strip(cfg.get('calibration'),size) is None:
+                    gap_status='CALIBRATION_REQUIRED'
+                else:
+                    g=gap(img,cfg.get('calibration'))
+                    gap_status='MEASURED' if g is not None else 'GAP_UNMEASURABLE'
+            else:
+                gap_status='INSUFFICIENT_VISUAL_EVIDENCE'
+        eid=f'{sid}-{index}-{pid}'
+        # Tanı JSONL dışında V1.3 şemasına yeni alan eklenmez.
+        if diagnostics is not None:
+            diagnostics.append(dict(part_id=pid,evidence_id=eid,reason=reason,gap_status=gap_status,
+                candidate_count=sum(1 for q in dets if q.get('name')==slot['name']),
+                candidate_confidence=d['confidence'] if d else None,
+                candidate_origin=d.get('origin','full_frame') if d else None))
         out.append(dict(session_id=sid,frame_id=index,timestamp_ms=ms,part_id=pid,bbox=d['bbox'] if d else None,
-            confidence=d['confidence'] if d else 0.,visibility=vis,gap_mm=g,evidence_id=f'{sid}-{index}-{pid}',event_type=event))
+            confidence=d['confidence'] if d else None,visibility=vis,gap_mm=g,evidence_id=eid,event_type=event))
     return out
 
 def main():
@@ -97,6 +119,7 @@ def main():
     p.add_argument('--events',help='Operator JSONL indexed by video frame')
     p.add_argument('--session-id')
     p.add_argument('--gst',action='store_true')
+    p.add_argument('--bearing-roi-retry',action='store_true',help='Experimental; one extra inference with observed visible B1 and specific ROI')
     a=p.parse_args()
     import sys
     kok=Path(__file__).resolve().parents[2]
@@ -141,8 +164,11 @@ def main():
             ms=round((time.perf_counter()-start)*1000 if live else cap.get(cv.CAP_PROP_POS_MSEC) if cap else 0)
             dets=detect(s,img)
             event,vis=events.pop(i,('OBSERVE',{}))
-            obs=observe(img,dets,cfg,i,ms,event,vis)
-            handle.write(json.dumps(dict(observations=obs,detections=dets))+'\n')
+            retried=False
+            if a.bearing_roi_retry:dets,retried=retry_bearing(s,img,dets,cfg,vis)
+            diagnostics=[]
+            obs=observe(img,dets,cfg,i,ms,event,vis,diagnostics)
+            handle.write(json.dumps(dict(observations=obs,detections=dets,diagnostics=diagnostics,bearing_roi_retry=retried))+'\n')
             times.append(1000*(time.perf_counter()-tick))
     if cap:cap.release()
     if not times:raise RuntimeError('no frames')

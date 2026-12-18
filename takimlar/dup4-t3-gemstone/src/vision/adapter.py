@@ -6,6 +6,7 @@ OpenCV Apache-2.0, NumPy BSD-3-Clause ve ONNX Runtime MIT bu modülde içe aktar
 """
 
 from pathlib import Path
+import math
 
 from core.contracts import mesaj_dogrula
 from core.init import UygulamaHatasi
@@ -72,7 +73,7 @@ def kutuyu_cevir(kutu):
         return None
     if not isinstance(kutu, (list, tuple)) or len(kutu) != 4:
         return None
-    if any(type(deger) not in (int, float) for deger in kutu):
+    if any(type(deger) not in (int, float) or not math.isfinite(deger) for deger in kutu):
         return None
     sol, ust, sag, alt = kutu
     genislik = sag - sol
@@ -143,10 +144,14 @@ def _parca(kimlik, sinif, sira, bolge, satirlar, oturum, kare, kalibrasyon):
     satir = satirlar[0]
     gorunur = satir.get("visibility")
     kutu = kutuyu_cevir(satir.get("bbox"))
+    if (gorunur == "VISIBLE" and "bbox" in satir and satir["bbox"] is None
+            and "confidence" in satir and satir["confidence"] is None):
+        # Görünür bölgede tespit yok. Montaj durumuna karar motoru karar verir.
+        return _bos(kimlik, sinif, sira, bolge, oturum, kare, "VISIBLE", satir.get("evidence_id"))
     if gorunur not in ("VISIBLE", "OCCLUDED", "UNKNOWN") or kutu is None or gorunur != "VISIBLE":
         return _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN")
     guven = satir.get("confidence")
-    if type(guven) not in (int, float) or isinstance(guven, bool) or not 0 <= guven <= 1:
+    if type(guven) not in (int, float) or isinstance(guven, bool) or not math.isfinite(guven) or not 0 <= guven <= 1:
         return _bos(kimlik, sinif, sira, bolge, oturum, kare)
     return {
         "part_id": kimlik,
@@ -164,7 +169,7 @@ def _parca(kimlik, sinif, sira, bolge, satirlar, oturum, kare, kalibrasyon):
 def _bosluk(kimlik, deger, kalibrasyon):
     if kimlik != "bearing_1" or not _olculmus(kalibrasyon):
         return None
-    if type(deger) not in (int, float) or isinstance(deger, bool) or deger < 0:
+    if type(deger) not in (int, float) or isinstance(deger, bool) or not math.isfinite(deger) or deger < 0:
         return None
     return deger
 
@@ -173,10 +178,10 @@ def _olculmus(kalibrasyon):
     if not isinstance(kalibrasyon, dict) or kalibrasyon.get("validated") is not True:
         return False
     olcek = kalibrasyon.get("mm_per_px")
-    return type(olcek) in (int, float) and not isinstance(olcek, bool) and olcek > 0
+    return type(olcek) in (int, float) and not isinstance(olcek, bool) and math.isfinite(olcek) and olcek > 0
 
 
-def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
+def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN", kanit=None):
     return {
         "part_id": kimlik,
         "region_id": bolge,
@@ -184,9 +189,9 @@ def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
         "class_name": sinif,
         "bbox": None,
         "confidence": None,
-        "visibility": gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN",
+        "visibility": gorunur if gorunur in ("VISIBLE", "OCCLUDED", "UNKNOWN") else "UNKNOWN",
         "gap_mm": None,
-        "evidence_id": "ev_{0}_{1}".format(oturum, kimlik),
+        "evidence_id": kanit if isinstance(kanit, str) and kanit else "ev_{0}_{1}_{2}".format(oturum, kare, kimlik),
     }
 
 
