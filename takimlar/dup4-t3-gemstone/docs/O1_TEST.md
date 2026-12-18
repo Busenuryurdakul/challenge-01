@@ -1,6 +1,6 @@
 # O1 test hazırlığı
 
-Bu liste kartta yapılacak işi ayırır. Bu makinede yeni kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir.
+Bu liste kartta yapılacak işi ayırır. Bu makinede yeni kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir. Kart günü sırası `docs/O1_KART_TEST.md` içindedir.
 
 Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz.
 

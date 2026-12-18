@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent
-TAKIM = KOK.parent
 sys.path.insert(0, str(KOK / "src"))
 
 GEREKLI = (
@@ -48,9 +47,32 @@ def _hata(kod):
     raise SystemExit(kod)
 
 
+def _model_durumu():
+    from core.init import UygulamaHatasi
+    from vision.adapter import model_kapisi
+
+    ayar = json.loads((KOK / "configs" / "edge_config.json").read_text(encoding="utf-8"))
+    goreli = ayar.get("model", {}).get("path")
+    if not isinstance(goreli, str) or not goreli:
+        return "model_yok"
+    yol = Path(goreli)
+    if yol.is_absolute():
+        _hata("model_yolu_mutlak")
+    hedef = (KOK / yol).resolve()
+    try:
+        hedef.relative_to(KOK.resolve())
+    except ValueError:
+        _hata("model_yolu_paket_disi")
+    try:
+        model_kapisi(str(hedef))
+    except UygulamaHatasi as exc:
+        if getattr(exc, "kod", None) == "model_yok":
+            return "model_yok"
+        raise
+    return "model_var"
+
+
 def main():
-    if not (TAKIM / "o1-aktarim").is_dir():
-        _hata("o1_aktarim_yok")
     for goreli in GEREKLI:
         if not (KOK / goreli).is_file():
             _hata("eksik:" + goreli)
@@ -102,11 +124,13 @@ def main():
             continue
         ozet, goreli = satir.split("  ", 1)
         yol = KOK / goreli
+        if not yol.is_file():
+            _hata("eksik:" + goreli)
         if hashlib.sha256(yol.read_bytes()).hexdigest() != ozet:
             _hata("manifest:" + goreli)
     print("o1-uctan-uca dogrulandi")
     print("agirlik_yok")
-    print("o1-aktarim_duruyor")
+    print(_model_durumu())
     print("uretim_kapisi_kapali")
 
 

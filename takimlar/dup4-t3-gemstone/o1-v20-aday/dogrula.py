@@ -40,9 +40,25 @@ def _hata(kod):
     raise SystemExit(kod)
 
 
+def _model_durumu():
+    from core.init import UygulamaHatasi
+    from vision.adapter import model_kapisi
+
+    adaylar = (
+        KOK / "model" / "v20_aday_best.onnx",
+        TAKIM / "training" / "v20-aday" / "cikti" / "v20_aday_best.onnx",
+    )
+    for hedef in adaylar:
+        try:
+            model_kapisi(str(hedef))
+            return "model_var"
+        except UygulamaHatasi as exc:
+            if getattr(exc, "kod", None) != "model_yok":
+                raise
+    return "model_yok"
+
+
 def main():
-    if not (TAKIM / "o1-uctan-uca").is_dir():
-        _hata("o1_uctan_uca_yok")
     for goreli in GEREKLI:
         if not (KOK / goreli).is_file():
             _hata("eksik:" + goreli)
@@ -96,15 +112,13 @@ def main():
             continue
         ozet, goreli = satir.split("  ", 1)
         yol = KOK / goreli
+        if not yol.is_file():
+            _hata("eksik:" + goreli)
         if hashlib.sha256(yol.read_bytes()).hexdigest() != ozet:
             _hata("manifest:" + goreli)
     print("o1-v20-aday dogrulandi")
     print("agirlik_yok")
-    print("o1-uctan-uca_duruyor")
-    if (TAKIM / "o1-aktarim").is_dir():
-        print("o1-aktarim_duruyor")
-    else:
-        print("o1-aktarim_yayin_disi")
+    print(_model_durumu())
     print("uretim_kapisi_kapali")
 
 
