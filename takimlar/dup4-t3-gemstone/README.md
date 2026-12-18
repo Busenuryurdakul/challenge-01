@@ -60,11 +60,11 @@ py -3 src/ui_server.py --kayit kayitlar
 - **Görev türü:** Parça kutusu tespiti. Karar noktası hata kodu ayrı katmandadır.
 - **Başarım metriği ve gerekçesi:** Karar noktası bazlı Micro F1. Jüri `degerlendir.sh` V1.3 çalıştırıcısını çağırır. Kutu F1 ayrı ölçümdür; IoU 0,50 ve güven eşiği 0,50. Aynı anda birden fazla hata kodu olabildiği için tek oturum etiketi kullanılmaz. MCRA başarısı ve Verify F1 dışındadır.
 - **Eğitim verisi:** Yerelde `training/v19/veri` altında 2.026 eğitim, 172 doğrulama görüntüsü vardır. Ayrıntı `training/v19/OKU.md` içindedir. Video paylaşım izinleri doğrulanmadığı için eğitim görüntüleri bu depoya konmaz.
-- **Test verisi:** `kutu-test-seti/` V19 test bölümünün 301 görüntüsüdür. Bu set kutu F1 içindir. `test-seti/` sıralı montaj oturumu içindir. `manifest.json` fiziksel veri toplanmadığını yazar. `expected.json` henüz yoktur.
+- **Test verisi:** `kutu-test-seti/` V19 test bölümünün 301 görüntüsüdür. Bu dosyalar yereldeki eğitim paketinin test bölümüyle aynıdır. Video paylaşım izinleri doğrulanmadı. Kaynak envanteri `docs/TEST_IMAGE_SOURCE_INVENTORY.md` içindedir. Bu set kutu F1 içindir. `test-seti/` sıralı montaj oturumu içindir. `manifest.json` fiziksel veri toplanmadığını yazar. `expected.json` henüz yoktur. Sentetik E01–E04 senaryoları `docs/ASSEMBLY_VERIFICATION.md` içindedir ve fiziksel test değildir.
 - **Eğitim süreci:** V19, V18 ağırlıklarından iki tur ek eğitimdir. İlk 15 katman sabittir. Betikler `training/v19` içindedir. Kartta eğitim zorunlu değildir.
 - **Hızlandırıcıya derleme:** Seçilen yol TIDL'dir. Derleme yapılmadı.
 - **Hızlandırıcıda / CPU'da çalışan kısım:** YOLO çıkarımı TIDL üzerinde, geometri, DAMA, ADG ve MCRA ARM CPU üzerinde çalışacak biçimde ayrıldı. Bu ayrım kartta ölçülmedi. Yerel ölçüm CPU üzerindedir.
-- **Hazır model kullanıldıysa:** Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. AGPL-3.0 koşulları geçerlidir.
+- **Hazır model kullanıldıysa:** Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. Kaynak Ultralytics YOLO11'dir. Lisans AGPL-3.0'dır. Türev V19 ağırlıkları lisans yükümlülükleri kapanmadan yayımlanmaz. Ayrıntı `docs/MODEL_DISTRIBUTION.md` ve `THIRD_PARTY_NOTICES.md` içindedir.
 
 ## Sonuçlar
 
@@ -98,5 +98,5 @@ Takım iç belgeleri, veri sözleşmesi ve bu README, Cursor içindeki Grok ile 
 - **Takım Kaptanı:** GitHub kullanıcı adı henüz yazılmadı
 - **Üyeler:** GitHub kullanıcı adları henüz yazılmadı. Üç rol vardır: sistem entegrasyonu, karar motoru, görüntü.
 - **Danışman:** yok
-- **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
-- **Üçüncü taraf model, veri seti ve kütüphaneler:** Eğitim yığını Ultralytics, PyTorch ve YOLO'dur. Görüntü yığını OpenCV ve NumPy'dir. Aktarım yığını ONNX ve ONNX Runtime'dır. Sürümler jüri `requirements.txt` dosyasına yazılmadı. Üçüncü taraf veri seti kullanılmadı.
+- **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın. MIT metni değiştirilmedi. Ultralytics YOLO11 ve V19 türev ağırlıkları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkları MIT yapmaz. Birlikte dağıtım kapatılmadı. Uyumluluk iddiası yoktur.
+- **Üçüncü taraf model, veri seti ve kütüphaneler:** Eğitim yığını Ultralytics YOLO11, PyTorch ve YOLO'dur. YOLO11 lisansı AGPL-3.0'dır. Görüntü yığını OpenCV (Apache-2.0) ve NumPy (BSD-3-Clause) olur. Aktarım yığını ONNX ve ONNX Runtime olur; geliştirme paketinin lisansı MIT, karttaki TI derlemesi ayrı pakettir. Sürümler jüri `requirements.txt` dosyasına yazılmadı. Üçüncü taraf hazır montaj veri seti kullanılmadı. Yardımcı Wikimedia fotoğraflarının atfı `THIRD_PARTY_NOTICES.md` içindedir. V19 görüntülerinin video paylaşım izinleri doğrulanmadı.

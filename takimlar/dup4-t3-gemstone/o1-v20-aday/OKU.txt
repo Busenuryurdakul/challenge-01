@@ -1,0 +1,33 @@
+DUP4 T3 GEMSTONE O1 V20 aday paketi.
+
+Bu paket o1-uctan-uca ve o1-aktarim yerine geçmez. Eski paketler silinmedi.
+Ürün modeli kendiliğinden değişmez. V19 yedek yoldur. V21 arşiv adayıdır.
+
+Kapsam:
+- güncel adapter ve ROI dönüşümü
+- YOLO kaçırması ile boş yuva kanıtı ayrımı
+- karar motoru, DAMA, ADG
+- MCRA, Recover, Verify
+- değerlendirme çalıştırıcısı
+- aday yapılandırması configs/v20_aday.json
+
+Ağırlık:
+V20 .onnx ve .pt lisans kararı verilmeden bu pakete konmaz.
+Yerel aday yolu training/v20-aday/cikti/v20_aday_best.onnx olur.
+Dosya yokken görüntü kapısı model_yok verir.
+Bu paket herkese açık ağırlık yayını değildir.
+
+Üretim:
+configs/assembly_recipe.json UNVERIFIED kalır. production_plan_allowed false kalır.
+calibration null kalır. tolerance_mm null kalır.
+
+Yerel doğrulama:
+    py -3 dogrula.py
+
+Temsilî zincir:
+    py -3 calistir.py --kayit kayitlar
+
+O1 CPU adımları: CPU.md
+O1 TIDL adımları: TIDL.md
+
+Kart FPS, TIDL başarısı, fiziksel montaj ve yarışma skoru bu paketle üretilmez.

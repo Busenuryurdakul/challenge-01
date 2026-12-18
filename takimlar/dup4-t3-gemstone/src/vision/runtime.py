@@ -69,12 +69,19 @@ def gap(frame,cal):
     if len(groups)!=2:return None
     return round(float(np.median(groups[1])-np.median(groups[0]))*scale,4)
 
+def roi_kaynak(roi,cfg_size,img):
+    h,w=img.shape[:2]
+    if not isinstance(cfg_size,(list,tuple)) or len(cfg_size)!=2:raise ValueError('ROI size')
+    cw,ch=cfg_size
+    if type(cw) is not int or type(ch) is not int or cw<1 or ch<1:raise ValueError('ROI size')
+    sx,sy=w/float(cw),h/float(ch)
+    x,y,r,b=roi
+    return x*sx,y*sy,r*sx,b*sy
 def observe(img,dets,cfg,index,ms,event='OBSERVE',visible=None):
     if event not in ['OBSERVE','INSTALL','REMOVE','CHANGE','CLOSE','RECHECK']:raise ValueError(event)
-    if cfg['size']!=list(img.shape[1::-1]):raise ValueError('Recalibrate ROI resolution')
     out=[];sid=cfg['session_id']
     for pid,slot in cfg['slots'].items():
-        x,y,r,b=slot['roi']
+        x,y,r,b=roi_kaynak(slot['roi'],cfg['size'],img)
         candidates=[d for d in dets if d['name']==slot['name'] and x<=d['center'][0]<r and y<=d['center'][1]<b]
         d=candidates[0] if len(candidates)==1 else None
         vis=(visible or {}).get(pid,'UNKNOWN')

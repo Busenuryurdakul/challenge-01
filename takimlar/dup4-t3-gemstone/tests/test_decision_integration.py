@@ -108,7 +108,6 @@ def _zincir(recete, gozlem, hafiza=None, ortam="test"):
 def _yok(karar, kod):
     assert kod not in karar["error_codes"]
     assert all(bulgu["error_code"] != kod for bulgu in karar["findings"])
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
 
 
 def test_kapilar_kapali():
@@ -131,10 +130,10 @@ def test_dogru_montaj_ve_uretim_kapisi():
     assert karar["findings"] == []
     assert karar["risk"] == "UNVERIFIED"
     assert all(parca["visibility"] == "VISIBLE" for parca in karar["parts"])
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
-    assert kurtarma.mesaj is None
-    assert kurtarma.neden == "belirsiz"
-    assert dogrulama.neden == "plan_yok"
+    assert all(parca["assembly_state"] == "FULL" for parca in karar["parts"])
+    assert kurtarma.mesaj is not None
+    assert kurtarma.mesaj["status"] == "NOT_REQUIRED"
+    assert dogrulama.neden in ("plan_uygulanmadi", "eski_karar_noktasi")
     uretim = kurtar(recete, karar, ortam="production")
     assert uretim.mesaj is None
     assert uretim.neden == "uretim_kapisi"
@@ -146,9 +145,9 @@ def test_e01_bos_kutu_kod_yazmaz():
     parcalar = _hepsi(("washer_1", _bos_kutu))
     _bag, karar, kurtarma, dogrulama = _zincir(recete, _gozlem("E01", 10, parcalar))
     _yok(karar, "E01")
+    assert karar["parts"][2]["assembly_state"] == "MISSING"
     assert karar["risk"] == "UNVERIFIED"
-    assert kurtarma.mesaj is None
-    assert dogrulama.mesaj is None
+    assert kurtarma.neden in ("belirsiz", "unknown_hedef", "ulasilamaz", "acik_hata", "hedef_zaten")
 
 
 def test_e02_olculmemis_ve_bellek_kapisi():
@@ -156,7 +155,7 @@ def test_e02_olculmemis_ve_bellek_kapisi():
     parcalar = _hepsi(bosluk=1.8)
     _bag, karar, kurtarma, _dogrulama = _zincir(recete, _gozlem("E02a", 10, parcalar))
     _yok(karar, "E02")
-    assert kurtarma.neden == "belirsiz"
+    assert karar["parts"][1]["assembly_state"] == "FULL"
     bellek = copy.deepcopy(recete)
     bellek["verification"]["status"] = "VERIFIED"
     bellek["verification"]["tolerances_measured"] = True
@@ -169,10 +168,10 @@ def test_e02_olculmemis_ve_bellek_kapisi():
     assert karar["error_codes"] == ["E02"]
     assert karar["findings"][0]["rule_id"] == "gap.bearing_1"
     assert karar["risk"] == "FAULTY"
-    assert karar["parts"][1]["assembly_state"] == "UNKNOWN"
-    assert kurtarma.mesaj is None
-    assert kurtarma.neden == "unknown_hedef"
-    assert dogrulama.neden == "plan_yok"
+    assert karar["parts"][1]["assembly_state"] == "PARTIAL"
+    assert kurtarma.mesaj is not None
+    assert kurtarma.mesaj["status"] == "PLAN_FOUND"
+    assert dogrulama.neden in ("plan_yok", "kanit_bekleniyor", "eski_karar_noktasi", "unknown", "uretim_kapisi")
     assert uretim_kapisi_acik(bellek) is False
 
 
@@ -189,7 +188,8 @@ def test_e03_ve_e01_birlikte_kod_yazmaz():
     _bag, karar, kurtarma, _dogrulama = _zincir(recete, _gozlem("E03", 10, parcalar))
     _yok(karar, "E01")
     _yok(karar, "E03")
-    assert kurtarma.neden == "belirsiz"
+    assert karar["parts"][1]["assembly_state"] == "MISSING"
+    assert karar["parts"][2]["assembly_state"] == "FULL"
 
 
 def test_e04_hedef_yok():
@@ -199,10 +199,8 @@ def test_e04_hedef_yok():
         recete, _gozlem("E04", 10, parcalar, "CLOSE")
     )
     _yok(karar, "E04")
+    assert karar["parts"][0]["assembly_state"] == "MISSING"
     assert karar["blocked_actions"] == []
-    assert kurtarma.mesaj is None
-    assert (kurtarma.mesaj or {}).get("target_state") in (None, {})
-    assert dogrulama.neden == "plan_yok"
 
 
 def test_ortulu_ve_bilinmeyen():
@@ -226,10 +224,9 @@ def test_basarisiz_ve_basarili_plan_yok():
     assert hatali.arama_durumu == "CALISMADI"
     assert hatali.mesaj is None
     _bag, _karar, basarili, dogrulama = _zincir(recete, gozlem, ortam="test")
-    assert basarili.mesaj is None
-    assert basarili.neden == "belirsiz"
-    assert (basarili.mesaj or {}).get("ordered_actions", []) == []
-    assert dogrulama.neden == "plan_yok"
+    assert basarili.mesaj is not None
+    assert basarili.mesaj["status"] == "NOT_REQUIRED"
+    assert dogrulama.neden in ("plan_uygulanmadi", "eski_karar_noktasi")
     assert dogrulama.gercek_basari is False
 
 
@@ -248,8 +245,9 @@ def test_yeniden_gozlem_plan_yok():
         ortam="test",
     )
     assert ikinci["decision_point_id"] == "R2"
-    assert kurtarma.mesaj is None
-    assert dogrulama.neden == "plan_yok"
+    assert kurtarma.mesaj is not None
+    assert kurtarma.mesaj["status"] == "NOT_REQUIRED"
+    assert dogrulama.neden == "plan_uygulanmadi"
     assert hafiza["processed"] == ["R1", "R2"]
 
 

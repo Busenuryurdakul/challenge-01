@@ -6,6 +6,8 @@ var durum = {
   recovery: null,
   dogrulama: null,
   recete: null,
+  dama: null,
+  adg: null,
   kurtarmaNeden: null,
   dogrulamaNeden: null,
   canliKaynak: false,
@@ -75,6 +77,8 @@ document.getElementById("kayitlari-temizle").addEventListener("click", function 
     recovery: null,
     dogrulama: null,
     recete: null,
+    dama: null,
+    adg: null,
     kurtarmaNeden: null,
     dogrulamaNeden: null,
     canliKaynak: false,
@@ -183,6 +187,8 @@ function ciz() {
   durumlarCiz();
   predictCiz();
   detectCiz();
+  damaCiz();
+  adgCiz();
   planCiz();
   islemlerCiz();
   verifyCiz();
@@ -412,6 +418,44 @@ function detectCiz() {
   }).join("");
   var kodYazi = kodlar.length ? kodlar.map(kacis).join(", ") : "kod listesi boş";
   document.getElementById("detect").innerHTML = "<p>Kodlar: " + kodYazi + "</p><ul class=\"liste\">" + (liste || "<li>Açıklama yok.</li>") + "</ul>";
+}
+
+function damaCiz() {
+  var kok = document.getElementById("dama");
+  if (!kok) {
+    return;
+  }
+  var kayit = durum.dama;
+  if (!kayit) {
+    kok.innerHTML = "<p class=\"bos\">DAMA kaydı yok.</p>";
+    return;
+  }
+  var gecmis = kayit.history || [];
+  var liste = gecmis.map(function (satir, sira) {
+    return "<li>" + kacis(String(sira + 1)) + " · " + kacis(degerYaz(satir.decision_point_id)) + " · " + kacis(degerYaz(satir.event_type)) + " · " + kacis(zamanYaz(satir.timestamp_ms)) + "</li>";
+  }).join("");
+  kok.innerHTML = "<div class=\"meta\"><div><span>Oturum</span><strong>" + kacis(degerYaz(kayit.session_id)) + "</strong></div><div><span>Durum</span><strong>" + kacis(degerYaz(kayit.session_status)) + "</strong></div></div>" + (liste ? "<ul class=\"liste\">" + liste + "</ul>" : "<p class=\"bos\">İşlenmiş karar noktası yok.</p>");
+}
+
+function adgCiz() {
+  var kok = document.getElementById("adg");
+  if (!kok) {
+    return;
+  }
+  var kayit = durum.adg;
+  if (!kayit) {
+    kok.innerHTML = "<p class=\"bos\">ADG kaydı yok.</p>";
+    return;
+  }
+  var kenarlar = kayit.kenarlar || [];
+  var beklenen = kayit.beklenen_parcalar || [];
+  var liste = kenarlar.map(function (kenar) {
+    return "<li>" + kacis(degerYaz(kenar.once)) + " → " + kacis(degerYaz(kenar.sonra)) + "</li>";
+  }).join("");
+  var parcalar = beklenen.map(function (kimlik) {
+    return "<li>" + kacis(degerYaz(kimlik)) + "</li>";
+  }).join("");
+  kok.innerHTML = (liste ? "<p>Bağımlılıklar</p><ul class=\"liste\">" + liste + "</ul>" : "<p class=\"bos\">Doğrulanmış bağımlılık kenarı yok.</p>") + (parcalar ? "<p>Beklenen parçalar</p><ul class=\"liste\">" + parcalar + "</ul>" : "<p class=\"bos\">Doğrulanmış beklenen parça yok.</p>");
 }
 
 function planCiz() {
@@ -897,6 +941,8 @@ function canliUygula(paket) {
   durum.kurtarmaNeden = paket.kurtarma ? paket.kurtarma.neden : null;
   durum.dogrulama = paket.dogrulama ? paket.dogrulama.mesaj : null;
   durum.dogrulamaNeden = paket.dogrulama ? paket.dogrulama.neden : null;
+  durum.dama = paket.dama || null;
+  durum.adg = paket.adg || null;
   if (paket.uyari === "oturum_farkli" || paket.uyari === "karar_noktasi_farkli") {
     notYaz("Oturum veya karar noktası aynı değil. Ekran bunları birleştirmez.");
   } else if (paket.uyari === "kronoloji") {

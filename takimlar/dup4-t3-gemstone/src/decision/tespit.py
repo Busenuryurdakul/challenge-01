@@ -12,13 +12,32 @@ KARSILASTIR = {
 
 
 def parca_kaniti(parca):
-    """Kutu montaj durumu değildir. Boş kutu tek başına eksiklik değildir.
+    """Görünürlük, görsel tespit ve montaj durumu ayrı kalır.
 
-    Görünürlük ve montaj durumu ayrı kalır. Observation FULL veya MISSING çıkarmaz.
+    UNKNOWN veya OCCLUDED görünürlük FULL ya da MISSING olmaz.
+    VISIBLE bölgede geçerli kutu görsel varlıktır. Boş VISIBLE bölge görsel yokluktur.
+    Kutu tek başına fiziksel oturma ölçümü değildir.
     """
+    belirsiz = {"assembly_state": "UNKNOWN", "var": False, "yok": False}
     if not isinstance(parca, dict):
-        return {"assembly_state": "UNKNOWN", "var": False, "yok": False}
-    return {"assembly_state": "UNKNOWN", "var": False, "yok": False}
+        return belirsiz
+    if parca.get("visibility") != "VISIBLE":
+        return belirsiz
+    if _kutu_var(parca):
+        return {"assembly_state": "FULL", "var": True, "yok": False}
+    return {"assembly_state": "MISSING", "var": False, "yok": True}
+
+
+def _kutu_var(parca):
+    kutu = parca.get("bbox")
+    guven = parca.get("confidence")
+    if not isinstance(kutu, (list, tuple)) or len(kutu) != 4:
+        return False
+    if any(type(deger) not in (int, float) or isinstance(deger, bool) for deger in kutu):
+        return False
+    if kutu[2] <= 0 or kutu[3] <= 0:
+        return False
+    return type(guven) in (int, float) and not isinstance(guven, bool) and 0 <= guven <= 1
 
 
 def olcu_uyuyor(karsilastirici, olcu, limit):
@@ -57,6 +76,7 @@ def karar_govdesi(recete, gozlem):
             "visibility": parca["visibility"],
             "evidence_ids": [parca["evidence_id"]],
         }
+        kanit["kayit"] = kayit
         if parca.get("region_id"):
             kayit["region_id"] = parca["region_id"]
         parcalar.append(kayit)
@@ -67,6 +87,16 @@ def karar_govdesi(recete, gozlem):
     kapatma, engeller = _e04(recete, gozlem, kanitlar, bulgular)
     if olcu_eksik or kapatma == "eksik":
         belirsiz = True
+    if (recete.get("verification") or {}).get("status") != "VERIFIED":
+        belirsiz = True
+    for bulgu in bulgular:
+        if bulgu.get("error_code") != "E02":
+            continue
+        kanit = kanitlar.get(bulgu.get("part_id")) or {}
+        kayit = kanit.get("kayit")
+        if isinstance(kayit, dict) and kayit.get("visibility") == "VISIBLE":
+            kayit["assembly_state"] = "PARTIAL"
+            kanit["assembly_state"] = "PARTIAL"
     return {
         "schema_version": "1.3.0",
         "session_id": gozlem["session_id"],

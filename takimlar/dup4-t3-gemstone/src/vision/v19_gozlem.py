@@ -49,15 +49,21 @@ class V19Gozlem:
         gorunur = cerceve.get("visibility")
         if gorunur is not None and not isinstance(gorunur, dict):
             raise UygulamaHatasi("gorunurluk_yok")
-        satirlar = observe(
-            goruntu,
-            tespitler,
-            ayar,
-            cerceve.get("frame_id") or 0,
-            cerceve.get("timestamp_ms") if type(cerceve.get("timestamp_ms")) is int else 0,
-            cerceve.get("event_type") or "OBSERVE",
-            gorunur,
-        )
+        from vision.yuva_kaniti import satirlari_ayir
+
+        try:
+            satirlar = observe(
+                goruntu,
+                tespitler,
+                ayar,
+                cerceve.get("frame_id") or 0,
+                cerceve.get("timestamp_ms") if type(cerceve.get("timestamp_ms")) is int else 0,
+                cerceve.get("event_type") or "OBSERVE",
+                gorunur,
+            )
+        except (TypeError, ValueError, KeyError):
+            satirlar = _roi_yok(ayar, cerceve, gorunur)
+        satirlar = satirlari_ayir(goruntu, satirlar, ayar, gorunur, cerceve.get("occupancy"))
         for satir in satirlar:
             satir["part_id"] = YUVA.get(_ad(satir.get("part_id"), ayar), satir.get("part_id"))
             if satir.get("visibility") != "VISIBLE":
@@ -68,3 +74,24 @@ class V19Gozlem:
 def _ad(part_id, ayar):
     yuva = (ayar.get("slots") or {}).get(part_id) or {}
     return yuva.get("name")
+
+
+def _roi_yok(ayar, cerceve, gorunur):
+    satirlar = []
+    for pid in (ayar.get("slots") or {}):
+        vis = (gorunur or {}).get(pid, "UNKNOWN")
+        if vis not in ("VISIBLE", "OCCLUDED", "UNKNOWN"):
+            vis = "UNKNOWN"
+        satirlar.append({
+            "session_id": ayar.get("session_id") or cerceve.get("session_id"),
+            "frame_id": cerceve.get("frame_id") or 0,
+            "timestamp_ms": cerceve.get("timestamp_ms") if type(cerceve.get("timestamp_ms")) is int else 0,
+            "part_id": pid,
+            "bbox": None,
+            "confidence": 0.0,
+            "visibility": "UNKNOWN",
+            "gap_mm": None,
+            "evidence_id": "{0}-{1}-{2}".format(ayar.get("session_id") or "demo", cerceve.get("frame_id") or 0, pid),
+            "event_type": cerceve.get("event_type") or "OBSERVE",
+        })
+    return satirlar

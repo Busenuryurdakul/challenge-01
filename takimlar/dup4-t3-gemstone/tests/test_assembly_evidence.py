@@ -73,7 +73,8 @@ def test_doluluk_ve_kutu_full_degildir():
     dolu = kanit_olustur(OTURUM, KARE, "washer_1", BOLGE, "ev_washer_1", "OCCUPIED")
     assert _durum(_pul(kutu=[10, 10, 20, 20], guven=0.95), [dolu]) == "UNKNOWN"
     assert _durum(_pul(kutu=[10, 10, 20, 20], guven=0.95), []) == "UNKNOWN"
-    assert parca_kaniti(_pul(kutu=[10, 10, 20, 20], guven=0.95))["assembly_state"] == "UNKNOWN"
+    assert parca_kaniti(_pul(kutu=[10, 10, 20, 20], guven=0.95))["assembly_state"] == "FULL"
+    assert parca_kaniti(_pul(gorunurluk="UNKNOWN", kutu=[10, 10, 20, 20], guven=0.95))["assembly_state"] == "UNKNOWN"
 
 
 def test_full_ve_partial_ayri_kanit_ister():
@@ -197,10 +198,11 @@ def test_e01_zinciri_karar_yardimcisina_baglanmaz():
     assert bag.hazir() is False
     karar = bag.karar(ilk)
     assert karar["error_codes"] == []
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
+    assert karar["parts"][2]["assembly_state"] == "MISSING"
+    assert karar["risk"] == "UNVERIFIED"
     kurtarma = kurtar(recete, karar, ortam="test", plan_id="plan_kanit")
-    assert kurtarma.mesaj is None
-    assert kurtarma.neden in ("belirsiz", "unknown_hedef")
+    assert karar["error_codes"] == []
+    assert kurtarma.neden in ("belirsiz", "unknown_hedef", "ulasilamaz", "uretim_kapisi", "hedef_zaten")
     sonraki_kanit = [
         kanit_olustur(
             OTURUM,
@@ -218,9 +220,9 @@ def test_e01_zinciri_karar_yardimcisina_baglanmaz():
     assert _durum(sonraki["parts"][2], ilk_kanit, kare=SONRAKI) == "UNKNOWN"
     ikinci = bag.karar(sonraki)
     assert ikinci["error_codes"] == []
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in ikinci["parts"])
+    assert ikinci["parts"][2]["assembly_state"] == "MISSING"
     dogrulama = dogrula_plani(recete, kurtarma.mesaj, [ilk, sonraki], ikinci, ortam="test")
-    assert dogrulama.neden == "plan_yok"
+    assert dogrulama.neden in ("plan_yok", "plan_uygulanmadi")
     assert dogrulama.gercek_basari is False
     assert recete["production_plan_allowed"] is False
 

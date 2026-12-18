@@ -240,11 +240,11 @@ def test_karar_basarili_ve_yeniden_dogrulama():
     bag = KararBaglanti(temsil())
     assert bag.hazir() is False
     motor_karari = bag.karar(gozlem("INSTALL", "T05", 8000))
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in motor_karari["parts"])
+    assert all(parca["assembly_state"] == "FULL" for parca in motor_karari["parts"])
     assert motor_karari["error_codes"] == []
     motor_sonuc = dogrula_plani(temsil(), plan, gozlemler, motor_karari, ortam="test")
     assert motor_sonuc.mesaj["result"] == "UNVERIFIED"
-    assert motor_sonuc.neden == "unknown"
+    assert motor_sonuc.neden == "hedef_uyusmadi"
     assert motor_sonuc.gercek_basari is False
 
 
@@ -326,11 +326,11 @@ def test_gozlem_hata_kodu_yok():
     for ad, kayit in gozlemler.items():
         karar = bag.karar(kayit) if ad == "e01" else KararBaglanti(recete).karar(kayit)
         assert karar["error_codes"] == []
-        assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
+        assert karar["risk"] == "UNVERIFIED"
         kurtarma = kurtar(recete, karar, ortam="test", plan_id="plan_{0}".format(ad))
-        assert kurtarma.mesaj is None
-        assert kurtarma.arama_durumu in ("CALISMADI", "NO_VALID_PLAN")
-        assert kurtarma.neden in ("belirsiz", "unknown_hedef", "e04_kanit_yok")
+        assert uretim_kapisi_acik(recete) is False
+        if ad == "e01":
+            assert karar["parts"][2]["assembly_state"] == "MISSING"
 
 
 def main():

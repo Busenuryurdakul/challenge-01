@@ -1,6 +1,6 @@
 # kutu-test-seti/
 
-V19 tespit test bölümüdür. 301 görüntü vardır. Her görüntünün `etiketler/` altında aynı gövdeli YOLO etiketi durur.
+V19 tespit test bölümüdür. 301 görüntü vardır. Her görüntünün `etiketler/` altında aynı gövdeli YOLO etiketi durur. Bu görüntüler yereldeki `training/v19/veri/images/test` dosyalarıyla aynıdır. Video paylaşım izinleri doğrulanmadı.
 
 Sınıf sırası `siniflar.txt` içindedir: `shaft`, `bearing`, `washer`, `circlip`, `cover`.
 

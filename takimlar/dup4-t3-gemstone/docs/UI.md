@@ -17,6 +17,8 @@ Boş alan boş kalır. Ölçü, kutu, risk, hata, plan veya doğrulama uydurulma
 | Montaj durumları | Decision `parts`. `UNKNOWN` ve örtülü parça doğrulanmış sayılmaz. |
 | Predict | Decision `risk` ve `blocked_actions` |
 | Detect | Decision `error_codes` ve `findings` |
+| DAMA | `dama.json` oturum geçmişi |
+| ADG | `adg.json` kenarları ve beklenen parçalar |
 | MCRA planı | Recovery `status`, `target_state`, `addressed_error_codes` |
 | Sıralı işlemler | Recovery `ordered_actions` ve `operation_count` |
 | Verify | Verification `result`, `unresolved_errors`, `new_observation_ids` |

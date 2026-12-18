@@ -160,7 +160,7 @@ def test_dogru_montaj_valid_olmaz():
     assert karar["error_codes"] == []
     assert karar["findings"] == []
     assert karar["risk"] == "UNVERIFIED"
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
+    assert all(parca["assembly_state"] == "FULL" for parca in karar["parts"])
     assert all(parca["visibility"] == "VISIBLE" for parca in karar["parts"])
     assert karar["producer"] == "decision_engine"
     assert karar["experiment"] is None
@@ -172,14 +172,15 @@ def test_eksik_parca_kaniti():
     recete["sequence"] = {"status": "VERIFIED", "part_ids": ["washer_1"]}
     bos = [_bos(*kayit) if kayit[0] == "washer_1" else _kutu(*kayit) for kayit in PARCALAR]
     karar = KararBaglanti(recete).karar(_gozlem("T2", 10, bos))
-    assert karar["error_codes"] == []
-    assert karar["findings"] == []
-    assert karar["parts"][2]["assembly_state"] == "UNKNOWN"
-    assert karar["risk"] == "UNVERIFIED"
+    assert "E01" in karar["error_codes"]
+    assert karar["parts"][2]["assembly_state"] == "MISSING"
+    assert karar["risk"] == "FAULTY"
     ortulu = [_ortulu(*kayit, "OCCLUDED") if kayit[0] == "washer_1" else _kutu(*kayit) for kayit in PARCALAR]
     bilinmeyen = [_ortulu(*kayit, "UNKNOWN") if kayit[0] == "washer_1" else _kutu(*kayit) for kayit in PARCALAR]
     assert "E01" not in KararBaglanti(recete).karar(_gozlem("T3", 10, ortulu))["error_codes"]
+    assert KararBaglanti(recete).karar(_gozlem("T3b", 10, ortulu))["parts"][2]["assembly_state"] == "UNKNOWN"
     assert "E01" not in KararBaglanti(recete).karar(_gozlem("T4", 10, bilinmeyen))["error_codes"]
+    assert KararBaglanti(recete).karar(_gozlem("T4b", 10, bilinmeyen))["parts"][2]["assembly_state"] == "UNKNOWN"
     assert "E01" not in KararBaglanti(_uretim()).karar(_gozlem("T5", 10, bos))["error_codes"]
 
 
@@ -217,8 +218,9 @@ def test_sira_ihlali_ve_bos_graf():
         else:
             parcalar.append(_kutu(*kayit))
     karar = KararBaglanti(recete).karar(_gozlem("T10", 10, parcalar))
-    assert karar["error_codes"] == []
-    assert all(parca["assembly_state"] == "UNKNOWN" for parca in karar["parts"])
+    assert "E03" in karar["error_codes"]
+    assert karar["parts"][1]["assembly_state"] == "MISSING"
+    assert karar["parts"][2]["assembly_state"] == "FULL"
     belirsiz = []
     for kayit in PARCALAR:
         if kayit[0] == "bearing_1":
@@ -255,16 +257,16 @@ def test_kapatma_ihlali_ve_bos_kosul():
     ]
     bos = [_bos(*kayit) if kayit[0] == "shaft_1" else _kutu(*kayit) for kayit in PARCALAR]
     acik = KararBaglanti(recete).karar(_gozlem("T14", 10, bos, "OBSERVE"))
-    assert acik["error_codes"] == []
-    assert acik["risk"] == "UNVERIFIED"
-    assert acik["blocked_actions"] == []
+    assert "E04" not in acik["error_codes"]
+    assert acik["blocked_actions"] == [{"action": "CLOSE", "part_id": "cover_1"}]
     kapali = KararBaglanti(recete).karar(_gozlem("T15", 10, bos, "CLOSE"))
-    assert kapali["error_codes"] == []
-    assert kapali["risk"] == "UNVERIFIED"
+    assert "E04" in kapali["error_codes"]
+    assert kapali["risk"] == "FAULTY"
     assert "E04" not in KararBaglanti(_uretim()).karar(_gozlem("T16", 10, bos, "CLOSE"))["error_codes"]
     ortulu = [_ortulu(*kayit, "OCCLUDED") if kayit[0] == "shaft_1" else _kutu(*kayit) for kayit in PARCALAR]
     bekleyen = KararBaglanti(recete).karar(_gozlem("T17", 10, ortulu, "CLOSE"))
-    assert bekleyen["error_codes"] == []
+    assert "E04" not in bekleyen["error_codes"]
+    assert bekleyen["parts"][0]["assembly_state"] == "UNKNOWN"
     assert bekleyen["risk"] == "UNVERIFIED"
 
 

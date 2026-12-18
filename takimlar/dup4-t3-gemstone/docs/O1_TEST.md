@@ -1,25 +1,33 @@
 # O1 test hazırlığı
 
-Bu liste kartta yapılacak işi ayırır. Bu makinede kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir.
+Bu liste kartta yapılacak işi ayırır. Bu makinede yeni kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir.
 
 Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz.
 
-Bu makinede `sistemi_hazirla()` şu kaydı verdi: `o1_uzerinde` false, `tidl_dogrulandi` false, model `MODEL_YOK`, kamera `NOT_TESTED`, `cikarim_yapildi` false, `metrik` null. `cikarim_iste(None, False)` `model_yok` üretir.
+Önceki CPU kaydı `docs/O1_CPU_KAYITLARI.md` içindedir. O kayıt `o1_olcumu` false ve `tidl_aktif` false bırakır. TIDL sonucu yazılmaz.
 
 ## Karta giden paket
 
-Takım klasörünün izlenen ağacı kopyalanır. Ağırlık dosyası eklenmez. `configs/edge_config.json` içinde `model.path` null kalır.
+Takım klasörünün izlenen ağacı kopyalanır. Ağırlık dosyası AGPL-3.0 dağıtımı kapanmadan pakete konmaz. Yerel ürün yolu `model/v19_best.onnx` olur. `configs/edge_config.json` bu yolu yazar; `present` false kalır. `indir.txt` yoktur.
 
 | Dahil | Görevi |
 | --- | --- |
-| `src/` | Uygulama, kenar kapıları, görüntü uyarlaması, kurtarma, değerlendirme |
-| `configs/` | 320×320 beyanı, sınıf sırası, kalibrasyonu boş reçete |
+| `src/` | Uygulama, kenar kapıları, V19 gözlem köprüsü, karar yardımcıları, kurtarma, değerlendirme |
+| `configs/` | 320×320 beyanı, sınıf sırası, doğrulanmamış reçete |
+| `src/vision/v19_gozlem.py` | YOLO satırını Observation'a bağlar. Üretim kapısını açmaz |
+| `src/decision/` | DAMA, ADG ve E01–E04. `KararBaglanti.hazir()` false kalır |
+| `src/recovery/` | MCRA, Recover, Verify |
+| `src/evaluation/` | V1.3 çalıştırıcı ve oturum kayıt altyapısı |
 | `edge/o1_probe.py` | Dosya izi. `tidl_dogrulandi` false kalır |
-| `docs/O1.md`, `docs/hardware_setup.md`, `docs/EDGE_INTEGRATION.md`, bu dosya | Kart adımları |
-| `tests/test_o1_probe.py`, `tests/test_edge.py` | Kapıların bu makinedeki denetimi |
+| `docs/O1.md`, `docs/hardware_setup.md`, `docs/EDGE_INTEGRATION.md`, `docs/O1_CPU_KAYITLARI.md`, bu dosya | Kart adımları |
+| `tests/test_o1_probe.py`, `tests/test_edge.py`, `tests/test_assembly_scenarios.py` | Kapıların bu makinedeki denetimi |
 | `requirements.txt`, `apt.txt` | Boş kurulum. Jüri bu dosyaları kullanır |
+| `kutu-test-seti/` | 301 görüntülük kutu ölçümü. Paylaşım izni doğrulanmadı |
+| `test-seti/` | Sıralı montaj yeri. Fiziksel oturum yok |
 
-Pakete konmaz: `pilot.onnx`, `pilot.pt`, `mobile_roi.onnx`, sentetik eğitim arşivi, `requirements-vision.txt` kurulumu, eski kare/daire denemesi, ölçülmemiş FPS, P95 veya RAM. Resmî `olcum/`, dondurulmuş şemalar ve `degerlendir.sh` bu hazırlıkta değiştirilmez.
+Pakete konmaz: yayımlanmamış `.pt` / `.onnx` ağırlık, sentetik eğitim arşivi, `requirements-vision.txt` kurulumu, eski kare/daire denemesi, ölçülmemiş FPS, P95 veya RAM. Resmî `olcum/`, dondurulmuş şemalar ve `degerlendir.sh` bu hazırlıkta değiştirilmez.
+
+`degerlendir.sh` `src/evaluation/calistir_v13.py` çağırır. Bağımsız oturum yokken `sonuc.json` yazılmaz. Bugünkü neden `bagimsiz_test_yok` olur.
 
 ## Kartta bağlantı ve ortam
 
@@ -70,7 +78,7 @@ except ErisimHatasi as exc:
     print(exc.kod)"
 ```
 
-Beklenen sonuç `MODEL_YOK` ve `model_yok` kodudur. Dosya yolu sonradan doldurulursa `cikarim_iste` yine oturum çalıştırmaz; neden `oturum_calistirilmadi` olur. `src.vision.runtime` bu aşamada çalıştırılmaz. O dosya pilot oturumu açabilir. Kart sınaması `src/edge/inference.py` kapısından geçer.
+Dosya yokken beklenen sonuç `MODEL_YOK` ve `model_yok` kodudur. Yerel dosya duruyorsa kapı dosyayı okuyabilir. `cikarim_iste` yine oturum çalıştırmaz; neden `oturum_calistirilmadi` olur. Kart sınaması `src/edge/inference.py` kapısından geçer. `V19Gozlem` üretim `ac()` içine kendiliğinden bağlanmaz.
 
 TIDL derlemesi model dosyası, `TIDL_TOOLS_PATH` ve sağlayıcı listesi tamamlanmadan başlatılmaz. Derleme bu listede yoktur.
 
@@ -88,9 +96,9 @@ free -h
 
 `healthcheck` kaydındaki `metrik` null kalır. FPS, P95 ve RAM ancak ileride gerçek bir oturum kartta çalışınca ayrı bir ölçüm notuna yazılır. Bu dosya o sayıları taşımaz.
 
-## Eksik model ve karar motoru
+## Karar motoru ve üretim kapısı
 
-Üretim hattı model, kamera, görüntü modülü, karar motoru veya doğrulanmış reçete eksikse durur. Observation ve Decision üretilmez.
+Karar paketi depoda durur. `KararBaglanti.hazir()` false kalır. Reçete verilmeden `karar` `karar_motoru_yok` üretir. Üretim hattı doğrulanmış reçete, kamera, görüntü modülü veya karar motoru eksikse durur. Observation ve Decision üretilmez.
 
 ```bash
 python3 -c "import sys; sys.path.insert(0,'src'); from core.pipeline import KararBaglanti; from core.init import UygulamaHatasi
@@ -100,7 +108,7 @@ except UygulamaHatasi as exc:
     print(exc.kod)"
 ```
 
-Beklenen kod `karar_motoru_yok` şeklindedir. Karar motoru ve model eğitimi bu hazırlıkta değiştirilmez.
+Beklenen kod `karar_motoru_yok` şeklindedir. Üretim reçetesi `UNVERIFIED` kaldığı için üretim zinciri E01–E04 yazmaz. YOLO kutu yokluğu tek başına boş yuva kanıtı değildir. Bu hazırlık karar motorunu değiştirmez.
 
 ## Kartta işaretlenecek liste
 
@@ -113,11 +121,13 @@ Her satır kartta evet olmadan boş kalır.
 - [ ] `sistemi_hazirla()` kaydı saklandı
 - [ ] Sağlayıcı listesi saklandı; hızlandırma hâlâ `NOT_TESTED`
 - [ ] Kamera düğümü seçildi ve resmî boru hattı ayrıca yazıldı
-- [ ] V1.3 ONNX dosyası kartta, girdi 1×3×320×320
+- [ ] V19 ONNX dosyası kartta, girdi 1×3×320×320
 - [ ] Beş sınıf sırası mil, rulman, pul, segman, kapak
 - [ ] Model yokken kapı `model_yok` verdi
-- [ ] Karar kapısı `karar_motoru_yok` verdi
+- [ ] Karar kapısı reçetesizken `karar_motoru_yok` verdi
+- [ ] `hazir()` false kaldı
 - [ ] Ağ kapalıyken aynı kapılar tekrarlandı
 - [ ] `free` ve `nproc` notu alındı; FPS ve P95 boş
 - [ ] Kalibrasyon `validated` değil; `gap_mm` null
 - [ ] `tidl_dogrulandi` false
+- [ ] Bağımsız montaj oturumu yokken `sonuc.json` yazılmadı

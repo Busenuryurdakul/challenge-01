@@ -17,4 +17,6 @@ test-seti/
 
 `manifest.json` şu an `physical_data_collected: false` ve boş oturum listesi taşır. Bu halde `degerlendir.sh` `sonuc.json` yazmaz.
 
-`kutu-test-seti/` içindeki 301 görüntü kutu F1 ölçümüdür. Karar noktası Micro F1 değildir ve gerçek montaj oturumu değildir. Sentetik görüntü bu klasöre gerçek montaj verisi olarak konmaz.
+Kayıt altyapısı `src/evaluation/oturum_kayit.py` içindedir. Klasör açmak fiziksel veri toplandığı anlamına gelmez. `expected.json` çıkarım paketine yazılmaz. Karar noktası ve hata kodu, fiziksel kare gelmeden doldurulmaz.
+
+`kutu-test-seti/` içindeki 301 görüntü kutu F1 ölçümüdür. Karar noktası Micro F1 değildir ve gerçek montaj oturumu değildir. Sentetik görüntü bu klasöre gerçek montaj verisi olarak konmaz. Kaynak envanteri `docs/TEST_IMAGE_SOURCE_INVENTORY.md` içindedir.

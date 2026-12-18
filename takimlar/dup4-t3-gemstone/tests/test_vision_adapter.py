@@ -100,7 +100,7 @@ def test_model_kutu_kalibrasyon_sema():
         assert exc.kod == "model_yok"
     else:
         raise AssertionError("eksik model gözlem üretti")
-    for kutu in ([10, 10, 10, 20], [8, 4, 3, 9], [-1, 0, 4, 4], [1, 2, 3], None):
+    for kutu in ([10, 10, 10, 20], [8, 4, 3, 9], [-1, 0, 4, 4], [1, 2, 3]):
         mesaj = uyarla(
             [_satir("S1", kutu, 0.9, "VISIBLE", None)],
             decision_point_id="T10",
@@ -111,6 +111,24 @@ def test_model_kutu_kalibrasyon_sema():
         assert mil["bbox"] is None
         assert mil["visibility"] == "UNKNOWN"
         assert "assembly_state" not in mil
+    bos = uyarla(
+        [_satir("S1", None, 0.0, "VISIBLE", None)],
+        decision_point_id="T10b",
+        source="representative",
+        image={"width": 320, "height": 320},
+    )
+    mil = _bul(bos, "shaft_1")
+    assert mil["bbox"] is None
+    assert mil["confidence"] is None
+    assert mil["visibility"] == "VISIBLE"
+    assert mil["region_id"] == "shaft_seat"
+    belirsiz = uyarla(
+        [_satir("S1", None, 0.0, "UNKNOWN", None)],
+        decision_point_id="T10c",
+        source="representative",
+        image={"width": 320, "height": 320},
+    )
+    assert _bul(belirsiz, "shaft_1")["visibility"] == "UNKNOWN"
     kalibrasyonsuz = uyarla(
         [_satir("B1", [1, 1, 8, 8], 0.9, "VISIBLE", 1.2)],
         decision_point_id="T11",

@@ -68,7 +68,8 @@ def test_gorunurluk_yoksa_kutu_visible_olmaz():
     )
     mil = next(parca for parca in gozlem["parts"] if parca["part_id"] == "shaft_1")
     assert mil["visibility"] == "UNKNOWN"
-    assert mil["bbox"] is None
+    assert mil["bbox"] == [10, 10, 30, 30]
+    assert mil["confidence"] == 0.9
     assert mil["gap_mm"] is None
     assert V19Gozlem(KOK / "model" / "v19_best.onnx", KOK / "configs" / "vision.json").config.is_file()
 

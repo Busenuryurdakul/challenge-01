@@ -142,12 +142,15 @@ def _parca(kimlik, sinif, sira, bolge, satirlar, oturum, kare, kalibrasyon):
         return _bos(kimlik, sinif, sira, bolge, oturum, kare)
     satir = satirlar[0]
     gorunur = satir.get("visibility")
-    kutu = kutuyu_cevir(satir.get("bbox"))
-    if gorunur not in ("VISIBLE", "OCCLUDED", "UNKNOWN") or kutu is None or gorunur != "VISIBLE":
-        return _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN")
-    guven = satir.get("confidence")
-    if type(guven) not in (int, float) or isinstance(guven, bool) or not 0 <= guven <= 1:
+    if gorunur not in ("VISIBLE", "OCCLUDED", "UNKNOWN"):
         return _bos(kimlik, sinif, sira, bolge, oturum, kare)
+    ham_kutu = satir.get("bbox")
+    kutu = kutuyu_cevir(ham_kutu)
+    guven = satir.get("confidence")
+    if ham_kutu is None:
+        return _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur, satir.get("evidence_id"))
+    if kutu is None or type(guven) not in (int, float) or isinstance(guven, bool) or not 0 <= guven <= 1:
+        return _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN")
     return {
         "part_id": kimlik,
         "region_id": bolge,
@@ -155,8 +158,8 @@ def _parca(kimlik, sinif, sira, bolge, satirlar, oturum, kare, kalibrasyon):
         "class_name": sinif,
         "bbox": kutu,
         "confidence": guven,
-        "visibility": "VISIBLE",
-        "gap_mm": _bosluk(kimlik, satir.get("gap_mm"), kalibrasyon),
+        "visibility": gorunur,
+        "gap_mm": _bosluk(kimlik, satir.get("gap_mm"), kalibrasyon) if gorunur == "VISIBLE" else None,
         "evidence_id": satir.get("evidence_id") if isinstance(satir.get("evidence_id"), str) and satir.get("evidence_id") else "ev_{0}_{1}".format(kimlik, kare),
     }
 
@@ -176,7 +179,7 @@ def _olculmus(kalibrasyon):
     return type(olcek) in (int, float) and not isinstance(olcek, bool) and olcek > 0
 
 
-def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
+def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN", kanit=None):
     return {
         "part_id": kimlik,
         "region_id": bolge,
@@ -184,9 +187,9 @@ def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
         "class_name": sinif,
         "bbox": None,
         "confidence": None,
-        "visibility": gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN",
+        "visibility": gorunur if gorunur in ("VISIBLE", "OCCLUDED", "UNKNOWN") else "UNKNOWN",
         "gap_mm": None,
-        "evidence_id": "ev_{0}_{1}".format(oturum, kimlik),
+        "evidence_id": kanit if isinstance(kanit, str) and kanit else "ev_{0}_{1}".format(oturum, kimlik),
     }
 
 
