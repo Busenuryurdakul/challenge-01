@@ -5,6 +5,7 @@
 - Eğitim kişisel bilgisayar CPU’sunda ve bir aday koşuda RTX 5070 Ti Laptop GPU üzerinde kayıtlıdır. Bu donanım kart çıkarım performansı değildir. Ayrıntı `docs/EGITIM_VE_KART.md` içindedir.
 - Bazı Colab koşularının GPU adı sonuç dosyasında yoktur. Eksik ad tahmin edilmez.
 - Üretim reçetesi `UNVERIFIED` kalır. Doğrulanmış üretim planı yazılmaz.
+- Kısmi oturmuş rulman (E02) bu teslimde yazılmaz. Boşluk ölçümü `src/vision/runtime.py` içindedir, ancak doğrulanmış (`validated`) kalibrasyon kaydı yoktur ve reçetedeki rulman toleransı `null` ile `UNMEASURED` durumundadır. Bu yüzden `gap_mm` null kalır ve rulmanın oturma durumu `UNKNOWN` olur. Rulman kutusunun görünmesi tam oturma kanıtı değildir. E02 yalnız temsilî test reçetesinde gösterilir: 0,5 mm limit ve 0,8 mm boşluk. Bu değerler ölçülmüş değildir.
 - Resmî karar Micro F1 ölçülmedi. Sentetik oturum resmî skor değildir.
 - YOLO kutu F1, segman F1 ve karar Micro F1 birbirinin yerine geçmez.
 - V21 bu uzun sentetik oturumlarda segmanı güvenilir biçimde kutulamıyor. Segman kararı çoğu karede UNKNOWN kalıyor.
