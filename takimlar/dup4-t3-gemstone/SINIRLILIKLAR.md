@@ -6,6 +6,7 @@
 - Bazı Colab koşularının GPU adı sonuç dosyasında yoktur. Eksik ad tahmin edilmez.
 - Üretim reçetesi `UNVERIFIED` kalır. Doğrulanmış üretim planı yazılmaz.
 - Kısmi oturmuş rulman (E02) geliştirme aşamasındadır ve üretim yolunda yazılmaz. Boşluk ölçümü `src/vision/runtime.py` içindedir, ancak doğrulanmış (`validated`) kalibrasyon kaydı yoktur ve reçetedeki rulman toleransı `null` ile `UNMEASURED` durumundadır. Bu yüzden `gap_mm` null kalır ve rulmanın oturma durumu `UNKNOWN` olur. Rulman kutusunun görünmesi tam oturma kanıtı değildir. E02 yalnız temsilî test reçetesinde gösterilir: 0,5 mm limit ve 0,8 mm boşluk. Bu değerler ölçülmüş değildir.
+- Operatör onaylı E02 yalnız geliştirme yoludur. Görünür ve FULL rulman için insan onayı, temsilî reçetede E02 ve `ADJUST bearing_1` planı üretir. Üretim reçetesinde kapalıdır. Onay ölçüm değildir; `gap_mm` yazılmaz ve Verify bu yolda `SUCCESS` yazmaz. Operatör ekranına bağlanmadı.
 - Resmî karar Micro F1 ölçülmedi. Sentetik oturum resmî skor değildir.
 - YOLO kutu F1, segman F1 ve karar Micro F1 birbirinin yerine geçmez.
 - V21 bu uzun sentetik oturumlarda segmanı güvenilir biçimde kutulamıyor. Segman kararı çoğu karede UNKNOWN kalıyor.
