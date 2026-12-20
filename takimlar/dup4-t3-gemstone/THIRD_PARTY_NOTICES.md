@@ -33,7 +33,21 @@ Ultralytics, AGPL yolunda tüm projenin AGPL-3.0 ile açılmasını veya Enterpr
 | ONNX Runtime pip paketi | MIT | Yalnız geliştirme makinesi |
 | TI ONNX Runtime | Bu not TI lisans dosyasını okumadı | O1 Edge AI 11.0 ortamı |
 | jsonschema | MIT | Yerel şema testi |
-| PyTorch | Sabit sürüm lisansı bu notta yeniden okunmadı | Eğitim |
+| ONNX | Apache-2.0 | Model dışa aktarımı ve grafik incelemesi |
+| PyTorch | BSD tarzı lisans (`https://github.com/pytorch/pytorch/blob/main/LICENSE`) | Eğitim; depoda yoktur |
+
+## Texas Instruments Edge AI araçları
+
+| Parça | Kaynak | Lisans | Kullanım |
+| --- | --- | --- | --- |
+| TIDL araçları (`tidl_tools` 11_00_00_00 ve 11_00_06_00) | `https://github.com/TexasInstruments/edgeai-tidl-tools` | Texas Instruments Text File License (depodaki `LICENSE`) | V19 ONNX'in PC'de C7x için derlenmesi ve x86 emülasyonu. Araç ve üretilen artefaktlar depoda yoktur |
+| TIDL belgeleri | Aynı depo, `docs/` | Aynı lisans | `o1-sonuclar/2026-12-20-1640-c7x-tidl-cozum/analiz/ti_belgeler/` altındaki kopyalar kök neden analizinde başvuru içindir; içerik değiştirilmedi |
+| TI model zoo YOLOX nano lite 416 | `https://github.com/TexasInstruments/edgeai-tensorlab` (model zoo) | Bileşene göre değişir; her modelin lisansı model zoo içinde belirtilir | Yalnız kartta C7x sağlık testi için çalıştırıldı. Ürün yolunda kullanılmaz, depoda yoktur |
+| T3 Gemstone OS Minimal v2026.1, `t3-gem-o1-edgeai` 11.0, `t3-onnxruntime` 1.15.0, `arm-tidl-j722s` 11.0 | T3 Vakfı paket deposu (`https://docs.t3gemstone.org`) | Paketlerin kendi lisansları; bu not okumadı | Referans ortam ve kart çıkarımı; depoda yoktur |
+
+## Eğitim ortamları
+
+Eğitim Google Colab ve takım üyelerinin kişisel bilgisayarlarında yapıldı. Bu ortamlar çıkarımda kullanılmaz. Ayrıntı `docs/EGITIM_VE_KART.md` içindedir.
 
 Jüri `requirements.txt` NumPy, OpenCV headless, jsonschema ve ONNX Runtime satırlarını sabit sürümle taşır. O1 (aarch64) üzerine pip NumPy ve `onnxruntime` kurulmaz; kartın TI paketleri kullanılır. `apt.txt` kurulacak satır içermez.
 
