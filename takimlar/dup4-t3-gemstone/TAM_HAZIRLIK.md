@@ -14,6 +14,9 @@ Teslim tarihi depoda 20 Aralık 2026 23.59 olarak yazılıdır. Çelişkide şar
 | `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone` | O1 `o1-02`, fork'taki `teslim/final` (`b3a3b94`) | `basarili`, kutu F1 0,99884, 2,27 FPS, P95 759,9 ms |
 | `pytest tests` | Windows, Python 3.14, `e66e47f` tabanı | 260 geçti, 7 atlandı, 0 hata |
 | `pytest tests --continue-on-collection-errors` | Windows, Python 3.14, `b3a3b94` tabanı | 228 geçti, 9 atlandı, 19 düştü, 2 dosya yüklenemedi. Hepsi bu tabanda olmayan `gelistirme/`, `training/v19/veri` ve `sentetik-montaj/` dosyalarına bağlıdır |
+| Aynı test, çalışma zamanı alt kümesi eklendikten sonra | Windows, Python 3.14 | 237 geçti, 9 atlandı, 10 düştü, 2 dosya yüklenemedi. Kalanlar karar testi, V19 eğitim verisi, v24 ve inceleme kayıtlarına bağlıdır |
+| `vision.pul_oturum` demo senaryoları | Windows, V20 CPU | Başarılı `SUCCESS`, süren hata `FAILED`, belirsiz `UNVERIFIED`, uzun oturum 8 kare |
+| `vision.model_secim.katalog()` | Windows | V19, V20, V21 hazır. Aktif V21 |
 
 Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan çekilen kopya etkilenmez.
 
@@ -32,7 +35,7 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 | Üye GitHub kullanıcı adları | README'de yazılmadı | Üç rolün kullanıcı adı `README.md` takım bölümüne yazılır |
 | Demo videosu | Yerel taslak `DUP4_Montaj_Demo.mp4`, 35,6 sn, sentetik | YouTube'a yüklenir, bağlantı README demo başlığına yazılır. Sentetik olduğu açıklamada kalır |
 | Başvuru formu | Gönderilmedi | Fork bağlantısı ve video bağlantısı forma girilir |
-| Geliştirme verisi | Yerel `teslim/final` üç commit'te yaklaşık 30 bin dosya taşır: `gelistirme/`, `training/v19/veri`, `kayitlar/`, `sentetik-montaj/`. Uzak dalda yoktur | README'deki V20 demo ve V21 operatör ekranı modelleri ile yukarıdaki testler bu dosyalara bağlıdır. Gönderilir veya README ve testler uzak dala göre daraltılır. Jüri yolu bu dosyalara bağlı değildir |
+| Geliştirme verisi | Yerel `teslim/final` üç commit'te yaklaşık 30 bin dosya taşır: `gelistirme/` 730 MB, `training/v19/veri` 123 MB. Uzak dalda yalnız çalışma zamanı alt kümesi vardır: V20 ve V21 ONNX, `gelistirme/v21/sabit-roi/` pul ve kalibrasyon kareleri, `gelistirme/v20/referans`, `gelistirme/v20/on-gorunum/profiller` ve `referans`; 224 dosya, yaklaşık 27 MB | Kalan veri gönderilmez. Kalan 10 test ve 2 test dosyası bu veriye bağlıdır. Jüri yolu bu dosyalara bağlı değildir |
 | Model lisansı | V19 ONNX depoda. AGPL-3.0 notu README'de | Takım kararı yazılır. MIT metni ağırlık lisansını değiştirmez |
 
 ## Kart oturumu: jüri ortamının birebir denemesi
