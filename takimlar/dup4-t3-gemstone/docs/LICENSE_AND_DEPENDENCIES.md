@@ -63,7 +63,7 @@ Sıralı montaj `test-seti/` fiziksel oturum içermez.
 | OpenCV | Apache-2.0 | Referans ortam sağlar. Tekerlek içi ek bileşenler taranmadı |
 | ONNX Runtime pip paketi | MIT | Geliştirme makinesi. Karttaki TI derlemesi bu paket değildir |
 | TI ONNX Runtime / Edge AI 11.0 | Kart paketinin kendi koşulları | Bu denetim TI paket lisans dosyasını okumadı |
-| jsonschema | MIT | Yalnız yerel şema testi. Jüri dosyasına yazılmaz |
+| jsonschema | MIT | Mesaj sözleşmesi. Jüri `requirements.txt` dosyasında `4.26.0` olarak sabittir |
 | PyTorch | Bu denetimde sabit sürüm lisansı yeniden okunmadı | Eğitim ortamı. Jüri `requirements.txt` dosyasına yazılmaz |
 | Ultralytics YOLO paketi ve YOLO11n ağırlıkları | AGPL-3.0 | Paket kaynak ağacı depoda yoktur. V19 ağırlıkları bu ağırlıktan türetilmiştir |
 
@@ -71,7 +71,7 @@ Ayrıntılı üçüncü taraf listesi `THIRD_PARTY_NOTICES.md` içindedir.
 
 ## Kurulum dosyaları
 
-`requirements.txt` yalnız açıklama satırı taşır. Jüri `pip install -r requirements.txt` çalıştırdığında kurulacak paket yoktur. Çıkarım kodu `cv2`, `numpy` ve `onnxruntime` ister. Referans ortam bu paketleri sağlar diye kök README yazar. Bu makinede O1 ortamı yoktur; kartta sağlandığı burada yeniden ölçülmedi.
+`requirements.txt` yalnız `jsonschema==4.26.0` kurar. Temiz O1 kartında `jsonschema` yoktur ve değerlendirme onsuz `ModuleNotFoundError` ile durur (`o1-sonuclar/2026-12-20-kapanis/kayit.json`). Çıkarım kodu `cv2`, `numpy` ve `onnxruntime` ister. Referans ortam bu paketleri sağlar diye kök README yazar. Bu makinede O1 ortamı yoktur; kartta sağlandığı burada yeniden ölçülmedi.
 
 `apt.txt` boştur. Kurulacak sistem paketi yazılmaz.
 

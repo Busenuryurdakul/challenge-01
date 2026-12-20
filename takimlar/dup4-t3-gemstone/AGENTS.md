@@ -19,6 +19,9 @@ Karar döngüsü Predict, Detect, Recover, Verify. Karar motoru DAMA ve ADG'dir.
 | Kaptan, sistem entegrasyonu | `feature/system-integration`, `feature/dataset-engineering`, `feature/edge-integration` | Veri sözleşmesi, mimari, MCRA, Recover, Verify, statik ekran, veri seti, fiziksel prototip, mekanik reçete, kamera, O1, TIDL, bilimsel doğrulama, ortak testler, GitHub ve yarışma teslimi |
 | Karar motoru | `feature/decision-engine` | DAMA, ADG, Predict, Detect, montaj durumu, mantıksal hata, Decision |
 | Görüntü | `feature/ai-vision` | YOLO eğitimi, OpenCV, geometrik ölçüm, ONNX dışa aktarımı, Observation |
+| Görsel hazırlık ve genel destek | Ayrı dal yok | V1.3 kararından sonra katıldı. Görsel hazırlığı ve ihtiyaç duyulan işlere destek |
+
+Takım dört kişidir. V1.3 kararındaki üç rol değişmedi; dördüncü üye bu rollere destek verir.
 
 ## Çalışma sınırı
 

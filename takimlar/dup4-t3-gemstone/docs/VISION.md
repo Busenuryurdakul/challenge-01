@@ -14,7 +14,7 @@ Pilot kutusu sol, üst, sağ, alttır. Şema sol, üst, genişlik, yükseklik is
 
 ## Bağımlılık ve lisans
 
-Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez. O1 üzerindeki TI ONNX Runtime yerine pip paketi kurulmaz. Geliştirme aralıkları `requirements-vision.txt` dosyasındadır. Kaynak `origin/feature/ai-vision` dalındaki aynı dosyadır. Aralıklar sabit sürüm diye yazılmadı.
+Jüri `requirements.txt` yalnız `jsonschema==4.26.0` kurar; görüntü paketi içermez. O1 üzerindeki TI ONNX Runtime yerine pip paketi kurulmaz. Geliştirme aralıkları `requirements-vision.txt` dosyasındadır. Kaynak `origin/feature/ai-vision` dalındaki aynı dosyadır. Aralıklar sabit sürüm diye yazılmadı.
 
 | Paket | Lisans | Kullanım |
 | --- | --- | --- |

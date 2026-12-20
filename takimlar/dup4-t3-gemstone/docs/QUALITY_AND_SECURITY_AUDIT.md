@@ -27,7 +27,7 @@ Kritik bulgu yoktur. İzlenen kod erişim anahtarı, kişisel e-posta veya `expe
 
 | Konu | Kanıt | Sonuç |
 | --- | --- | --- |
-| Sözleşme paketi | `jsonschema` jüri dosyasında yoktur | Yerel testler onu ayrıca ister. Kart kurulumu onu kurmaz |
+| Sözleşme paketi | `jsonschema==4.26.0` jüri `requirements.txt` dosyasındadır | Temiz kartta yoktu; onsuz değerlendirme `ModuleNotFoundError` ile duruyordu |
 | Ekran günlüğü | `src/ui_server.py` istek günlüğünü yazmaz | Sunucu yalnız `127.0.0.1` dinler. Başka adres 403 alır. `expected.json` yolu 404 olur |
 
 ## Tutarlı kalan kontroller

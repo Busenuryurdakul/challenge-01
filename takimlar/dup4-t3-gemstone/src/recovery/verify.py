@@ -219,6 +219,7 @@ def _e03_neden(recete, plan, karar, gozlemler):
     indeks = 0
     zaman = -1
     kurulum = {}
+    eslesen = {}
     for eylem, part_id in beklenen:
         bulunan = None
         while indeks < len(sirali):
@@ -234,6 +235,7 @@ def _e03_neden(recete, plan, karar, gozlemler):
             break
         if bulunan is None:
             return "sira_kaniti_yok"
+        eslesen[bulunan] = part_id
         if eylem == "INSTALL":
             kurulum[part_id] = bulunan
     baglar = {}
@@ -259,6 +261,9 @@ def _e03_neden(recete, plan, karar, gozlemler):
             for gozlem in sirali:
                 damga = gozlem.get("timestamp_ms")
                 if type(damga) is not int or damga >= takilma:
+                    continue
+                # Plan adımıyla eşleşen REMOVE karesi o adımın parçasını söker.
+                if eslesen.get(damga, once) != once:
                     continue
                 if gozlem.get("event_type") == "REMOVE" and _gorunur(gozlem, once):
                     return "bagimlilik_sirasi"

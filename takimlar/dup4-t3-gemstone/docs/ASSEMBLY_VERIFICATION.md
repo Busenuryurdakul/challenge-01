@@ -72,7 +72,7 @@ Bu listede sayısal tolerans yoktur. Temsilî 0,5 mm değeri yazılım senaryosu
 
 ## O1 nihai test paketi
 
-Pakette bulunması gerekenler yerelde durur: `degerlendir.sh`, `src/evaluation/calistir_v13.py`, görüntü ve karar modülleri, MCRA, Recover, Verify, `configs/`, `test-seti/manifest.json`, `kutu-test-seti/`, boş `requirements.txt` ve `apt.txt`, `edge/o1_probe.py`.
+Pakette bulunması gerekenler yerelde durur: `degerlendir.sh`, `src/evaluation/calistir_v13.py`, görüntü ve karar modülleri, MCRA, Recover, Verify, `configs/`, `test-seti/manifest.json`, `kutu-test-seti/`, `jsonschema==4.26.0` içeren `requirements.txt`, boş `apt.txt`, `edge/o1_probe.py`.
 
 `configs/edge_config.json` içinde `model.path` `model/v19_best.onnx` yazar. `present` false kalır. Ağırlık AGPL-3.0 dağıtımı kapanmadığı için depoya konmaz. `hazir()` false kalır. TIDL derlemesi ve kart kamerası bu hazırlıkta çalıştırılmadı. `docs/O1_CPU_KAYITLARI.md` önceki CPU kaydını okur. `o1_olcumu` false kalır. Bu kayıt TIDL veya jüri skoru değildir.
 

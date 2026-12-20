@@ -21,7 +21,7 @@ Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyas�
 - `KararBaglanti` ve `GorselBaglanti` boşken kendi hata kodlarını verir.
 - `expected.json` karar paketine ve ekrana girmez.
 - `degerlendir_v13.sh` kapılar tamamlanmadan resmi sonuç bırakmaz.
-- Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez.
+- Jüri `requirements.txt` yalnız `jsonschema==4.26.0` kurar. `apt.txt` kurulacak satır içermez.
 - Eski kare/daire denemesi arşivlenmez ve V1.3 kanıtı sayılmaz.
 
 ## Ekip çıktısı geldikten sonra

@@ -164,6 +164,7 @@ def test_model_kutu_kalibrasyon_sema():
     juri = (KOK / "requirements.txt").read_text(encoding="utf-8")
     assert "onnxruntime" not in juri
     assert "opencv" not in juri
+    assert "jsonschema==" in juri
     gelistirme = (KOK / "requirements-vision.txt").read_text(encoding="utf-8")
     assert "numpy>=1.24,<3" in gelistirme
     assert "onnxruntime>=1.16" in gelistirme

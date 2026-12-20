@@ -3,7 +3,6 @@
     py -3 tests/test_quality_guards.py
 """
 
-import json
 import os
 import sys
 import tempfile

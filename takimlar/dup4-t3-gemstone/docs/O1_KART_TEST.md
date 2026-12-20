@@ -32,7 +32,7 @@ Sıra bozulmaz.
 3. `/boot/uEnv.txt` içindeki `overlays=` satırına `k3-am67a-t3-gem-o1-edgeai-apps.dtbo` eklenir ve kart yeniden başlar.
 4. Ortam açılır: `source /opt/t3-edgeai-env`
 
-Karttaki TI ONNX Runtime üzerine pip `onnxruntime` kurulmaz. `requirements.txt` ve `apt.txt` kurulacak satır içermez.
+Karttaki TI ONNX Runtime üzerine pip `onnxruntime` kurulmaz. `requirements.txt` yalnız `jsonschema==4.26.0` kurar; `apt.txt` kurulacak satır içermez.
 
 ## 2. Kart kimliği ve kaynak
 

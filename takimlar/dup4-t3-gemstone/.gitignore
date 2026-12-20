@@ -1,0 +1,11 @@
+# AGPL-3.0 ağırlıkları depoya konmaz (model/README.md)
+*.onnx
+*.pt
+*.zip
+
+# Paylaşım izni doğrulanmamış eğitim görüntüleri
+training/v19/veri/
+training/v19/ek/
+
+.venv/
+.pytest_cache/

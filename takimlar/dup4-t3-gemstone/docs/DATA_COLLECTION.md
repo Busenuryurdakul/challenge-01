@@ -38,4 +38,41 @@ En az iki oturum planlanır: `session_001` ve `session_002`. Biri hatasız kapan
 
 `manifest.json` fiziksel veri geldikten sonra `physical_data_collected: true` olur ve oturum kimliklerini sayar. Toplanmadan önce bu dosya skor üretmek için yazılmaz.
 
+Oturum klasörü:
+
+```
+test-seti/session_001/
+  frames/T01.jpg, T02.jpg, ...
+  olaylar.json     (isteğe bağlı, çıkarım girdisi)
+  expected.json    (yalnız puanlama)
+```
+
+`olaylar.json` yoksa her kare ad sırasıyla bir `OBSERVE` karar noktasıdır. Karar noktası kimliği dosya adının köküdür (`T01.jpg` için `T01`), zaman 1000 ms aralıklıdır. Bu durumda operatör görünürlüğü yoktur ve parçalar `UNKNOWN` kalır; E01 yazılmaz.
+
+Kutusu çıkmayan yuva yalnız `occupancy` içinde `EMPTY` kanıtı varsa `VISIBLE` kalır (`src/vision/yuva_kaniti.py`). Kanıt yoksa yuva `UNKNOWN` olur ve E01 yazılmaz. Otomatik doluluk kanıtı `aday/yuva_otomatik.py` içinde adaydır ve jüri zincirine bağlı değildir.
+
+Doluluk insan doğrulamalı kanıttır. Operatör yuvayı gözle kontrol eder ve karar noktasına `"occupancy_source": "human"` yazar. Bu işaret yoksa veya başka bir değer taşıyorsa (`otomatik`, `yuva_otomatik` gibi) `occupancy` görüntü katmanına verilmez; kutusuz yuva `UNKNOWN` kalır ve E01 yazılmaz (`src/evaluation/oturum_cikarim.py`). Eksik kanıttan E01 üretilmez.
+
+`calistir_v13.py` her doluluk kaydını ve D deneyindeki her E01 bulgusunu `rapor.json` içinde `e01_kanit` altında yazar. `doluluk[].kullanildi` kaydın görüntü katmanına verilip verilmediğini gösterir. `e01[].kanit` değeri `insan_dogrulamali_bos_yuva` ise E01 aynı karar noktasındaki insan doğrulamalı `EMPTY` kaydına dayanır; `insan_kaniti_yok` ise E01 o noktadaki doluluk kaydına dayanmaz ve elle incelenir.
+
+Operatör olayı ve görünürlüğü `olaylar.json` ile verilir. Bu dosya hata kodu taşımaz; taşırsa değerlendirme `gercek_cevap_sizintisi` ile durur.
+
+```json
+{
+  "decision_points": [
+    {
+      "decision_point_id": "T01",
+      "frame": "T01.jpg",
+      "timestamp_ms": 1000,
+      "event_type": "INSTALL",
+      "visibility": {"S1": "VISIBLE", "B1": "VISIBLE", "W1": "VISIBLE", "C1": "VISIBLE", "K1": "UNKNOWN"},
+      "occupancy": {"W1": "EMPTY"},
+      "occupancy_source": "human"
+    }
+  ]
+}
+```
+
+`expected.json` aynı `decision_point_id` değerlerini ve her nokta için `frame_id` ile `error_codes` alanlarını taşır.
+
 A–D deneyleri aynı oturumları ve aynı karar noktalarını kullanır. Micro F1 hesabı değişmez.

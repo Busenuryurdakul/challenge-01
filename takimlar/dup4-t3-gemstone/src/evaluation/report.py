@@ -1,6 +1,7 @@
 """Rapor ve sonuc.json gövdesi. Ölçülmemiş donanım alanı yazılmaz."""
 
 import json
+import math
 from pathlib import Path
 
 from .init import DegerlendirmeHatasi
@@ -51,8 +52,27 @@ def sonuc_govdesi(metrik):
     return govde
 
 
-def sonuc_yaz(yol, metrik, kosul):
-    """Gerçek bağımsız set ve çalışan model yoksa dosya oluşturmaz."""
+def sure_ozeti(sureler):
+    """Bu koşuda ölçülen karar noktası süreleri (ms). İlk nokta model yüklemesini içerir, sayılmaz."""
+    if not sureler:
+        return {}
+    olcum = list(sureler[1:]) if len(sureler) > 1 else list(sureler)
+    if any(type(sure) not in (int, float) or isinstance(sure, bool) or not math.isfinite(sure) or sure <= 0 for sure in olcum):
+        raise DegerlendirmeHatasi("olcum_gecersiz")
+    sirali = sorted(olcum)
+    ortalama = sum(sirali) / len(sirali)
+    return {
+        "fps": 1000.0 / ortalama,
+        "gecikme_ort_ms": ortalama,
+        "gecikme_p95_ms": sirali[math.ceil(0.95 * len(sirali)) - 1],
+    }
+
+
+def sonuc_yaz(yol, metrik, kosul, donanim=None):
+    """Gerçek bağımsız set ve çalışan model yoksa dosya oluşturmaz.
+
+    donanim yalnız sure_ozeti çıktısıdır; aynı koşuda ölçülmeyen sayı buraya girmez.
+    """
     if not isinstance(kosul, dict):
         raise DegerlendirmeHatasi("resmi_sonuc_yok")
     if kosul.get("temsil") is True:
@@ -62,6 +82,10 @@ def sonuc_yaz(yol, metrik, kosul):
     if kosul.get("calisan_model") is not True:
         raise DegerlendirmeHatasi("model_yok")
     govde = sonuc_govdesi(metrik)
+    if donanim:
+        if set(donanim) - {"fps", "gecikme_ort_ms", "gecikme_p95_ms"}:
+            raise DegerlendirmeHatasi("olcum_gecersiz")
+        govde.update(donanim)
     hedef = Path(yol)
     if hedef.exists():
         raise DegerlendirmeHatasi("sonuc_zaten_var")

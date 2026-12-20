@@ -13,7 +13,7 @@ MESAJ_ADLARI = (
     "recovery_durum.json",
     "verification_durum.json",
 )
-KAYIT_ADLARI = MESAJ_ADLARI + ("kayit_turu.json", "dama.json", "adg.json")
+KAYIT_ADLARI = MESAJ_ADLARI + ("kayit_turu.json", "dama.json", "adg.json", "tespit.json")
 
 
 def anlik(kayit_koku, simdi=None, eski_saniye=120):
@@ -57,6 +57,7 @@ def anlik(kayit_koku, simdi=None, eski_saniye=120):
         "dogrulama": dogrulama,
         "dama": dosyalar.get("dama.json"),
         "adg": dosyalar.get("adg.json"),
+        "tespit": dosyalar.get("tespit.json"),
         "hata": None,
     }
 
@@ -79,6 +80,7 @@ def _bos():
         "dogrulama": None,
         "dama": None,
         "adg": None,
+        "tespit": None,
         "hata": None,
     }
 

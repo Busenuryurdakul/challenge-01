@@ -4,7 +4,6 @@
 """
 
 import hashlib
-import json
 import sys
 import tempfile
 from pathlib import Path
@@ -32,8 +31,19 @@ def test_model_ozetleri():
         assert hashlib.sha256(yol.read_bytes()).hexdigest() == ozet
 
 
+def _vision_modulleri():
+    return [ad for ad in sys.modules if ad == "vision" or ad.startswith("vision.")]
+
+
 def test_windows_etiket_yolu():
-    from kutu import etiket_yolu, gt
+    # training/v19 kendi src/vision paketini ister; src/vision önbellekteyse yanlış paket yüklenir.
+    onceki = {ad: sys.modules.pop(ad) for ad in _vision_modulleri()}
+    try:
+        from kutu import etiket_yolu, gt
+    finally:
+        for ad in _vision_modulleri():
+            del sys.modules[ad]
+        sys.modules.update(onceki)
 
     sahte = KOK / "training" / "v19" / "veri" / "images" / "test" / "p00_s16_0.jpg"
     etiket = etiket_yolu(sahte)

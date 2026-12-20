@@ -45,7 +45,7 @@ class GorselBaglanti:
 class KararBaglanti:
     """Tek Observation alır. Reçete ve hafıza kurucudadır.
 
-    decision_engine.py yoktur. Reçete verilmeden karar üretilmez.
+    Reçete verilmeden karar üretilmez.
     """
 
     def __init__(self, recete=None, hafiza=None):
@@ -53,8 +53,8 @@ class KararBaglanti:
         self.hafiza = hafiza
 
     def hazir(self):
-        """Yan etkisiz. decision_engine.py olmadığı için üretim motoru hazır değildir."""
-        return False
+        """Yan etkisiz. Doğrulanmış üretim reçetesi yoksa üretim motoru hazır değildir."""
+        return isinstance(self.recete, dict) and uretim_kapisi_acik(self.recete)
 
     def karar(self, gozlem):
         if self.recete is None:

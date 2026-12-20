@@ -24,7 +24,7 @@ Puan, karar noktasındaki hata kodu kümesinin Micro F1 değeridir. MCRA başar�
 | Görüntü | OpenCV, NumPy | Uyarlama kodu var. Jüri `requirements.txt` boş |
 | Kart | ONNX, ONNX Runtime, TIDL, AM67A O1 | Kapılar var. Derleme ve kart oturumu yok |
 | Ekran | Statik HTML, CSS ve JavaScript | `127.0.0.1` üzerinden kayıt okur |
-| Sözleşme denetimi | jsonschema | Yalnız yerel test. Jüri kurulumuna yazılmaz |
+| Sözleşme denetimi | jsonschema | Çalışma zamanında da kullanılır. Jüri `requirements.txt` ile kurulur |
 
 TensorFlow, Keras, TFLite, MobileNet, Next.js, FastAPI ve SQLite bu sürümde yoktur. Arama Dijkstra veya A* değildir.
 

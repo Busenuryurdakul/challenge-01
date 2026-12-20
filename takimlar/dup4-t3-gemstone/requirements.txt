@@ -1,2 +1,4 @@
-# Ek Python paketi gerekmez. Çıkarım, eğitim ve değerlendirme Python 3.10 standart kütüphanesiyle çalışır.
-# Jüri Heyeti bu dosyayı `pip install -r requirements.txt` ile kurar; kurulacak satır yoktur.
+# Jüri Heyeti bu dosyayı `pip install -r requirements.txt` ile kurar.
+# Görüntü ve çıkarım paketleri referans ortamdan gelir; TI derlemesinin üzerine pip paketi kurulmaz.
+# jsonschema mesaj sözleşmesi için zorunludur. Temiz O1 kartında yoktur (o1-sonuclar/2026-12-20-kapanis/kayit.json).
+jsonschema==4.26.0
