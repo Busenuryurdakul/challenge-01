@@ -11,7 +11,7 @@ Kaynaklar: [Görev Tanımı](https://docs.t3gemstone.org/tr/competitions/t3-gems
 | Konu | İzin verilen yer | Bu teslimdeki durum |
 | --- | --- | --- |
 | Eğitim ve ince ayar | Kişisel bilgisayar, GPU, bulut | Koşu kayıtları aşağıdadır. Bu denetimde yeni eğitim başlatılmadı |
-| Kart çıkarımı | Yalnız T3-GEM-O1, kurulumdan sonra internetsiz | Kart oturumu yok. O1 FPS, P95, RAM ve `sonuc.json` ölçülmedi |
+| Kart çıkarımı | Yalnız T3-GEM-O1, kurulumdan sonra internetsiz | 20 Aralık jüri koşusu `o1-02` kartında ARM CPU üzerinde `basarili` verdi: kutu F1 0,99884, FPS 2,27, gecikme p95 759,9 ms. Kayıt `docs/O1_CPU_KAYITLARI.md` içindedir |
 | Hızlandırıcı | Karttaki TIDL. Harici hızlandırıcı, uzak sunucu ve bulut çıkarımı yasaktır | TIDL derlemesi yok. `TIDLExecutionProvider` bu makinede listelenmedi |
 | Yerel çıkarım | Geliştirme kontrolü | CPU ve ONNX Runtime. Sağlayıcılar AzureExecutionProvider ve CPUExecutionProvider |
 

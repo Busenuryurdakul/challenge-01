@@ -25,6 +25,10 @@ cikti/
 training/**/runs/
 training/**/weights/
 training/**/*.pt
+training/**/*.onnx
+# Paylaşım izni doğrulanmamış V19 eğitim görüntüleri
+training/v19/veri/
+training/v19/ek/
 gelistirme/v22/
 gelistirme/v23/
 gelistirme/v24/

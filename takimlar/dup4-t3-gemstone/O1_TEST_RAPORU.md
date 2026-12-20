@@ -1,6 +1,6 @@
 # O1 test raporu
 
-Kart bu makinede yoktur. Aşağıdaki paketlerin hiçbiri kartta ölçülmüş başarı taşımaz. TIDL derlemesi yoktur. Yerel CPU süresi O1 süresi değildir.
+V19 jüri kutu değerlendirmesi 20 Aralık 2026'da `o1-02` kartında ARM CPU üzerinde çalıştı ve `basarili` verdi: kutu F1 0,99884, FPS 2,27, gecikme ortalama / p95 440,1 / 759,9 ms. Kayıt `docs/O1_CPU_KAYITLARI.md` ve `o1-sonuclar/2026-12-20-juri-tam/` içindedir. Bu koşu zip paketiyle değil, fork'tan klonlanan ağaçla yapıldı; aşağıdaki paketlerin hiçbiri kartta ölçülmüş başarı taşımaz. TIDL derlemesi yoktur. Yerel CPU süresi O1 süresi değildir.
 
 Eğitim kişisel bilgisayar, GPU veya bulutta yapılmış olabilir. Eğitim ortamı `docs/EGITIM_VE_KART.md` içindedir. Bu rapor yalnız kart çıkarımını ve hızlandırıcıyı değerlendirir. Eğitim süresi, eğitim GPU’su ve geliştirme CPU süresi buraya kart sonucu olarak yazılmaz.
 
@@ -19,11 +19,10 @@ Güncel karar dosyası önceki V21 adayıyla aynı özeti taşır. Bu teslimde k
 
 ## Kartta bekleyenler
 
-- O1 üzerinde çıkarım
+- V20 ve V21 modelleriyle ve karar hattıyla O1 üzerinde çıkarım
 - Kamera kaydı
 - TIDL derlemesi ve katman yerleşimi
 - Hızlandırıcılı ve yalnız CPU karşılaştırması
-- FPS, P95, RAM
-- Resmî `sonuc.json`
+- Karar noktası Micro F1 için resmî `sonuc.json`
 
 Üretim reçetesi `UNVERIFIED` kalır.

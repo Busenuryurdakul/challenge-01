@@ -13,7 +13,7 @@ Bu not kaptan tarafındaki mevcut hattı, ekip çıktısı gelmeden duran işi v
 - Görüntü satırını Observation şemasına çeviren uyarlama
 - O1 test listesi, mimari, algoritma sınırı, lisans, uygunluk, teslim ve demo belgeleri
 
-Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyası ve demo videosu yoktur.
+Bu işler kod ve belge olarak durur. V19 jüri kutu değerlendirmesi 20 Aralık 2026'da O1 üzerinde ARM CPU ile çalıştı (`docs/O1_CPU_KAYITLARI.md`). Kamera ile kart ölçümü ve demo videosu yoktur.
 
 ## Ekip çıktısından bağımsız hazırlık
 
@@ -21,7 +21,7 @@ Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyas�
 - `KararBaglanti` ve `GorselBaglanti` boşken kendi hata kodlarını verir.
 - `expected.json` karar paketine ve ekrana girmez.
 - `degerlendir_v13.sh` kapılar tamamlanmadan resmi sonuç bırakmaz.
-- Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez.
+- Jüri `requirements.txt` sabit sürümlü çalışma zamanı paketlerini taşır; aarch64 üzerinde NumPy ve `onnxruntime` satırları atlanır. `apt.txt` kurulacak satır içermez.
 - Eski kare/daire denemesi arşivlenmez ve V1.3 kanıtı sayılmaz.
 
 ## Ekip çıktısı geldikten sonra
@@ -36,11 +36,11 @@ Bu işler kod ve belge olarak durur. Kart ölçümü, jüri `sonuc.json` dosyas�
 
 ## Gerçek engeller
 
-- İzlenen `degerlendir.sh`, `model/` ve `test-seti/` yoktur.
+- İzlenen `degerlendir.sh` V19 kutu F1 yazar; V1.3 karar noktası Micro F1 çalıştırıcısına bağlı değildir. `test-seti/` karar noktası için sıralı oturum içermez.
 - Karar motoru bağlı değildir. Üretim çağrısı `karar_motoru_yok` ile durur.
-- V1.3 ONNX bu depoda yoktur. TIDL derlemesi ve kart oturumu yoktur.
+- TIDL derlemesi yoktur. O1 jüri koşusu ARM CPU üzerindedir.
 - Üretim reçetesi doğrulanmamıştır. E02 toleransı null'dur.
-- Bağımsız fiziksel oturum yoktur. Micro F1, FPS, P95 ve RAM ölçülmemiştir. Yerel süre satırı `o1_olcumu: false` taşır ve kart sonucu değildir.
+- Bağımsız fiziksel oturum yoktur. Karar noktası Micro F1 ölçülmemiştir. O1 FPS, P95 ve RAM yalnız V19 kutu değerlendirmesi için ölçüldü. Yerel süre satırı `o1_olcumu: 0` taşır ve kart sonucu değildir.
 - Demo videosu ve başvuru formu teslim edilmemiştir.
-- Ultralytics ağırlıklarının AGPL-3.0 koşulları takımın MIT metniyle çözülmemiştir.
+- Ultralytics türev ağırlıkları AGPL-3.0 kapsamındadır; takımın MIT metni bu dosyalara uygulanmaz (`docs/LICENSE_AND_DEPENDENCIES.md`).
 - Çalışma ağacında izlenmeyen eski deneme ve kaydedilmemiş dosyalar vardır. Teslim commit'ine alınmazlar.

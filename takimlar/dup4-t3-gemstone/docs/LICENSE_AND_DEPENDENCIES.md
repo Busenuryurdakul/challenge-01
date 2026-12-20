@@ -1,6 +1,6 @@
 # Lisans ve bağımlılık denetimi
 
-Bu not `feature/full-integration` üzerindeki dosyaları okur. Yeni paket kurulmadı. Sabit sürüm olmadığı için tekerleklerin içindeki lisans dosyaları yeniden okunmadı. Uyumluluk iddiası yoktur.
+Bu not `main` teslim ağacındaki dosyaları okur. Yeni paket kurulmadı. Tekerleklerin içindeki lisans dosyaları yeniden okunmadı. Uyumluluk iddiası yoktur.
 
 ## Takım yazılımı
 
@@ -17,7 +17,7 @@ Depoda Ultralytics, OpenCV, NumPy veya ONNX Runtime kaynak ağacı yoktur. `src/
 | OpenCV | Apache-2.0 | `requirements.txt` içinde `opencv-python-headless==4.10.0.84`. Tekerlek içi ek bileşenler taranmadı |
 | ONNX Runtime pip paketi | MIT | `requirements.txt` içinde `onnxruntime==1.19.2`, aarch64 üzerinde kurulmaz. Karttaki TI derlemesi bu paket değildir |
 | jsonschema | MIT | `requirements.txt` içinde `jsonschema==4.23.0`. Karar ve doğrulama şema denetimi bunu kullanır |
-| Ultralytics YOLO paketi ve yayınladığı başlangıç ağırlıkları | AGPL-3.0 | Depoda ne paket ne ağırlık vardır |
+| Ultralytics YOLO paketi ve yayınladığı başlangıç ağırlıkları | AGPL-3.0 | Paket ve başlangıç ağırlığı `yolo11n.pt` depoda yoktur. Türev ağırlıklar depodadır; Ağırlıklar başlığına bakın |
 
 PyTorch, Colab not defterinde adıyla geçer. Bu denetim sabit bir PyTorch sürümünün lisans dosyasını okumadı.
 
@@ -25,7 +25,7 @@ PyTorch, Colab not defterinde adıyla geçer. Bu denetim sabit bir PyTorch sür�
 
 Yazılım lisansı ile ağırlık lisansı ayrıdır. MIT `LICENSE`, bir ONNX veya `.pt` dosyasının lisansını değiştirmez. Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. V19, V20 CPU ve V21 ONNX dosyaları bu ağırlıktan türemiştir ve AGPL-3.0 kapsamında kalır. `pilot.onnx` bu notun konusu değildir.
 
-AGPL-3.0 güçlü copyleft lisansıdır. Takımın MIT metni onun yerine geçmez. Birlikte dağıtımın nasıl yapılacağı bu notta çözülmedi.
+AGPL-3.0 güçlü copyleft lisansıdır. Takımın MIT metni onun yerine geçmez. Depodaki türev ağırlıklar `model/v19_best.onnx`, `model/v19_best.pt`, `gelistirme/v20/v20_cpu/v20_best.onnx` ve `gelistirme/v21/kosu/v21_best.onnx` dosyalarıdır. Bu dosyalar AGPL-3.0 metniyle (`licenses/AGPL-3.0.txt`) birlikte dağıtılır; V19 eğitim betikleri `training/v19/` içindedir.
 
 ## Kurulum dosyaları
 
@@ -50,4 +50,4 @@ Ağ isteyen işler şunlardır:
 - Ultralytics başlangıç ağırlığının ilk indirilmesi
 - Kartta bir kez `sudo apt install t3-gem-o1-edgeai git`
 
-Jüri kurulumu `requirements.txt` paketlerini takıma özel sanal ortama kurar. aarch64 üzerinde pip `onnxruntime` satırı atlanır. Uygulama kodu çalışırken model indirmez. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde planlanır. Bu plan kartta uygulanmadı.
+Jüri kurulumu `requirements.txt` paketlerini takıma özel sanal ortama kurar. aarch64 üzerinde pip `onnxruntime` satırı atlanır. Uygulama kodu çalışırken model indirmez. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. Jüri kutu değerlendirmesi 20 Aralık 2026'da O1 üzerinde bu koşulla çalıştı; kayıt `docs/O1_CPU_KAYITLARI.md` içindedir.
