@@ -6,7 +6,7 @@ Bu liste izlenen `feature/full-integration` ağacına bakar. Eski kare/daire den
 
 | Konu | Mevcut durum | Eksik gereklilik | Doğrulama |
 | --- | --- | --- | --- |
-| `README.md` | Türkçe ve şablon başlıkları duruyor | Kaptan adı yazıldı. Dört kişilik ekipte üç üyenin GitHub adları boş | Başlıklar `sablon/README.md` ile karşılaştırılır |
+| `README.md` | Türkçe ve şablon başlıkları duruyor. Dört kişinin GitHub adları yazıldı | Yok | Başlıklar `sablon/README.md` ile karşılaştırılır |
 | `LICENSE` | MIT gövdesi duruyor | Üçüncü taraf ağırlık lisansı birlikte çözülmedi | `docs/LICENSE_AND_DEPENDENCIES.md` |
 | `src/` | Uygulama, kenar, kurtarma, değerlendirme, görüntü uyarlaması ve karar paketi var | `hazir()` yalnız doğrulanmış üretim reçetesiyle true olur. Bugünkü reçete `UNVERIFIED` olduğu için `recete_dogrulanmadi` ile durur | `py -3 tests/test_app.py` |
 | `requirements.txt`, `apt.txt` | `requirements.txt` yalnız `jsonschema==4.26.0`; `apt.txt` boş | Yok | `olcum/kontrol.py` bağımlılık kuralı |

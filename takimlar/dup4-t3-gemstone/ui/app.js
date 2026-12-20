@@ -565,12 +565,20 @@ function denemeKapat() {
   }
 }
 
+function bagimsizKare() {
+  var olayAlan = document.getElementById("butunlesik-olay");
+  if (!olayAlan || olayAlan.value === "OBSERVE") {
+    butunlesik.yeniOturum = true;
+  }
+}
+
 function denemeAc() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     denemeYaz("Bu tarayıcı kamerayı açmadı.");
     return;
   }
   denemeKapat();
+  butunlesik.yeniOturum = true;
   navigator.mediaDevices.getUserMedia({ video: true, audio: false }).then(function (akis) {
     denemeAkis = akis;
     var video = document.getElementById("deneme-video");
@@ -604,6 +612,7 @@ function denemeDosyaAl(secim) {
     ad.textContent = secim.name || "Görsel seçildi";
   }
   denemeKapat();
+  bagimsizKare();
   var adres = URL.createObjectURL(secim);
   var videoMu = secim.type.indexOf("video/") === 0;
   if (videoMu) {

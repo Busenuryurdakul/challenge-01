@@ -95,8 +95,11 @@ Takım iç belgeleri, veri sözleşmesi ve bu README, Cursor içindeki Grok ile 
 ## Takım ve lisans
 
 - **Takım:** DUP4 T3 GEMSTONE
-- **Takım Kaptanı:** [Busenuryurdakul](https://github.com/Busenuryurdakul)
-- **Üyeler:** Takım dört kişidir: kaptan ve üç üye. Kaptan sistem entegrasyonu, doğrulama, arayüz, veri seti, O1 ve teslim koordinasyonunu yürütür. Üyelerin rolleri karar motoru, görüntü işleme ve sonradan katılan üye için görsel hazırlık ile genel destektir. Üyelerin GitHub kullanıcı adları henüz yazılmadı.
+- **Takım Kaptanı:** [Busenuryurdakul](https://github.com/Busenuryurdakul) — sistem entegrasyonu, doğrulama, arayüz, veri seti, O1 ve teslim koordinasyonu
+- **Üyeler:**
+  - [bpengineer](https://github.com/bpengineer) — karar motoru: montaj reçetesi, işlem sırası ve karar kuralları
+  - [tabareksaa](https://github.com/tabareksaa) — görüntü işleme: YOLO, kamera ve geometri
+  - [gokayys](https://github.com/gokayys) — görsel hazırlık ve genel destek; takıma sonradan katıldı
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın. MIT metni değiştirilmedi. Ultralytics YOLO11 ve V19 türev ağırlıkları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkları MIT yapmaz. Birlikte dağıtım kapatılmadı. Uyumluluk iddiası yoktur.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:** Eğitim yığını Ultralytics YOLO11, PyTorch ve YOLO'dur. YOLO11 lisansı AGPL-3.0'dır. Görüntü yığını OpenCV (Apache-2.0) ve NumPy (BSD-3-Clause) olur. Aktarım yığını ONNX ve ONNX Runtime olur; geliştirme paketinin lisansı MIT, karttaki TI derlemesi ayrı pakettir. Jüri `requirements.txt` dosyasında yalnız `jsonschema==4.26.0` (MIT) vardır. Üçüncü taraf hazır montaj veri seti kullanılmadı. Yardımcı Wikimedia fotoğraflarının atfı `THIRD_PARTY_NOTICES.md` içindedir. V19 görüntülerinin video paylaşım izinleri doğrulanmadı.
