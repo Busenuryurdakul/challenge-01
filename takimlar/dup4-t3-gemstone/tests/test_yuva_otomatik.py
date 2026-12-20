@@ -38,6 +38,8 @@ class YuvaOtomatikTest(unittest.TestCase):
         self.assertIsNotNone(yuvalar["cover"]["manuel"])
 
     def test_korunan_profil_yazilmaz(self):
+        yedek = {yol: yol.read_bytes() for yol in yuva_otomatik.CIKTI.rglob("*") if yol.is_file()}
+        self.addCleanup(lambda: [yol.write_bytes(icerik) for yol, icerik in yedek.items()])
         once = (KOK / "configs" / "sabit_roi_k03.json").read_bytes()
         rapor = yuva_otomatik.calistir()
         self.assertFalse(rapor["dogrulanmis"])

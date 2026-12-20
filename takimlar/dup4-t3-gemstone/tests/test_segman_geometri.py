@@ -4,6 +4,7 @@
 """
 
 import sys
+import unittest
 from pathlib import Path
 
 import cv2
@@ -20,6 +21,8 @@ UZUN = KOK / "gelistirme" / "v24" / "veri" / "uzun_oturum"
 
 
 def _kare(oturum, ad):
+    if not UZUN.is_dir():
+        raise unittest.SkipTest("v24 uzun oturum kareleri yerel arsivdedir, depoya girmez")
     yol = UZUN / oturum / ad
     goruntu = cv2.imread(str(yol))
     assert goruntu is not None
