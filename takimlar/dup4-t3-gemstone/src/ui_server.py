@@ -3,6 +3,7 @@
     py -3 src/ui_server.py --kayit kayitlar
 """
 
+import argparse
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,6 +23,7 @@ if str(KOK / "src") not in sys.path:
     sys.path.insert(0, str(KOK / "src"))
 
 from ui_feed import anlik
+from ui_kare import coz as kare_coz
 
 
 IZINLI = {
@@ -64,6 +66,31 @@ class YerelArayuz(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         self._govde(200, izin[1], izin[0].read_bytes())
+
+    def do_POST(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self.send_error(403)
+            return
+        yol = unquote(urlparse(self.path).path)
+        if yol != "/api/kare":
+            self.send_error(404)
+            return
+        try:
+            uzun = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            uzun = 0
+        if uzun < 1 or uzun > 8000000:
+            self._json(400, {"hata": "boyut"})
+            return
+        try:
+            sonuc = kare_coz(self.rfile.read(uzun))
+        except Exception:
+            self._json(500, {"hata": "cikarim_yok"})
+            return
+        self._json(200 if "hata" not in sonuc else 400, sonuc)
+
+    def _json(self, kod, veri):
+        self._govde(kod, "application/json; charset=utf-8", json.dumps(veri, ensure_ascii=False).encode("utf-8"))
 
     def _gorsel(self, yol):
         if yol.startswith("/ui/gorsel/"):
@@ -116,15 +143,12 @@ def cek(port):
         return {"bagli": False, "uyari": "baglanti_kesildi", "cikarim_yapildi": False}
 
 
-def main():
-    kayit = KOK / "kayitlar"
-    port = 8765
-    argumanlar = sys.argv[1:]
-    if "--kayit" in argumanlar:
-        kayit = Path(argumanlar[argumanlar.index("--kayit") + 1])
-    if "--port" in argumanlar:
-        port = int(argumanlar[argumanlar.index("--port") + 1])
-    sunucu = ac_sunucu(kayit, port)
+def main(argv=None):
+    ayristirici = argparse.ArgumentParser(description="Yerel operatör ekranı. Yalnız 127.0.0.1 dinler.")
+    ayristirici.add_argument("--kayit", type=Path, default=KOK / "kayitlar")
+    ayristirici.add_argument("--port", type=int, default=8765)
+    argumanlar = ayristirici.parse_args(argv)
+    sunucu = ac_sunucu(argumanlar.kayit, argumanlar.port)
     print("http://127.0.0.1:{0}/ui/".format(sunucu.server_address[1]))
     sunucu.serve_forever()
 

@@ -15,19 +15,27 @@ from recovery.mcra import uretim_kapisi_acik
 
 from .init import DegerlendirmeHatasi, degerlendirme_hazirla, resmi_kosullar, takim_koku
 from .metrics import beklenen_oku
-from .report import sonuc_govdesi, sonuc_yaz
+from .report import sonuc_govdesi, sonuc_yaz, sure_ozeti
 
 
-def calistir(test_koku, cikti, model_koku=None, recete=None, tahminler=None, planlar=None, referanslar=None, dogrulamalar=None, karar_motoru=None):
+def calistir(test_koku, cikti, model_koku=None, recete=None, tahminler=None, planlar=None, referanslar=None, dogrulamalar=None, karar_motoru=None, tahmin_uretici=None, sureler=None, kanitlar=None):
     """Çıkış 0 yalnız geçerli sonuc.json yazılırsa. Aksi halde 1.
 
     Eski sonuc.json varsa silinir. Başarısız çalışma onu güncel sonuç olarak bırakmaz.
+    tahmin_uretici argümansız çağrılır; beklenen küme ona verilmez.
+    sureler, tahmin_uretici çalışırken doldurulan karar noktası süreleridir (ms).
+    kanitlar, doluluk ve E01 kanıt kaynağı kaydıdır; rapor.json içine e01_kanit olarak yazılır.
     """
     cikti = Path(cikti)
     cikti.mkdir(parents=True, exist_ok=True)
     _eski_sonucu_kaldir(cikti)
     try:
         beklenen = _hazirlik(test_koku, model_koku, recete, karar_motoru)
+        if tahminler is None and tahmin_uretici is not None:
+            try:
+                tahminler = tahmin_uretici()
+            except UygulamaHatasi as exc:
+                raise DegerlendirmeHatasi(exc.kod) from exc
         if tahminler is None:
             raise DegerlendirmeHatasi("tahmin_yok")
         _motor_paketini_dene(test_koku, beklenen, karar_motoru)
@@ -40,7 +48,11 @@ def calistir(test_koku, cikti, model_koku=None, recete=None, tahminler=None, pla
         govde = sonuc_govdesi(rapor["deneyler"]["D"])
         if any(alan in govde for alan in ("fps", "gecikme_ort_ms", "gecikme_p95_ms", "ram")):
             raise DegerlendirmeHatasi("olculmemis_metrik")
-        sonuc_yaz(cikti / "sonuc.json", rapor["deneyler"]["D"], kosul)
+        donanim = sure_ozeti(sureler)
+        rapor["olcum"] = donanim or None
+        if kanitlar is not None:
+            rapor["e01_kanit"] = kanitlar
+        sonuc_yaz(cikti / "sonuc.json", rapor["deneyler"]["D"], kosul, donanim)
         rapor["resmi_sonuc"] = True
         (cikti / "rapor.json").write_text(
             json.dumps(rapor, ensure_ascii=False, indent=2) + "\n",

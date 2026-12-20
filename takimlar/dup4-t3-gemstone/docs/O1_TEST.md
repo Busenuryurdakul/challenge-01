@@ -2,7 +2,7 @@
 
 Bu liste kartta yapılacak işi ayırır. Bu makinede yeni kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir. Kart günü sırası `docs/O1_KART_TEST.md` içindedir.
 
-Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz.
+Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` yalnız `jsonschema==4.26.0` kurar; `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz.
 
 Önceki CPU kaydı `docs/O1_CPU_KAYITLARI.md` içindedir. O kayıt `o1_olcumu` false ve `tidl_aktif` false bırakır. TIDL sonucu yazılmaz.
 
@@ -21,7 +21,7 @@ Takım klasörünün izlenen ağacı kopyalanır. Ağırlık dosyası AGPL-3.0 d
 | `edge/o1_probe.py` | Dosya izi. `tidl_dogrulandi` false kalır |
 | `docs/O1.md`, `docs/hardware_setup.md`, `docs/EDGE_INTEGRATION.md`, `docs/O1_CPU_KAYITLARI.md`, bu dosya | Kart adımları |
 | `tests/test_o1_probe.py`, `tests/test_edge.py`, `tests/test_assembly_scenarios.py` | Kapıların bu makinedeki denetimi |
-| `requirements.txt`, `apt.txt` | Boş kurulum. Jüri bu dosyaları kullanır |
+| `requirements.txt`, `apt.txt` | `jsonschema==4.26.0`; apt boş. Jüri bu dosyaları kullanır |
 | `kutu-test-seti/` | 301 görüntülük kutu ölçümü. Paylaşım izni doğrulanmadı |
 | `test-seti/` | Sıralı montaj yeri. Fiziksel oturum yok |
 

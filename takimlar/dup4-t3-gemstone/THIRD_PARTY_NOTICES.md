@@ -32,10 +32,12 @@ Ultralytics, AGPL yolunda tüm projenin AGPL-3.0 ile açılmasını veya Enterpr
 | OpenCV | Apache-2.0 | Aynı sınır |
 | ONNX Runtime pip paketi | MIT | Yalnız geliştirme makinesi |
 | TI ONNX Runtime | Bu not TI lisans dosyasını okumadı | O1 Edge AI 11.0 ortamı |
-| jsonschema | MIT | Yerel şema testi |
+| jsonschema 4.26.0 | MIT | Mesaj sözleşmesi. Jüri `requirements.txt` ile kurulur |
+| attrs, referencing, jsonschema-specifications, rpds-py | MIT | jsonschema bağımlılıkları |
+| typing_extensions | PSF License Agreement | jsonschema bağımlılığı |
 | PyTorch | Sabit sürüm lisansı bu notta yeniden okunmadı | Eğitim |
 
-Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez. O1 üzerine pip `onnxruntime` kurulmaz.
+Jüri `requirements.txt` yalnız `jsonschema==4.26.0` kurar. `apt.txt` kurulacak satır içermez. O1 üzerine pip `onnxruntime` kurulmaz.
 
 ## Görseller
 

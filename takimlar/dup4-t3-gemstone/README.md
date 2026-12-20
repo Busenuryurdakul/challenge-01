@@ -18,7 +18,7 @@ Kart: T3 Gemstone O1, AM67A. Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubu
 
 Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) + t3-gem-o1-edgeai 11.0.
 
-V19 ONNX dosyasının yerel yolu `model/v19_best.onnx` olur. AGPL-3.0 dağıtım koşulları karşılanmadığı için ağırlık bu depoya konmaz. Dosya yokken kenar kapısı `model_yok` verir. TIDL derlemesi yapılmadı. Kart üzerindeki TIDL hızlandırması ölçülmedi. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Referans ortam OpenCV, NumPy ve ONNX Runtime sağlar. `jsonschema` yalnız yerel sözleşme denetimi içindir ve jüri kurulumuna yazılmaz. Geliştirme makinesindeki görüntü paket aralıkları `requirements-vision.txt` dosyasındadır. Bu dosya O1 üzerine kurulmaz.
+V19 ONNX dosyasının yerel yolu `model/v19_best.onnx` olur. AGPL-3.0 dağıtım koşulları karşılanmadığı için ağırlık bu depoya konmaz. Dosya yokken kenar kapısı `model_yok` verir. TIDL derlemesi yapılmadı. Kart üzerindeki TIDL hızlandırması ölçülmedi. `requirements.txt` yalnız `jsonschema==4.26.0` kurar; temiz O1 kartında bu paket yoktur ve mesaj sözleşmesi onsuz açılmaz. `apt.txt` kurulacak satır içermez. Referans ortam OpenCV, NumPy ve ONNX Runtime sağlar. Geliştirme makinesindeki görüntü paket aralıkları `requirements-vision.txt` dosyasındadır. Bu dosya O1 üzerine kurulmaz.
 
 Takım klasöründen sözleşme denetimi:
 
@@ -95,8 +95,8 @@ Takım iç belgeleri, veri sözleşmesi ve bu README, Cursor içindeki Grok ile 
 ## Takım ve lisans
 
 - **Takım:** DUP4 T3 GEMSTONE
-- **Takım Kaptanı:** GitHub kullanıcı adı henüz yazılmadı
-- **Üyeler:** GitHub kullanıcı adları henüz yazılmadı. Üç rol vardır: sistem entegrasyonu, karar motoru, görüntü.
+- **Takım Kaptanı:** [Busenuryurdakul](https://github.com/Busenuryurdakul)
+- **Üyeler:** Takım dört kişidir: kaptan ve üç üye. Kaptan sistem entegrasyonu, doğrulama, arayüz, veri seti, O1 ve teslim koordinasyonunu yürütür. Üyelerin rolleri karar motoru, görüntü işleme ve sonradan katılan üye için görsel hazırlık ile genel destektir. Üyelerin GitHub kullanıcı adları henüz yazılmadı.
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın. MIT metni değiştirilmedi. Ultralytics YOLO11 ve V19 türev ağırlıkları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkları MIT yapmaz. Birlikte dağıtım kapatılmadı. Uyumluluk iddiası yoktur.
-- **Üçüncü taraf model, veri seti ve kütüphaneler:** Eğitim yığını Ultralytics YOLO11, PyTorch ve YOLO'dur. YOLO11 lisansı AGPL-3.0'dır. Görüntü yığını OpenCV (Apache-2.0) ve NumPy (BSD-3-Clause) olur. Aktarım yığını ONNX ve ONNX Runtime olur; geliştirme paketinin lisansı MIT, karttaki TI derlemesi ayrı pakettir. Sürümler jüri `requirements.txt` dosyasına yazılmadı. Üçüncü taraf hazır montaj veri seti kullanılmadı. Yardımcı Wikimedia fotoğraflarının atfı `THIRD_PARTY_NOTICES.md` içindedir. V19 görüntülerinin video paylaşım izinleri doğrulanmadı.
+- **Üçüncü taraf model, veri seti ve kütüphaneler:** Eğitim yığını Ultralytics YOLO11, PyTorch ve YOLO'dur. YOLO11 lisansı AGPL-3.0'dır. Görüntü yığını OpenCV (Apache-2.0) ve NumPy (BSD-3-Clause) olur. Aktarım yığını ONNX ve ONNX Runtime olur; geliştirme paketinin lisansı MIT, karttaki TI derlemesi ayrı pakettir. Jüri `requirements.txt` dosyasında yalnız `jsonschema==4.26.0` (MIT) vardır. Üçüncü taraf hazır montaj veri seti kullanılmadı. Yardımcı Wikimedia fotoğraflarının atfı `THIRD_PARTY_NOTICES.md` içindedir. V19 görüntülerinin video paylaşım izinleri doğrulanmadı.

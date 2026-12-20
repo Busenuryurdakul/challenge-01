@@ -52,4 +52,4 @@ Takım klasöründen:
 py -3 tests/test_contracts.py
 ```
 
-JSON Schema alan, enum ve koşullu kısıtları denetler. Python testi hata kümesi eşitliğini, işlem sayısını ve adım sırasını denetler. `jsonschema` yalnız bu yerel denetim içindir; `requirements.txt` boş kalır, kart kurulumu onu kurmaz.
+JSON Schema alan, enum ve koşullu kısıtları denetler. Python testi hata kümesi eşitliğini, işlem sayısını ve adım sırasını denetler. Çalışma zamanı da her mesajı aynı şemayla denetler; bu yüzden `jsonschema==4.26.0` jüri `requirements.txt` dosyasındadır.

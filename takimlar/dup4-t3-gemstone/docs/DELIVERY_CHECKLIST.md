@@ -6,10 +6,10 @@ Bu liste izlenen `feature/full-integration` ağacına bakar. Eski kare/daire den
 
 | Konu | Mevcut durum | Eksik gereklilik | Doğrulama |
 | --- | --- | --- | --- |
-| `README.md` | Türkçe ve şablon başlıkları duruyor | Kaptan ve üye GitHub adları boş | Başlıklar `sablon/README.md` ile karşılaştırılır |
+| `README.md` | Türkçe ve şablon başlıkları duruyor | Kaptan adı yazıldı. Dört kişilik ekipte üç üyenin GitHub adları boş | Başlıklar `sablon/README.md` ile karşılaştırılır |
 | `LICENSE` | MIT gövdesi duruyor | Üçüncü taraf ağırlık lisansı birlikte çözülmedi | `docs/LICENSE_AND_DEPENDENCIES.md` |
-| `src/` | Uygulama, kenar, kurtarma, değerlendirme, görüntü uyarlaması ve karar paketi var | Üretim `hazir()` false kalır. `karar_motoru_yok` ile durur | `py -3 tests/test_app.py` |
-| `requirements.txt`, `apt.txt` | Kurulacak satır yok | Sabit sürüm gerekirse `paket==sürüm` ve `paket=sürüm` | `olcum/kontrol.py` bağımlılık kuralı. Bu kopyadaki `kontrol.py` değiştirilmiş olduğu için çalıştırılmadı |
+| `src/` | Uygulama, kenar, kurtarma, değerlendirme, görüntü uyarlaması ve karar paketi var | `hazir()` yalnız doğrulanmış üretim reçetesiyle true olur. Bugünkü reçete `UNVERIFIED` olduğu için `recete_dogrulanmadi` ile durur | `py -3 tests/test_app.py` |
+| `requirements.txt`, `apt.txt` | `requirements.txt` yalnız `jsonschema==4.26.0`; `apt.txt` boş | Yok | `olcum/kontrol.py` bağımlılık kuralı |
 | `docs/` | Mimari, algoritma, O1, lisans ve test planı var | Düzenek fotoğrafı yok | Dosya listesi |
 | `degerlendir.sh` | V1.3 çalıştırıcısını çağırır | Bağımsız oturum yokken `sonuc.json` yazılmaz | Çıkış 0 yalnız geçerli `sonuc.json` ile geçerlidir |
 | `model/` | `README.md` boyut ve SHA256 yazar. Ağırlık depoya konmaz | AGPL-3.0 dağıtımı çözülmedi. TIDL derlemesi yok | Dosya yokken kenar kapısı `model_yok` verir |
@@ -20,7 +20,7 @@ Bu liste izlenen `feature/full-integration` ağacına bakar. Eski kare/daire den
 | Konu | Mevcut durum | Eksik gereklilik | Doğrulama |
 | --- | --- | --- | --- |
 | Takım ağacı | `src/`, `configs/`, `edge/o1_probe.py`, O1 belgeleri ve kenar testleri kopyalanabilir | Kart oturumu yok | `docs/O1_TEST.md` |
-| Kurulum | `requirements.txt` boş | TI ortamına pip `onnxruntime` kurulmaz | Kartta `source /opt/t3-edgeai-env` |
+| Kurulum | `requirements.txt` yalnız `jsonschema==4.26.0` | TI ortamına pip `onnxruntime` kurulmaz | Kartta `source /opt/t3-edgeai-env` |
 | Ağırlık | Depoda yok | 1×3×320×320 ONNX, beş sınıf sırası | `src/edge/inference.py` dosya yokken `model_yok` verir |
 
 ## Model ve bağımsız test seti

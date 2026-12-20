@@ -1,157 +1,389 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DUP4 · Montaj tezgâhı</title>
+  <title>AssemblyVision · Montaj denetimi</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("av-tema")==="dark"?"dark":"light"}catch(e){}</script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="sayfa">
-    <header class="ust">
+<body data-sayfa="genel">
+  <header>
+    <div class="wrap">
+      <span id="mod">Kayıt yok</span>
       <div class="logo">
-        <span class="logo-isaret" aria-hidden="true"></span>
-        <div>
-          <strong>DUP4</strong>
-          <span>T3 Gemstone</span>
-        </div>
+        <svg viewBox="0 0 40 40" width="30" fill="currentColor" aria-hidden="true"><path d="M2 12 20 2l18 10-18 10zm0 5 18 10 18-10v6L20 33 2 23z"/><path opacity=".5" d="M2 27l18 10 18-10-18 13z"/></svg>
+        <span>AssemblyVision</span>
       </div>
-      <nav aria-label="Ekranlar">
-        <button type="button" class="menu-oge aktif" data-ekran="genel">Genel bakış</button>
-        <button type="button" class="menu-oge" data-ekran="denetim">Canlı denetim</button>
-        <button type="button" class="menu-oge" data-ekran="karar">Karar</button>
-        <button type="button" class="menu-oge" data-ekran="mcra">Düzeltme</button>
-        <button type="button" class="menu-oge" data-ekran="kayit">Kayıtlar</button>
-      </nav>
-      <div class="ust-durum">
-        <p id="mod" class="rozet notr">Kayıt yok</p>
-        <p id="baglanti-ozet" class="rozet notr">Bağlantı kaydı yok</p>
-        <button type="button" id="canli-izle">Canlı kaydı izle</button>
-        <button type="button" id="ornek-yukle">Örnek</button>
+      <div class="tema" role="group" aria-label="Tema">
+        <button type="button" data-tema="light">Açık</button>
+        <button type="button" data-tema="dark">Koyu</button>
       </div>
-    </header>
-
-    <div class="baslik-satir">
-      <h1 id="sayfa-baslik">Genel bakış</h1>
-      <p id="yukleme-notu" class="not"></p>
     </div>
+  </header>
+  <div id="shell" class="wrap">
+    <aside>
+      <div class="menu-etiket">Fabrika menüsü</div>
+      <nav aria-label="Ana bölümler">
+        <button type="button" class="menu-oge aktif" data-ekran="genel"><b>01</b><span>Genel bakış</span></button>
+        <button type="button" class="menu-oge" data-ekran="denetim"><b>02</b><span>Canlı denetim</span></button>
+        <button type="button" class="menu-oge" data-ekran="sss"><b>03</b><span>Sıkça sorulan sorular</span></button>
+      </nav>
+      <div class="board">
+        <img src="gorsel/o1.webp" alt="T3 Gemstone O1 kartı">
+        <b>T3 Gemstone O1</b>
+        <div id="baglanti-ozet">Bağlantı kaydı yok</div>
+      </div>
+    </aside>
+    <main>
+      <div class="top">
+        <div>
+          <div class="kicker" id="sayfa-ust">ASSEMBLYVISION / GENEL BAKIŞ</div>
+          <h1 id="sayfa-baslik">Genel bakış</h1>
+        </div>
+        <div class="actions">
+          <button type="button" id="ornek-yukle" class="outline">Örnek</button>
+          <button type="button" id="canli-izle" class="primary">Denetimi başlat</button>
+        </div>
+      </div>
+      <p id="yukleme-notu" class="not"></p>
 
-    <section class="gorunum genel" data-gorunum="genel">
-      <section class="kart ozet">
-        <h2>Montaj özeti</h2>
-        <div class="halka" id="halka">
-          <div>
-            <strong id="halka-deger">—</strong>
-            <span id="halka-alt">kayıt yok</span>
+      <section class="gorunum duz" data-gorunum="genel">
+        <section class="hero" aria-label="AssemblyVision fabrika girişi">
+          <img src="gorsel/fabrika.jpg" alt="Montaj ve kalite kontrol fabrikasının temsilî görseli">
+          <div class="hero-icerik">
+            <span class="eyebrow"><i></i>T3 Gemstone Challenge 2026 · Uç yapay zekâ</span>
+            <h2>Akıllı montaj ve kalite kontrol istasyonu.</h2>
+            <div class="hero-eylem">
+              <button type="button" class="outline" data-kaydir="nasil">Nasıl çalışır?</button>
+              <button type="button" class="outline" data-kaydir="yerlesim">Fabrika yerleşimini keşfet</button>
+              <button type="button" class="primary" data-ekran="denetim">Canlı denetime geç</button>
+            </div>
+          </div>
+          <small class="hero-not">Görsel temsilîdir.</small>
+        </section>
+
+        <div id="yerlesim">
+          <div class="bolum-bas">
+            <div>
+              <small>İzometrik fabrika yerleşimi</small>
+              <h2>İstasyon haritası</h2>
+            </div>
+            <p>Bir istasyon seçerek görevini inceleyin ve ilgili ekrana geçin.</p>
+          </div>
+          <div class="kampus">
+            <div class="harita" id="harita">
+              <img src="gorsel/yerlesim.jpg" alt="Fabrika yerleşim planının temsilî görseli">
+            </div>
+            <div class="istasyon" id="istasyon" aria-live="polite"></div>
           </div>
         </div>
-        <div class="serit" id="kpi"></div>
-        <div id="durumlar"></div>
-        <div id="ilerleme"></div>
-      </section>
 
-      <section class="kart sahne" id="kamera-yuvasi-genel">
-        <div id="kamera-blok">
-          <div class="kart-baslik">
-            <h2>Kamera</h2>
-            <p id="kamera-kaynak" class="soluk"></p>
+        <div id="parca-tanitim">
+          <div class="bolum-bas">
+            <div>
+              <small>Beş temel mekanik sınıf</small>
+              <h2>Parça tanıtımları</h2>
+            </div>
+            <p>İncelemek istediğiniz parçayı seçin.</p>
           </div>
-          <div id="kamera"></div>
+          <div class="parca-kartlar">
+            <button type="button" class="parca-kart" data-parca-sec="shaft"><span class="kart-gorsel"><img src="gorsel/kart-mil.png" alt=""></span><span class="kart-govde"><strong>Mil</strong><span>Dönme hareketini iletir ve ana montaj eksenini oluşturur.</span><em>Montajda göster ↓</em></span></button>
+            <button type="button" class="parca-kart" data-parca-sec="bearing"><span class="kart-gorsel"><img src="gorsel/kart-rulman.png" alt=""></span><span class="kart-govde"><strong>Rulman</strong><span>Mili destekler, sürtünmeyi azaltır ve yükü taşır.</span><em>Montajda göster ↓</em></span></button>
+            <button type="button" class="parca-kart" data-parca-sec="washer"><span class="kart-gorsel"><img src="gorsel/kart-pul.png" alt=""></span><span class="kart-govde"><strong>Pul</strong><span>Yükü temas yüzeyine eşit biçimde dağıtır.</span><em>Montajda göster ↓</em></span></button>
+            <button type="button" class="parca-kart" data-parca-sec="circlip"><span class="kart-gorsel"><img src="gorsel/kart-segman.png" alt=""></span><span class="kart-govde"><strong>Segman</strong><span>Parçaların eksen boyunca kaymasını engeller.</span><em>Montajda göster ↓</em></span></button>
+            <button type="button" class="parca-kart" data-parca-sec="cover"><span class="kart-gorsel"><img src="gorsel/kart-kapak.png" alt=""></span><span class="kart-govde"><strong>Kapak</strong><span>İç montaj grubunu dış etkenlere karşı kapatır.</span><em>Montajda göster ↓</em></span></button>
+          </div>
+        </div>
+
+        <div id="montaj">
+          <div class="bolum-bas">
+            <div>
+              <small>Montaj ilişkileri</small>
+              <h2>Montaj görünümü</h2>
+            </div>
+            <p>Kayıt yoksa temsilî patlatılmış montaj görünür. Karar kaydı gelince parça durumları Parça kontrolü listesine yazılır.</p>
+          </div>
+          <div class="layout">
+            <section class="viewer">
+              <div id="scene">
+                <div id="kamera-yuvasi-genel">
+                  <div id="kamera-blok">
+                    <div id="kamera"></div>
+                    <p id="kamera-kaynak" class="soluk"></p>
+                  </div>
+                </div>
+                <div class="bottom">
+                  <div>
+                    <strong>Redüktör grubu</strong>
+                    <small id="sahne-not">Görsel temsilî patlatılmış montajdır. Kayıttaki kare değildir.</small>
+                  </div>
+                  <div class="halka" id="halka">
+                    <div>
+                      <strong id="halka-deger">—</strong>
+                      <span id="halka-alt">kayıt yok</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="side">
+              <h2>Parça kontrolü</h2>
+              <div id="durumlar-ozet"></div>
+              <div id="izleme"></div>
+              <div id="ilerleme"></div>
+            </section>
+          </div>
+        </div>
+
+        <section class="adimlar-kutu" id="nasil">
+          <h2>Nasıl çalışır?</h2>
+          <ol>
+            <li><b>Görüntü alın</b>Görsel ekleyin veya kameradan Çek ile kareyi alın.</li>
+            <li><b>Parçaları tanıyın</b>Bu bilgisayardaki ONNX modeli beş sınıfta aday arar.</li>
+            <li><b>Tespitleri inceleyin</b>Görüntüdeki kutuları ve güven puanlarını kontrol edin. Görülmeyen parça eksik sayılmaz.</li>
+            <li><b>Kararı değerlendirin</b>Karar kaydı varsa bulgular, düzeltme planı ve doğrulama Analiz adımında yazılır.</li>
+          </ol>
+          <button type="button" class="primary" data-ekran="denetim">Canlı denetime geç</button>
+        </section>
+      </section>
+
+      <section class="gorunum duz" data-gorunum="denetim" hidden>
+        <div class="adim-cubuk" role="tablist" aria-label="Canlı denetim adımları">
+          <button type="button" class="adim-sekme aktif" data-adim="tespit" role="tab"><b>01</b><span>Görüntü ve tespit</span></button>
+          <button type="button" class="adim-sekme" data-adim="analiz" role="tab"><b>02</b><span>Analiz (ADG · DAMA · MCRA)</span></button>
+          <button type="button" class="adim-sekme" data-adim="kayitlar" role="tab"><b>03</b><span>Kayıtlar</span></button>
+          <button type="button" class="adim-sekme" data-adim="rapor" role="tab"><b>04</b><span>Raporlar ve JSON</span></button>
+        </div>
+
+        <div class="adim-icerik" data-adim-icerik="tespit">
+          <section class="inceleme">
+            <div class="inceleme-bar"><strong>Yerel ONNX inceleme</strong><span id="analiz-aciklama">Kare bu bilgisayardaki modele gider. Güveni düşük kutu turuncu çizilir.</span></div>
+            <div class="inceleme-govde">
+              <div class="inceleme-sol">
+                <div class="arac">
+                  <button type="button" id="deneme-dosya-ac" class="primary">+ Görsel seç</button>
+                  <button type="button" id="deneme-ac" class="outline">Kamerayı aç</button>
+                  <button type="button" id="deneme-cek" class="outline" disabled>Çek</button>
+                  <button type="button" id="deneme-analiz" class="outline" disabled>Analiz et</button>
+                  <button type="button" id="deneme-kapat" class="outline kapat">Kamerayı kapat</button>
+                </div>
+                <input id="deneme-dosya-sec" class="gizli-girdi" type="file" accept="image/png,image/jpeg,image/webp,image/*">
+                <div class="sahne-kare" id="gorsel-birak">
+                  <div id="deneme-kare">
+                    <video id="deneme-video" playsinline muted autoplay hidden></video>
+                    <img id="deneme-dosya" alt="Seçilen yerel görüntü" hidden>
+                    <canvas id="deneme-tuval" hidden></canvas>
+                    <button type="button" id="deneme-bos">
+                      <svg viewBox="0 0 48 48" width="64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 15V8a2 2 0 0 1 2-2h7M33 6h7a2 2 0 0 1 2 2v7M42 33v7a2 2 0 0 1-2 2h-7M15 42H8a2 2 0 0 1-2-2v-7"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="3"/><path d="M10 24h6M32 24h6"/></svg>
+                      <strong>Görüntüyü buraya sürükle veya seç</strong>
+                      <span>PNG, JPG veya WEBP. Kamerada Çek ile kareyi dondurun.</span>
+                    </button>
+                  </div>
+                </div>
+                <p id="gorsel-ad" class="durum-yazi">Görsel seçilmedi</p>
+                <p id="deneme-durum" class="durum-yazi"></p>
+              </div>
+              <aside class="adaylar">
+                <small class="mono">V19 · 5 sınıf</small>
+                <h2>Parça adayları</h2>
+                <ul id="adaylar" class="aday-liste"></ul>
+                <p class="dipnot">Yüzdeler aday puanlarıdır. Görünmeyen bir parça eksik sayılmaz. Kare analizi montaj kararı değildir.</p>
+                <div class="arac">
+                  <button type="button" id="analizi-incele" class="primary">Analizi incele</button>
+                  <button type="button" id="kare-json" class="outline" disabled>JSON indir</button>
+                </div>
+              </aside>
+            </div>
+          </section>
+          <section class="panel" id="butunlesik-ayar" hidden>
+            <h2>Çalışma modu</h2>
+            <p class="bos">Temsilî demonstrasyon ile fiziksel üretim ayrıdır. Üretim reçetesi doğrulanmadan plan kapısı açılmaz. Aday sunucu pul ve segman yuvasını referans, hizalama ve ardışık kareyle okur. Kanıt yetmezse yuva belirsiz kalır. Operatör doluluk seçimi varsa o kanıt kullanılır. YOLO kutusunun yokluğu tek başına boş yuva değildir.</p>
+            <div class="links">
+              <label class="dosya">Mod
+                <select id="butunlesik-mod">
+                  <option value="representative">Temsilî demonstrasyon</option>
+                  <option value="production">Fiziksel üretim</option>
+                </select>
+              </label>
+              <label class="dosya">Olay
+                <select id="butunlesik-olay">
+                  <option value="OBSERVE">gözlem</option>
+                  <option value="REMOVE">sökme</option>
+                  <option value="INSTALL">takma</option>
+                  <option value="CLOSE">kapatma</option>
+                  <option value="RECHECK">yeniden kontrol</option>
+                </select>
+              </label>
+              <button type="button" id="butunlesik-yeni" class="outline">Yeni oturum</button>
+            </div>
+            <div id="doluluk-alan" class="doluluk-alan"></div>
+          </section>
+        </div>
+
+        <div class="adim-icerik" data-adim-icerik="analiz" hidden>
+          <div class="analiz-izgara">
+            <section class="panel">
+              <h2>Parça durumları</h2>
+              <div id="durumlar"></div>
+            </section>
+            <section class="panel" id="hata-ozet"></section>
+            <section class="panel">
+              <h2>DAMA oturum geçmişi</h2>
+              <div id="dama"></div>
+            </section>
+            <section class="panel">
+              <h2>ADG bağımlılıkları</h2>
+              <div id="adg"></div>
+            </section>
+            <section class="panel genis">
+              <h2>Özet</h2>
+              <div class="serit" id="kpi"></div>
+            </section>
+            <section class="panel genis">
+              <h2>Algılanan parçalar</h2>
+              <div id="parcalar"></div>
+            </section>
+          </div>
+        </div>
+
+        <div class="adim-icerik" data-adim-icerik="kayitlar" hidden>
+          <section class="panel">
+            <h2>Yüklü kayıtlar</h2>
+            <p class="bos">Ekranda yalnız yüklenen veya canlı okunan kayıtlar listelenir. Tarayıcı geçmişi tutulmaz.</p>
+            <div id="kayit-listesi"></div>
+          </section>
+        </div>
+
+        <div class="adim-icerik" data-adim-icerik="rapor" hidden>
+          <section class="panel">
+            <h2>Kayıt yükle veya kaldır</h2>
+            <p class="bos">Yalnız yüklenen kayıtlar gösterilir.</p>
+            <div class="links">
+              <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+              <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+              <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+              <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+              <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+            </div>
+            <div class="links" aria-label="Eksik veri görünümü">
+              <button type="button" data-kaldir="gozlem" class="outline">Gözlemi kaldır</button>
+              <button type="button" data-kaldir="karar" class="outline">Kararı kaldır</button>
+              <button type="button" data-kaldir="recovery" class="outline">Recovery kaydını kaldır</button>
+              <button type="button" data-kaldir="dogrulama" class="outline">Doğrulama kaydını kaldır</button>
+              <button type="button" id="kayitlari-temizle" class="outline kapat">Kayıtları temizle</button>
+            </div>
+          </section>
+          <section class="json-kutu">
+            <div class="json-bas">
+              <label>Ham JSON
+                <select id="json-sec">
+                  <option value="kare">Kare analizi</option>
+                  <option value="gozlem">Gözlem</option>
+                  <option value="karar">Karar</option>
+                  <option value="recovery">Recovery</option>
+                  <option value="dogrulama">Doğrulama</option>
+                  <option value="recete">Reçete</option>
+                </select>
+              </label>
+              <button type="button" id="json-kopyala" class="outline">JSON kopyala</button>
+            </div>
+            <pre id="json-ham"></pre>
+          </section>
         </div>
       </section>
 
-      <section class="kart izle">
-        <h2>Hata izleme</h2>
-        <div id="izleme"></div>
-      </section>
+      <section class="gorunum duz" data-gorunum="sss" hidden>
+        <div class="sss">
+          <h2>A. <span lang="en">AssemblyVision</span> hakkında</h2>
+          <details open>
+            <summary>AssemblyVision nedir ve ne işe yarar?</summary>
+            <p>Redüktör alt montajındaki mil, rulman, pul, segman ve kapak parçalarını görüntüden tanıyan ve karar kaydını operatöre gösteren bir denetim arayüzüdür.</p>
+          </details>
+          <details>
+            <summary>Sistem hangi parçaları tanır?</summary>
+            <p>Model beş sınıfla eğitildi: mil, rulman, pul, segman ve kapak. Bu sınıfların dışındaki parçalar, örneğin dişli kümeleri, tanınmaz.</p>
+          </details>
+          <details>
+            <summary>İnternet bağlantısı gerekir mi?</summary>
+            <p>Hayır. Sayfa ve model bu bilgisayardaki yerel sunucuda çalışır. Sunucu yalnız <code>127.0.0.1</code> adresini dinler.</p>
+          </details>
 
-      <section class="akis" aria-label="Karar döngüsü">
-        <p>Kamera</p>
-        <p>Predict</p>
-        <p>Detect</p>
-        <p>MCRA</p>
-        <p>Verify</p>
-      </section>
-    </section>
+          <h2>B. Kullanım ve arayüz</h2>
+          <details>
+            <summary>Sayfa nasıl açılır?</summary>
+            <p>Takım klasöründen <code>py -3 src/ui_server.py --kayit kayitlar</code> çalışır. Tarayıcıda <code>http://127.0.0.1:8765/ui/</code> açılır. Dosyayı doğrudan açmak yetmez.</p>
+          </details>
+          <details>
+            <summary>Kamera ile nasıl denetlerim?</summary>
+            <p>Canlı denetimde görsel seçin veya kamerayı açıp Çek'e basın. Alınan kare donar ve analiz edilir. Aynı kareyi yeniden işlemek için Analiz et kullanılır. Seçilen görsel hemen analiz edilir.</p>
+          </details>
+          <details>
+            <summary>Örnek düğmesi ne yükler?</summary>
+            <p>Temsilî kayıtları yükler ve canlı izlemeyi durdurur. Bu kayıtlar ölçülmüş montaj değildir.</p>
+          </details>
+          <details>
+            <summary>Denetimi başlat ne okur?</summary>
+            <p>Ana uygulamanın yazdığı yerel kayıtları iki saniyede bir okur. Canlı kayıt klasöründe mesaj yoksa ekrandaki son kayıt durur.</p>
+          </details>
+          <details>
+            <summary>Renkler ne anlama gelir?</summary>
+            <p>Yeşil, tam ve görünür parçadır. Turuncu kısmi, belirsiz, örtülü veya doğrulanamamış durumdur. Kırmızı, kayıttaki eksik veya hatalı durumdur.</p>
+          </details>
 
-    <section class="gorunum denetim" data-gorunum="denetim" hidden>
-      <section class="kart" id="kamera-yuvasi-denetim"></section>
-      <section class="kart">
-        <h2>Algılanan parçalar</h2>
-        <div id="parcalar"></div>
-      </section>
-    </section>
+          <h2>C. Parça tanıma ve görüntü kalitesi</h2>
+          <details>
+            <summary>Görülmeyen parça eksik midir?</summary>
+            <p>Hayır. YOLO kutusunun yokluğu tek başına boş yuva kanıtı değildir. Kanıt yetmezse parça belirsiz kalır ve eksik sayılmaz. Operatör doluluk kanıtı EMPTY ise karar MISSING yazabilir.</p>
+          </details>
+          <details>
+            <summary>Takılı bir parça neden algılanmıyor?</summary>
+            <p>Parça başka bir nesnenin arkasında, kadrajın dışında veya yeterince belirgin olmayabilir. Model bazı ince halkaları rulman sanabilir. Eşik, görülmeyen parçayı göstermek için düşürülmez.</p>
+          </details>
+          <details>
+            <summary>Kamera açısı ve ışık önemli mi?</summary>
+            <p>Evet. Yetersiz ışık, bulanıklık ve uygun olmayan açı tanımayı zayıflatır. Parçaları düz bir zeminde, gölgesiz ve kadrajı dolduracak biçimde çekin.</p>
+          </details>
+          <details>
+            <summary>Turuncu kutu ne demek?</summary>
+            <p>Güven puanı 0,25'in altında kalan aday kutusudur. Düşük güvenli tespittir, doğrulanmış parça değildir.</p>
+          </details>
 
-    <section class="gorunum karar" data-gorunum="karar" hidden>
-      <section class="kart">
-        <h2>Predict</h2>
-        <div id="predict"></div>
-      </section>
-      <section class="kart">
-        <h2>Detect <span id="hata-sayisi" class="nufus" hidden></span></h2>
-        <div id="uyarilar"></div>
-        <div id="detect"></div>
-        <div id="dagilim"></div>
-      </section>
-      <section class="kart">
-        <h2>DAMA montaj geçmişi</h2>
-        <div id="dama"></div>
-      </section>
-      <section class="kart">
-        <h2>ADG bağımlılıkları</h2>
-        <div id="adg"></div>
-      </section>
-    </section>
+          <h2>D. Montaj hataları ve karar</h2>
+          <details>
+            <summary>Kare analizi montaj kararı mıdır?</summary>
+            <p>Hayır. Kare analizi tanınan parçayı yazar ve E01–E04 üretmez. Montaj kararı ana uygulamanın Decision kaydından gelir.</p>
+          </details>
+          <details>
+            <summary>Plan bulundu ne demektir?</summary>
+            <p>PLAN_FOUND, düzeltme planı bulundu demektir; uygulandığı anlamına gelmez. Recovery kaydı yoksa yol bulunamadı denmez.</p>
+          </details>
+          <details>
+            <summary>Doğrulanamadı ne demektir?</summary>
+            <p>UNVERIFIED kanıt yetersizliğidir, başarısız düzeltme değildir. Temsilî SUCCESS gerçek montaj başarısı ve yarışma skoru değildir.</p>
+          </details>
+          <details>
+            <summary>Montaj hatası ile görüntü belirsizliği arasındaki fark nedir?</summary>
+            <p>Montaj hatası, kayıttaki kurala aykırılıktır. Belirsizlik ise karar için yeterli görsel kanıt bulunmadığını gösterir; belirsiz parça eksik sayılmaz.</p>
+          </details>
 
-    <section class="gorunum mcra" data-gorunum="mcra" hidden>
-      <section class="kart">
-        <h2>MCRA düzeltme</h2>
-        <div id="oneri"></div>
-        <div id="plan"></div>
-      </section>
-      <section class="kart">
-        <h2>İşlem geçmişi</h2>
-        <div id="islemler"></div>
-      </section>
-    </section>
-
-    <section class="gorunum kayit" data-gorunum="kayit" hidden>
-      <section class="kart">
-        <h2>Verify</h2>
-        <div id="verify"></div>
-        <p class="dipnot">Micro F1 bu ekranda hesaplanmaz.</p>
-      </section>
-      <section class="kart">
-        <h2>Oturum</h2>
-        <div id="oturum"></div>
-      </section>
-      <section class="kart">
-        <h2>Reçete</h2>
-        <div id="recete"></div>
-      </section>
-      <section class="kart">
-        <h2>Bağlantı</h2>
-        <div id="baglanti"></div>
-      </section>
-      <section class="kart genis">
-        <h2>Kayıt yükle veya kaldır</h2>
-        <p class="bos">Yalnız yüklenen kayıtlar gösterilir.</p>
-        <div class="araclar">
-          <button type="button" id="kayitlari-temizle">Kayıtları temizle</button>
-          <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-          <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-          <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-          <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-          <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-        </div>
-        <div class="araclar" aria-label="Eksik veri görünümü">
-          <button type="button" data-kaldir="gozlem">Gözlemi kaldır</button>
-          <button type="button" data-kaldir="karar">Kararı kaldır</button>
-          <button type="button" data-kaldir="recovery">Recovery kaydını kaldır</button>
-          <button type="button" data-kaldir="dogrulama">Doğrulama kaydını kaldır</button>
+          <h2>E. Sorun giderme</h2>
+          <details>
+            <summary>Kamera görüntüsü gelmiyorsa ne yapmalıyım?</summary>
+            <p>Tarayıcının kamera iznini kontrol edin ve sayfayı <code>127.0.0.1</code> adresinden açın. Kamera yoksa görsel seçerek devam edebilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Analiz yapılamadı yazıyorsa?</summary>
+            <p>Yerel sunucunun çalıştığından emin olun. Sunucu kapalıysa kare modele ulaşmaz.</p>
+          </details>
+          <details>
+            <summary>FPS ve O1 neden kayıt yok yazar?</summary>
+            <p>Bu ekran kart bağlantısı, FPS veya gecikme ölçmez. Değer kayıtta yoksa kayıt yok yazılır. Micro F1 bu ekranda hesaplanmaz.</p>
+          </details>
         </div>
       </section>
-    </section>
+      <footer>AssemblyVision &nbsp;/&nbsp; T3 Gemstone Challenge 2026</footer>
+    </main>
   </div>
   <script src="app.js"></script>
 </body>

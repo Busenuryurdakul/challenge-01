@@ -58,6 +58,20 @@ def risk_belirle(bulgular, engeller, kanit_eksik):
     return "VALID"
 
 
+def gorsel_kodlar(recete, gozlem, olcum=False):
+    """A ve B deneyleri. ADG ve DAMA yoktur; E01 doğrulanmış sıraya bakmaz.
+
+    olcum=True kalibre boşluktan E02 ekler (B). Kanıt kuralı C ve D ile aynıdır.
+    """
+    kanitlar = {parca["part_id"]: parca_kaniti(parca) for parca in gozlem.get("parts") or []}
+    kodlar = {"E01"} if any(kanit["yok"] for kanit in kanitlar.values()) else set()
+    if olcum:
+        bulgular = []
+        _e02(recete, gozlem, kanitlar, bulgular)
+        kodlar.update(bulgu["error_code"] for bulgu in bulgular)
+    return sorted(kodlar)
+
+
 def karar_govdesi(recete, gozlem):
     kanitlar = {}
     parcalar = []
@@ -141,7 +155,6 @@ def _e02(recete, gozlem, kanitlar, bulgular):
         if not _sayi(olcu.get("tolerance_mm")):
             continue
         parca = _parca(gozlem, olcu.get("part_id"))
-        kanit = kanitlar.get(olcu.get("part_id")) or {}
         if parca is None or parca.get("visibility") != "VISIBLE":
             continue
         if parca.get("region_id") != olcu.get("region_id"):

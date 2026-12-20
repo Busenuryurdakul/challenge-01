@@ -327,7 +327,7 @@ def test_gozlem_hata_kodu_yok():
         karar = bag.karar(kayit) if ad == "e01" else KararBaglanti(recete).karar(kayit)
         assert karar["error_codes"] == []
         assert karar["risk"] == "UNVERIFIED"
-        kurtarma = kurtar(recete, karar, ortam="test", plan_id="plan_{0}".format(ad))
+        kurtar(recete, karar, ortam="test", plan_id="plan_{0}".format(ad))
         assert uretim_kapisi_acik(recete) is False
         if ad == "e01":
             assert karar["parts"][2]["assembly_state"] == "MISSING"

@@ -394,6 +394,55 @@ def test_tolerans_karsilastirici_ve_sira():
     assert bag.gercek_basari is False
 
 
+def test_plan_sokmesi_oncul_sokmesi_sayilmaz():
+    """Kapak sökme karesinde pul görünür. Bu kare pulun söküldüğü kanıtı değildir."""
+    adimlar = [
+        {"step": 1, "action": "REMOVE", "part_id": "cover_1"},
+        {"step": 2, "action": "INSTALL", "part_id": "circlip_1"},
+    ]
+    takili = durumlar(circlip_1=("FULL", "VISIBLE"))
+    duzeltme = plan_e03(adimlar)
+    duzeltme["target_state"]["circlip_1"] = "FULL"
+    basarili = dogrula_plani(
+        temsil(),
+        duzeltme,
+        kanit(
+            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
+            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
+        ),
+        karar(takili, nokta="T08", zaman=8000),
+        ortam="test",
+    )
+    assert basarili.mesaj["result"] == "SUCCESS"
+    assert basarili.gercek_basari is False
+    suren = dogrula_plani(
+        temsil(),
+        duzeltme,
+        kanit(
+            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
+            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
+        ),
+        karar(takili, ["E03"], nokta="T08", zaman=8000),
+        ortam="test",
+    )
+    assert suren.mesaj["result"] == "FAILED"
+    assert suren.mesaj["unresolved_errors"] == ["E03"]
+    assert suren.hata_suruyor is True
+    plan_disi = dogrula_plani(
+        temsil(),
+        duzeltme,
+        kanit(
+            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
+            gozlem(olay="REMOVE", nokta="T06", kare="frame_006", zaman=6000),
+            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
+        ),
+        karar(takili, nokta="T08", zaman=8000),
+        ortam="test",
+    )
+    assert plan_disi.mesaj["result"] == "UNVERIFIED"
+    assert plan_disi.neden == "bagimlilik_sirasi"
+
+
 def sentetik(limit):
     """Yalnız bellek içi karşılaştırıcı. Diske yazılmaz ve ölçülmüş limit değildir."""
     recete = copy.deepcopy(temsil())
@@ -452,6 +501,7 @@ def main():
     test_gecersiz_plan_ve_uretim_recetesi()
     test_kronoloji_kimlikten_ayri()
     test_tolerans_karsilastirici_ve_sira()
+    test_plan_sokmesi_oncul_sokmesi_sayilmaz()
     print("verify testleri gecti")
 
 

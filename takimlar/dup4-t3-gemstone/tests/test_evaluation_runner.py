@@ -202,6 +202,99 @@ def test_karar_noktalari_ayri_ve_hafiza_korunur():
     assert bag.hafiza["session_status"] == "ACTIVE"
 
 
+class _SahteGorsel:
+    """Pul yuvası görünür ve boş. Diğer dört parça kutulu."""
+
+    def gozlem(self, cerceve):
+        kutular = {"S1": [10, 10, 60, 60], "B1": [70, 10, 120, 60], "C1": [10, 70, 60, 120], "K1": [70, 70, 120, 120]}
+        satirlar = [
+            {"part_id": yuva, "bbox": kutu, "confidence": 0.9, "visibility": "VISIBLE", "gap_mm": None}
+            for yuva, kutu in kutular.items()
+        ]
+        satirlar.append({"part_id": "W1", "bbox": None, "confidence": 0.0, "visibility": "VISIBLE", "gap_mm": None})
+        return satirlar
+
+
+def test_karar_motoru_dogrulanmis_recetede_hazir():
+    sahte = json.loads((KOK / "tests" / "fixtures" / "assembly_recipe_mock.json").read_text(encoding="utf-8"))
+    assert KararBaglanti().hazir() is False
+    assert KararBaglanti(sahte).hazir() is False
+    assert KararBaglanti(_recete()).hazir() is True
+
+
+def test_karelerden_sonuc_json():
+    import cv2
+    import numpy as np
+    from evaluation.oturum_cikarim import tahmin_uret
+
+    with tempfile.TemporaryDirectory() as klasor:
+        kok = Path(klasor)
+        _manifest(kok / "test", fizik=True)
+        oturum = kok / "test" / "oturum_a"
+        cv2.imwrite(str(oturum / "frames" / "T01.png"), np.zeros((32, 32, 3), np.uint8))
+        beklenen = _beklenen(["E01", "E03"])
+        beklenen["decision_points"][0]["frame_id"] = "T01"
+        (oturum / "expected.json").write_text(json.dumps(beklenen), encoding="utf-8")
+        (kok / "model").mkdir()
+        (kok / "model" / "model.onnx").write_bytes(b"onnx-yok")
+        recete = _recete()
+        tahmin = tahmin_uret(kok / "test", recete, _SahteGorsel())
+        assert "expected.json" not in json.dumps(tahmin)
+        sureler = []
+        kod = calistir(
+            kok / "test",
+            kok / "cikti",
+            kok / "model",
+            recete,
+            karar_motoru=KararBaglanti(recete),
+            tahmin_uretici=lambda: tahmin_uret(kok / "test", recete, _SahteGorsel(), sureler),
+            sureler=sureler,
+        )
+        assert kod == 0
+        assert len(sureler) == 1
+        sonuc = sonucu_dogrula(kok / "cikti" / "sonuc.json")
+        assert sonuc["metrik_adi"] == "micro_f1"
+        assert sonuc["metrik_degeri"] == 1
+        assert sonuc["fps"] > 0 and sonuc["gecikme_p95_ms"] == sonuc["gecikme_ort_ms"] == sureler[0]
+        assert sorted(tahmin) == ["A", "B", "C", "D"]
+        deneyler = json.loads((kok / "cikti" / "rapor.json").read_text(encoding="utf-8"))["deneyler"]
+        assert deneyler["A"]["fn"] == 1 and deneyler["A"]["tp"] == 1
+        assert deneyler["B"]["micro_f1"] == deneyler["A"]["micro_f1"]
+        assert deneyler["C"]["micro_f1"] == deneyler["D"]["micro_f1"] == 1
+        (oturum / "olaylar.json").write_text(
+            json.dumps({"decision_points": [{"decision_point_id": "T01", "frame": "T01.png", "timestamp_ms": 1000, "event_type": "OBSERVE", "error_codes": ["E01"]}]}),
+            encoding="utf-8",
+        )
+        kod = calistir(
+            kok / "test",
+            kok / "cikti",
+            kok / "model",
+            recete,
+            karar_motoru=KararBaglanti(recete),
+            tahmin_uretici=lambda: tahmin_uret(kok / "test", recete, _SahteGorsel()),
+        )
+        assert kod == 1
+        assert json.loads((kok / "cikti" / "sonuc.durum.json").read_text(encoding="utf-8"))["neden"] == "gercek_cevap_sizintisi"
+        assert not (kok / "cikti" / "sonuc.json").exists()
+
+
+def test_sure_ozeti_isinmayi_atlar():
+    from evaluation.report import sure_ozeti
+
+    assert sure_ozeti([]) == {}
+    ozet = sure_ozeti([500.0] + [10.0] * 19 + [30.0])
+    assert ozet["gecikme_p95_ms"] == 10.0
+    assert abs(ozet["gecikme_ort_ms"] - 11.0) < 1e-9
+    assert abs(ozet["fps"] - 1000 / 11.0) < 1e-9
+    for bozuk in ([1.0, 0.0], [1.0, float("nan")], [1.0, True]):
+        try:
+            sure_ozeti(bozuk)
+        except DegerlendirmeHatasi as exc:
+            assert exc.kod == "olcum_gecersiz"
+        else:
+            raise AssertionError("geçersiz süre kabul edildi")
+
+
 def _gozlem(nokta, zaman, oturum="oturum_a"):
     return {
         "schema_version": "1.3.0",
@@ -311,4 +404,7 @@ if __name__ == "__main__":
     test_sonuc_bicimi_ve_basarisiz_calisma()
     test_recete_ve_uygulama_kapisi()
     test_karar_noktalari_ayri_ve_hafiza_korunur()
+    test_karar_motoru_dogrulanmis_recetede_hazir()
+    test_karelerden_sonuc_json()
+    test_sure_ozeti_isinmayi_atlar()
     print("degerlendirme calistirici testleri gecti")
