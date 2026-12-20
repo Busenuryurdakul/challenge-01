@@ -1,6 +1,6 @@
-# Adaptive Assembly Intelligence
+# AssemblyVision
 
-DUP4 T3 GEMSTONE, redüktör alt montajında eksik pul veya segman, kısmi oturmuş rulman, sıra ihlali ve doğrulanmadan kapatmayı kart üzerinde, ağ bağlantısı olmadan ayırt eder.
+AssemblyVision, DUP4 T3 GEMSTONE takımının projesidir. Redüktör alt montajında eksik pul veya segman, kısmi oturmuş rulman, sıra ihlali ve doğrulanmadan kapatmayı kart üzerinde, ağ bağlantısı olmadan ayırt eder.
 
 ## Problem ve kullanım senaryosu
 
