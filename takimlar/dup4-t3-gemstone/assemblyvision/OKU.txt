@@ -1,0 +1,3 @@
+AssemblyVision
+ZIP dosyasının tamamını çıkarın. index.html dosyasını güncel Chrome veya Edge ile açın. Dosya önizleyicileri JavaScript ve WebGL çalıştırmayabilir.
+Giriş ekranı Genel Bakış’tır. Canlı Denetim bölümünde fotoğraf seçin veya izin verirseniz kameradan kare alın. Kullanılan model dosyaları sayfaya gömülüdür. Tarayıcı veya cihaz kamera iznini engellerse fotoğraf seçebilir ya da bu klasörü localhost üzerinden açabilirsiniz.
