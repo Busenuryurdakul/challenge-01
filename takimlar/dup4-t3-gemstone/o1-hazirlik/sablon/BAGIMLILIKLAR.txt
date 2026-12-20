@@ -1,0 +1,30 @@
+O1 kartında gereken Python ve sistem bağımlılıkları
+
+Kart ortamı:
+- T3 Gemstone OS Minimal v2026.1, Ubuntu 22.04, aarch64
+- t3-gem-o1-edgeai 11.0
+- /opt/t3-edgeai-env
+- Python 3.10 veya üstü
+
+Kartta TI ortamının sağladığı modüller (pip ile kurulmaz):
+- numpy
+- cv2 (OpenCV)
+- onnxruntime (TI derlemesi, TIDLExecutionProvider ve TIDLCompilationProvider)
+
+Standart kütüphane:
+- argparse, csv, hashlib, json, os, pathlib, platform, statistics, sys, time, ast, subprocess
+
+Kurulmayacaklar:
+- pip onnxruntime
+- requirements-vision.txt
+- ultralytics, torch, torchvision
+
+TIDL:
+- TIDL_TOOLS_PATH ortam değişkeni
+- TIDL cihazları için root (sudo)
+- kalibrasyon/ altında en az 20 görüntü
+
+PC tarafı:
+- OpenSSH istemcisi (ssh, scp)
+- PowerShell
+- İsteğe bağlı anahtar: %USERPROFILE%\.ssh\gemstone_o1

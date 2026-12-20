@@ -1,0 +1,286 @@
+{
+  "sentetik": true,
+  "fiziksel_test": false,
+  "resmi_sonuc": false,
+  "urun_modeli": false,
+  "esik": 0.5,
+  "iou": 0.5,
+  "imgsz": 320,
+  "test_kare": 22,
+  "egitim_kare": 66,
+  "dogrulama_kare": 22,
+  "eski_veri_kullanildi": false,
+  "neden_eski_veri_yok": "Onceki video goruntulerinin paylasim izni dogrulanmadi.",
+  "sinif_kutulari": {
+    "train": {
+      "shaft": 54,
+      "bearing": 48,
+      "washer": 36,
+      "circlip": 30,
+      "cover": 48
+    },
+    "val": {
+      "shaft": 18,
+      "bearing": 16,
+      "washer": 12,
+      "circlip": 10,
+      "cover": 16
+    },
+    "test": {
+      "shaft": 18,
+      "bearing": 16,
+      "washer": 12,
+      "circlip": 10,
+      "cover": 16
+    }
+  },
+  "v19_110_referans": {
+    "not": "110 sentetik karenin tamami. 22 test sonucuyla dogrudan karsilastirilmaz.",
+    "precision": 0.5789473684210527,
+    "recall": 0.18333333333333332,
+    "f1": 0.27848101265822783,
+    "tp": 66,
+    "fp": 48,
+    "fn": 294
+  },
+  "modeller": {
+    "v19": {
+      "map50": 0.35367252282099354,
+      "map50_95": 0.12995799678627468,
+      "sinif_map50": [
+        0.0,
+        0.8040089303047953,
+        0.1322489391796322,
+        0.05799151343705798,
+        0.7741132311834823
+      ],
+      "sinif_map50_95": [
+        0.0,
+        0.15089594253543,
+        0.07432814710042432,
+        0.02376982059108166,
+        0.40079607370443737
+      ],
+      "kayit": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\runs\\detect\\val",
+      "sinif": {
+        "shaft": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "bearing": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 8,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "washer": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "circlip": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "cover": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        }
+      },
+      "toplam": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 60,
+        "precision": 0.5,
+        "recall": 0.16666666666666666,
+        "f1": 0.25
+      },
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          18
+        ],
+        [
+          0,
+          8,
+          0,
+          2,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          12
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "v20": {
+      "map50": 1.0,
+      "map50_95": 0.8658996361821056,
+      "sinif_map50": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "sinif_map50_95": [
+        0.8962871287128712,
+        0.9484473447344735,
+        0.8764497878359265,
+        0.6970267909143856,
+        0.9112871287128712
+      ],
+      "kayit": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\runs\\detect\\val-2",
+      "sinif": {
+        "shaft": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "bearing": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "washer": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "circlip": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999
+        },
+        "cover": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "toplam": {
+        "tp": 66,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348
+      },
+      "confusion": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          10,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

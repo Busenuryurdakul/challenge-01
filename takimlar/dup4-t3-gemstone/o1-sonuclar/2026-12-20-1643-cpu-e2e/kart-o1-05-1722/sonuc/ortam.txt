@@ -1,0 +1,7 @@
+tarih=2026-12-20T17:22:04+03:00
+o1-05
+ 17:22:04 up 26 min,  0 users,  load average: 1.20, 1.21, 0.71
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/o1-aktarim/model/v19_best.onnx
+<string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+ort 1.15.0 cv2 4.5.4 numpy 1.26.4 jsonschema 4.26.0
+ 17:22:50 up 27 min,  0 users,  load average: 1.65, 1.31, 0.77

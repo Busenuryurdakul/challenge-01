@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.3.0",
+  "session_id": "session_v21_kayitli",
+  "decision_point_id": "K06",
+  "frame_id": "K06",
+  "timestamp_ms": 6000,
+  "source": "representative",
+  "event_type": "OBSERVE",
+  "image": {
+    "width": 320,
+    "height": 320,
+    "path": "p10_s16_1.jpg"
+  },
+  "parts": [
+    {
+      "part_id": "shaft_1",
+      "region_id": "shaft_seat",
+      "class_id": 0,
+      "class_name": "shaft",
+      "bbox": [
+        123,
+        140,
+        69,
+        37
+      ],
+      "confidence": 0.8417807817459106,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v21_kayitli-K06-S1"
+    },
+    {
+      "part_id": "bearing_1",
+      "region_id": "bearing_seat",
+      "class_id": 1,
+      "class_name": "bearing",
+      "bbox": [
+        17,
+        227,
+        75,
+        75
+      ],
+      "confidence": 0.9842517971992493,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v21_kayitli-K06-B1"
+    },
+    {
+      "part_id": "washer_1",
+      "region_id": "washer_seat",
+      "class_id": 2,
+      "class_name": "washer",
+      "bbox": null,
+      "confidence": null,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v21_kayitli-K06-W1"
+    },
+    {
+      "part_id": "circlip_1",
+      "region_id": "circlip_seat",
+      "class_id": 3,
+      "class_name": "circlip",
+      "bbox": [
+        223,
+        224,
+        72,
+        81
+      ],
+      "confidence": 0.5238559246063232,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v21_kayitli-K06-C1"
+    },
+    {
+      "part_id": "cover_1",
+      "region_id": "cover_seat",
+      "class_id": 4,
+      "class_name": "cover",
+      "bbox": null,
+      "confidence": null,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v21_kayitli-K06-K1"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "ilk40": ["p00_s16_0.jpg", "p00_s19_9.jpg"],
+  "sinif_ve_kutu": "40/40 ayni",
+  "aci": "40/40 ayni",
+  "kutu_iou": 1.0,
+  "guven_max_mutlak_fark": 3.5762786865234375e-07,
+  "birebir_metin_karsilastirmasinda_farkli_kare": 9,
+  "neden": "PC onnxruntime 1.32.0 / numpy 2.5.2 ile kart onnxruntime 1.23.2 / numpy 1.26.4 arasinda float32 yuvarlama farki. 6 ondalik yuvarlama bazi skorlari farkli gosterdi. Tespit karari, kutu ve IoU eslemesi degismedi.",
+  "pc_ortam": {
+    "python": "3.14.6",
+    "opencv": "5.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "kart_ortam": {
+    "python": "3.10.12",
+    "opencv": "4.10.0",
+    "onnxruntime": "1.23.2"
+  }
+}

@@ -1,0 +1,37 @@
+=== kimlik ===
+2026-12-20T15:28:54+03:00
+o1-02
+root
+6.12.24-ti
+=== butunluk ===
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/o1-aktarim/model/v19_best.onnx
+54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084  /home/busenuryurdakul/o1-tidl-2026-12-20/model/v19_best_sekilli.onnx
+54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084
+o1_tidl_karsilastir_20.py: OK
+o1_tidl_v19_20.sh: OK
+sekil_raporu.json: OK
+=== tidl_dogrula ===
+
+Clean up and exit while handling signal 15
+Application did not close some rpmsg_char devices
+libtidl_onnxrt_EP loaded 0xaaaad48f7b40 
+Final number of subgraphs created are : 2, - Offloaded Nodes - 293, Total Nodes - 320 
+APP: Init ... !!!
+164094.660809 s: MEM: Init ... !!!
+164094.661018 s: MEM: Initialized DMA HEAP (fd=6) !!!
+164094.661255 s: MEM: Init ... Done !!!
+164094.661272 s: IPC: Init ... !!!
+164094.668976 s: IPC: Init ... Done !!!
+REMOTE_SERVICE: Init ... !!!
+REMOTE_SERVICE: Init ... Done !!!
+164094.677890 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+164094.678038 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+164094.678045 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+164094.678050 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+164094.679160 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+164094.679460 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+164094.679696 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+164094.679866 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+164094.679873 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+164094.679891 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO

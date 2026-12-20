@@ -1,0 +1,35 @@
+{
+  "ornek_sayisi": 40,
+  "isinma": 3,
+  "fps": 2.5382427943815404,
+  "gecikme_ort_ms": 379.7125137750754,
+  "gecikme_p95_ms": 383.0128629997489,
+  "sure_s": 15.758933735000028,
+  "ram_bayt": 202178560,
+  "kutu_f1": 0.7232704402515723,
+  "precision": 0.7055214723926381,
+  "recall": 0.7419354838709677,
+  "dogru": 115,
+  "fazla": 48,
+  "kacan": 40,
+  "iou": 0.5,
+  "guven_esigi": 0.5,
+  "o1_olcumu": true,
+  "olcum_yeri": "o1",
+  "kart": {
+    "sistem": "Linux",
+    "makine": "aarch64",
+    "python": "3.10.12",
+    "linux": true,
+    "aarch64": true,
+    "edgeai_env": true,
+    "o1_uzerinde": true,
+    "uid": 20043
+  },
+  "yol": "cpu",
+  "saglayicilar": [
+    "CPUExecutionProvider"
+  ],
+  "tidl_aktif": false,
+  "model": "/home/busenuryurdakul/v21-aday/v21_best.onnx"
+}

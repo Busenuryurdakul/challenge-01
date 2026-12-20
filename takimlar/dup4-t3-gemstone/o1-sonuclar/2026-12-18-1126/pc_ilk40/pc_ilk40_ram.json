@@ -1,0 +1,7 @@
+{
+  "etiket": "pc_ilk40_ram",
+  "ornek_sayisi": 40,
+  "ram_bayt": 117489664,
+  "not": "pc_ilk40.json uzerine yazilmadi; onceki RAM alani HANDLE kesilmesi nedeniyle 0 idi",
+  "o1_olcumu": false
+}

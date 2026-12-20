@@ -1,0 +1,84 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797667300",
+      "frame_id": "2",
+      "timestamp_ms": 2000,
+      "part_id": "S1",
+      "bbox": [
+        28,
+        243,
+        603,
+        402
+      ],
+      "confidence": 0.9013726711273193,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797667300-2-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797667300",
+      "frame_id": "2",
+      "timestamp_ms": 2000,
+      "part_id": "B1",
+      "bbox": [
+        288,
+        244,
+        395,
+        392
+      ],
+      "confidence": 0.9627858996391296,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797667300-2-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797667300",
+      "frame_id": "2",
+      "timestamp_ms": 2000,
+      "part_id": "W1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797667300-2-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797667300",
+      "frame_id": "2",
+      "timestamp_ms": 2000,
+      "part_id": "C1",
+      "bbox": [
+        255,
+        284,
+        292,
+        375
+      ],
+      "confidence": 0.9585298299789429,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797667300-2-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797667300",
+      "frame_id": "2",
+      "timestamp_ms": 2000,
+      "part_id": "K1",
+      "bbox": [
+        6,
+        4,
+        264,
+        283
+      ],
+      "confidence": 0.9446343183517456,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797667300-2-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

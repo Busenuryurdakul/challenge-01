@@ -1,0 +1,74 @@
+{
+  "dogru": {
+    "error_codes": [],
+    "risk": "VALID",
+    "kurtarma": "hedef_zaten",
+    "plan": "NOT_REQUIRED",
+    "dogrulama": "hedef_zaten",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  },
+  "eksik_pul_E01": {
+    "error_codes": [
+      "E01",
+      "E03"
+    ],
+    "risk": "FAULTY",
+    "kurtarma": "e03_kanit_yok",
+    "plan": "NO_VALID_PLAN",
+    "dogrulama": "e03_kanit_yok",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  },
+  "kismi_rulman_E02": {
+    "error_codes": [
+      "E02"
+    ],
+    "risk": "FAULTY",
+    "kurtarma": "plan",
+    "plan": "PLAN_FOUND",
+    "dogrulama": "kanit_bekleniyor",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  },
+  "yanlis_sira_E03": {
+    "error_codes": [
+      "E01",
+      "E03"
+    ],
+    "risk": "FAULTY",
+    "kurtarma": "e03_kanit_yok",
+    "plan": "NO_VALID_PLAN",
+    "dogrulama": "e03_kanit_yok",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  },
+  "erken_kapatma_E04": {
+    "error_codes": [
+      "E01",
+      "E03",
+      "E04"
+    ],
+    "risk": "FAULTY",
+    "kurtarma": "e03_kanit_yok",
+    "plan": "NO_VALID_PLAN",
+    "dogrulama": "e03_kanit_yok",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  },
+  "ortulu_UNKNOWN": {
+    "error_codes": [],
+    "risk": "UNVERIFIED",
+    "kurtarma": "belirsiz",
+    "plan": null,
+    "dogrulama": "belirsiz",
+    "hazir": false,
+    "fiziksel_basari": false,
+    "bagimsiz_veri": false
+  }
+}

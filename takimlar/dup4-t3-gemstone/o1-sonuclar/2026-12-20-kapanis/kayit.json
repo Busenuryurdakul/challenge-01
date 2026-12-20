@@ -1,0 +1,37 @@
+{
+  "tarih": "2026-12-20T09:45:00+03:00",
+  "hostname": "o1-05",
+  "kart_acik": true,
+  "kart_arsiv": "/home/busenuryurdakul/o1-kart-test-2026-12-20.tar.gz",
+  "kart_sha256": "1617591f6e41d2ee29bd236dcd4c33af31a84e54664b3e058502712bb8908b73",
+  "yerel_sha256": "1617591f6e41d2ee29bd236dcd4c33af31a84e54664b3e058502712bb8908b73",
+  "tar_eslesme": true,
+  "dosya_sayisi": 10,
+  "commit": false,
+  "ikinci_kopya": "Documents/dup4-o1-yedek/2026-12-20-kapanis",
+  "kaynak_commit": "62280a8",
+  "kartta_kurulan": {
+    "apt": "t3-gem-o1-edgeai 11.0-3~ubuntu22.04",
+    "pip_user": "jsonschema 4.26.0 (attrs, jsonschema-specifications, referencing, rpds-py, typing_extensions)"
+  },
+  "sonraki_oturumda_yeniden": [
+    "sudo apt-get update && sudo apt-get install -y t3-gem-o1-edgeai git",
+    "python3 -m pip install --user 'jsonschema>=4.18'",
+    "git archive HEAD olcum takimlar/dup4-t3-gemstone ile temiz kopya ~/challenge-01 altina",
+    "bash o1_kart_test.sh"
+  ],
+  "bulgu": "Temiz kartta jsonschema yok; requirements.txt bos oldugu icin paket dogrulama, karar kapisi ve degerlendirme ModuleNotFoundError ile durdu. Kanit: kart_test_temiz_jsonschema_yok.log",
+  "yapilmayan": [
+    "agirlik kopyasi (lisans karari yok)",
+    "CPU cikarimi, FPS, P95",
+    "TIDL",
+    "cevrimdisi tekrar",
+    "juri komutu"
+  ],
+  "kapsam": [
+    "kart test gunlukleri (temiz ve jsonschema kurulu)",
+    "degerlendirme durum kaydi",
+    "ortam kimligi, dpkg, pip listesi, edgeai env",
+    "kart test betigi"
+  ]
+}

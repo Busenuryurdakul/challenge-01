@@ -1,0 +1,26 @@
+{
+  "video_haric": 2016,
+  "neden_video_yok": "Paylasim izni dogrulanmadi.",
+  "yeni_train": 408,
+  "ornek110_train": 66,
+  "ornek110_tekrar": 6,
+  "wikimedia": 3,
+  "egitim_satir": 1448,
+  "val_yeni": 72,
+  "val_eski": 22,
+  "holdout_ornek55": 55,
+  "test_cakisma": 0,
+  "sinif_kare": {
+    "yeni_shaft": 408,
+    "yeni_bearing": 408,
+    "yeni_washer": 272,
+    "yeni_circlip": 340,
+    "yeni_cover": 372,
+    "ornek110_shaft": 54,
+    "ornek110_bearing": 48,
+    "ornek110_washer": 36,
+    "ornek110_circlip": 30,
+    "ornek110_cover": 48
+  },
+  "sentetik": true
+}

@@ -1,0 +1,2 @@
+yol,ornek_sayisi,fps,gecikme_ort_ms,gecikme_p95_ms,ram_bayt,kutu_f1,precision,recall,dogru,fazla,kacan,o1_olcumu,olcum_yeri,tidl_aktif
+cpu,40,2.5581876803030767,380.32281794995697,390.7531149998249,125624320,0.9839228295819936,0.9807692307692307,0.9870967741935484,153,3,2,False,yerel,False

@@ -1,0 +1,26 @@
+{
+  "oturum": "2026-12-20-1630-c7x-kurtarma",
+  "kart": "o1-02",
+  "talimat": "tekrardan calistirmaya dene",
+  "reboot": false,
+  "ag_kesilmedi": true,
+  "once": {"ipc_c7x_1": 0, "ipc_c7x_2": 0, "ipc_mcu2_0": 64, "kanit": "o1-tidl-2026-12-20/kurtarma/o1_ipc_20c.txt"},
+  "deneme": {
+    "islem": "echo stop > /sys/class/remoteproc/remoteproc1/state (C7x_2, 7e200000.dsp), ardindan start",
+    "sonuc": "BASARISIZ",
+    "neden": "k3-dsp-rproc kapatma oncesi C7x'e PM mailbox mesaji gonderiyor; C7x kilitli, kuyruk dolu: 'PM mbox_send_message failed: -105', 'can't stop rproc: -105'. Durum running kaldi",
+    "kanit": "o1-tidl-2026-12-20/kurtarma/remoteproc1.log"
+  },
+  "sonra": {
+    "ipc_testi": "hicbir cekirdekten yanit yok; test sureci rpmsg gonderiminde D durumunda kaldi (PID 10004, 10142, oldurulemez)",
+    "dmesg": "rpmsg_ctrl virtio0 'timeout waiting for a tx buffer'; 78400000.r5f mailbox -105",
+    "yorum": "Kilitli C7x'e giden rpmsg tamponlari tukendi; IPC testi kilitte bekliyor. mcu2_0'in kendisinin kilitlenip kilitlenmedigi ayirt edilemedi",
+    "kanit": "o1-tidl-2026-12-20/kurtarma/dmesg_tam.txt"
+  },
+  "saglam": {
+    "linux_ssh_ag": "eth0 UP 10.98.0.12, SSH calisiyor",
+    "cpu_yolu": "V19 CPU 1 goruntu 4 tespit 0.434 s (16:31)"
+  },
+  "durum": "C7x/TIDL hizlandirma kart yeniden baslatilmadan kurtarilamaz. Ek remoteproc/IPC denemesi yapilmadi.",
+  "arsiv_sha256": "49ffef51afa53c16364fe1758ae268abfc30485f189ca1ee48b9e63994350749"
+}

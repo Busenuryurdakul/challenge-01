@@ -1,0 +1,1620 @@
+{
+  "goruntu_sayisi_pc": 40,
+  "goruntu_sayisi_kart": 40,
+  "birebir_ayni_kare": 31,
+  "sinif_sayisi_ayni_kare": 40,
+  "farkli_kare": 9,
+  "farklar": [
+    {
+      "goruntu": "p00_s16_3.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              120,
+              120,
+              199,
+              199
+            ],
+            "center": [
+              159.5,
+              159.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9866034984588623
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              120,
+              120,
+              199,
+              199
+            ],
+            "center": [
+              159.5,
+              159.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9866035580635071
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              12,
+              228,
+              89,
+              304
+            ],
+            "center": [
+              50.5,
+              266.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9626592397689819
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              12,
+              228,
+              89,
+              304
+            ],
+            "center": [
+              50.5,
+              266.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9626591205596924
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              15,
+              120,
+              92,
+              196
+            ],
+            "center": [
+              53.5,
+              158.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9722666144371033
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              15,
+              120,
+              92,
+              196
+            ],
+            "center": [
+              53.5,
+              158.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.972266674041748
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              11,
+              23,
+              94,
+              86
+            ],
+            "center": [
+              52.5,
+              54.5
+            ],
+            "axis_deg": 149.43,
+            "confidence": 0.9505972862243652
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              11,
+              23,
+              94,
+              86
+            ],
+            "center": [
+              52.5,
+              54.5
+            ],
+            "axis_deg": 149.43,
+            "confidence": 0.95059734582901
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              228,
+              126,
+              298,
+              194
+            ],
+            "center": [
+              263.0,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9848377704620361
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              228,
+              126,
+              298,
+              194
+            ],
+            "center": [
+              263.0,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9848376512527466
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s16_6.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              225,
+              221,
+              310,
+              304
+            ],
+            "center": [
+              267.5,
+              262.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9861007928848267
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              225,
+              221,
+              310,
+              304
+            ],
+            "center": [
+              267.5,
+              262.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9861007928848267
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              20,
+              234,
+              83,
+              300
+            ],
+            "center": [
+              51.5,
+              267.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9740688800811768
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              20,
+              234,
+              83,
+              300
+            ],
+            "center": [
+              51.5,
+              267.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.974068820476532
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              23,
+              129,
+              84,
+              191
+            ],
+            "center": [
+              53.5,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9744954705238342
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              23,
+              129,
+              84,
+              191
+            ],
+            "center": [
+              53.5,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9744954109191895
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              244,
+              25,
+              287,
+              84
+            ],
+            "center": [
+              265.5,
+              54.5
+            ],
+            "axis_deg": 70.93,
+            "confidence": 0.9792735576629639
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              244,
+              25,
+              287,
+              84
+            ],
+            "center": [
+              265.5,
+              54.5
+            ],
+            "axis_deg": 70.93,
+            "confidence": 0.9792734384536743
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              122,
+              227,
+              201,
+              306
+            ],
+            "center": [
+              161.5,
+              266.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9661529064178467
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              122,
+              227,
+              201,
+              306
+            ],
+            "center": [
+              161.5,
+              266.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9661528468132019
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s16_8.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              125,
+              22,
+              190,
+              87
+            ],
+            "center": [
+              157.5,
+              54.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.986569881439209
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              125,
+              22,
+              190,
+              87
+            ],
+            "center": [
+              157.5,
+              54.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.986569881439209
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              135,
+              234,
+              189,
+              290
+            ],
+            "center": [
+              162.0,
+              262.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9877820014953613
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              135,
+              234,
+              189,
+              290
+            ],
+            "center": [
+              162.0,
+              262.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9877819418907166
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              22,
+              26,
+              82,
+              85
+            ],
+            "center": [
+              52.0,
+              55.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9422755241394043
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              22,
+              26,
+              82,
+              85
+            ],
+            "center": [
+              52.0,
+              55.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9422754049301147
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              248,
+              17,
+              285,
+              90
+            ],
+            "center": [
+              266.5,
+              53.5
+            ],
+            "axis_deg": 84.09,
+            "confidence": 0.9751971960067749
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              248,
+              17,
+              285,
+              90
+            ],
+            "center": [
+              266.5,
+              53.5
+            ],
+            "axis_deg": 84.09,
+            "confidence": 0.9751971960067749
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              233,
+              234,
+              300,
+              301
+            ],
+            "center": [
+              266.5,
+              267.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9821832180023193
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              233,
+              234,
+              300,
+              301
+            ],
+            "center": [
+              266.5,
+              267.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9821831583976746
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s16_9.jpg",
+      "pc_adet": 4,
+      "kart_adet": 4,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              224,
+              117,
+              303,
+              195
+            ],
+            "center": [
+              263.5,
+              156.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9722673892974854
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              224,
+              117,
+              303,
+              195
+            ],
+            "center": [
+              263.5,
+              156.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9722675085067749
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              230,
+              230,
+              297,
+              296
+            ],
+            "center": [
+              263.5,
+              263.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9773858189582825
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              230,
+              230,
+              297,
+              296
+            ],
+            "center": [
+              263.5,
+              263.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9773858785629272
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              226,
+              20,
+              305,
+              80
+            ],
+            "center": [
+              265.5,
+              50.0
+            ],
+            "axis_deg": 150.94,
+            "confidence": 0.9430139660835266
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              226,
+              20,
+              305,
+              80
+            ],
+            "center": [
+              265.5,
+              50.0
+            ],
+            "axis_deg": 150.94,
+            "confidence": 0.9430139064788818
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              119,
+              119,
+              196,
+              195
+            ],
+            "center": [
+              157.5,
+              157.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.970268964767456
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              119,
+              119,
+              196,
+              195
+            ],
+            "center": [
+              157.5,
+              157.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.970268964767456
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s17_3.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              132,
+              26,
+              191,
+              84
+            ],
+            "center": [
+              161.5,
+              55.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9873341917991638
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              132,
+              26,
+              191,
+              84
+            ],
+            "center": [
+              161.5,
+              55.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.987334132194519
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              128,
+              129,
+              192,
+              195
+            ],
+            "center": [
+              160.0,
+              162.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9568977355957031
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              128,
+              129,
+              192,
+              195
+            ],
+            "center": [
+              160.0,
+              162.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9568976759910583
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              226,
+              228,
+              304,
+              305
+            ],
+            "center": [
+              265.0,
+              266.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9594224691390991
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              226,
+              228,
+              304,
+              305
+            ],
+            "center": [
+              265.0,
+              266.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9594224691390991
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              123,
+              248,
+              197,
+              289
+            ],
+            "center": [
+              160.0,
+              268.5
+            ],
+            "axis_deg": 10.16,
+            "confidence": 0.9270204901695251
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              123,
+              248,
+              197,
+              289
+            ],
+            "center": [
+              160.0,
+              268.5
+            ],
+            "axis_deg": 10.16,
+            "confidence": 0.9270207285881042
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 2.384185791015625e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              225,
+              15,
+              300,
+              92
+            ],
+            "center": [
+              262.5,
+              53.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9444318413734436
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              225,
+              15,
+              300,
+              92
+            ],
+            "center": [
+              262.5,
+              53.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9444320201873779
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.7881393432617188e-07,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s17_5.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              244,
+              138,
+              292,
+              187
+            ],
+            "center": [
+              268.0,
+              162.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9786983728408813
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              244,
+              138,
+              292,
+              187
+            ],
+            "center": [
+              268.0,
+              162.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9786983132362366
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              11,
+              9,
+              95,
+              92
+            ],
+            "center": [
+              53.0,
+              50.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9580835103988647
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              11,
+              9,
+              95,
+              92
+            ],
+            "center": [
+              53.0,
+              50.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9580833911895752
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              24,
+              131,
+              80,
+              186
+            ],
+            "center": [
+              52.0,
+              158.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9367595314979553
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              24,
+              131,
+              80,
+              186
+            ],
+            "center": [
+              52.0,
+              158.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9367595314979553
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              135,
+              118,
+              183,
+              201
+            ],
+            "center": [
+              159.0,
+              159.5
+            ],
+            "axis_deg": 108.51,
+            "confidence": 0.9678603410720825
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              135,
+              118,
+              183,
+              201
+            ],
+            "center": [
+              159.0,
+              159.5
+            ],
+            "axis_deg": 108.51,
+            "confidence": 0.9678603410720825
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              131,
+              241,
+              183,
+              293
+            ],
+            "center": [
+              157.0,
+              267.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9943355321884155
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              131,
+              241,
+              183,
+              293
+            ],
+            "center": [
+              157.0,
+              267.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9943355321884155
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s18_0.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              11,
+              221,
+              93,
+              304
+            ],
+            "center": [
+              52.0,
+              262.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9539572596549988
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              11,
+              221,
+              93,
+              304
+            ],
+            "center": [
+              52.0,
+              262.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9539574384689331
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.7881393432617188e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              229,
+              123,
+              304,
+              195
+            ],
+            "center": [
+              266.5,
+              159.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.8833827972412109
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              229,
+              123,
+              304,
+              195
+            ],
+            "center": [
+              266.5,
+              159.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.8833824396133423
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 3.5762786865234375e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              12,
+              119,
+              92,
+              197
+            ],
+            "center": [
+              52.0,
+              158.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9518187046051025
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              12,
+              119,
+              92,
+              197
+            ],
+            "center": [
+              52.0,
+              158.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9518186450004578
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              120,
+              27,
+              195,
+              75
+            ],
+            "center": [
+              157.5,
+              51.0
+            ],
+            "axis_deg": 21.13,
+            "confidence": 0.9616812467575073
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              120,
+              27,
+              195,
+              75
+            ],
+            "center": [
+              157.5,
+              51.0
+            ],
+            "axis_deg": 21.13,
+            "confidence": 0.9616811275482178
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              124,
+              124,
+              195,
+              196
+            ],
+            "center": [
+              159.5,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9914999604225159
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              124,
+              124,
+              195,
+              196
+            ],
+            "center": [
+              159.5,
+              160.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9915000200271606
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s19_2.jpg",
+      "pc_adet": 5,
+      "kart_adet": 5,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              27,
+              129,
+              87,
+              188
+            ],
+            "center": [
+              57.0,
+              158.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9679114818572998
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              27,
+              129,
+              87,
+              188
+            ],
+            "center": [
+              57.0,
+              158.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9679114818572998
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              12,
+              15,
+              92,
+              94
+            ],
+            "center": [
+              52.0,
+              54.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9735544919967651
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              12,
+              15,
+              92,
+              94
+            ],
+            "center": [
+              52.0,
+              54.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9735544919967651
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              0,
+              216,
+              106,
+              319
+            ],
+            "center": [
+              53.0,
+              267.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9672914743423462
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              0,
+              216,
+              106,
+              319
+            ],
+            "center": [
+              53.0,
+              267.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9672915935516357
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              133,
+              142,
+              190,
+              180
+            ],
+            "center": [
+              161.5,
+              161.0
+            ],
+            "axis_deg": 4.97,
+            "confidence": 0.9273897409439087
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              133,
+              142,
+              190,
+              180
+            ],
+            "center": [
+              161.5,
+              161.0
+            ],
+            "axis_deg": 4.97,
+            "confidence": 0.9273899793624878
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 2.384185791015625e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "washer",
+            "bbox": [
+              227,
+              125,
+              300,
+              198
+            ],
+            "center": [
+              263.5,
+              161.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9809739589691162
+          },
+          "kart": {
+            "name": "washer",
+            "bbox": [
+              227,
+              125,
+              300,
+              198
+            ],
+            "center": [
+              263.5,
+              161.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9809739589691162
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        }
+      ]
+    },
+    {
+      "goruntu": "p00_s19_5.jpg",
+      "pc_adet": 4,
+      "kart_adet": 4,
+      "eslesme": [
+        {
+          "pc": {
+            "name": "bearing",
+            "bbox": [
+              226,
+              231,
+              303,
+              307
+            ],
+            "center": [
+              264.5,
+              269.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.974001407623291
+          },
+          "kart": {
+            "name": "bearing",
+            "bbox": [
+              226,
+              231,
+              303,
+              307
+            ],
+            "center": [
+              264.5,
+              269.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9740015268325806
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "circlip",
+            "bbox": [
+              126,
+              132,
+              188,
+              193
+            ],
+            "center": [
+              157.0,
+              162.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.9699712991714478
+          },
+          "kart": {
+            "name": "circlip",
+            "bbox": [
+              126,
+              132,
+              188,
+              193
+            ],
+            "center": [
+              157.0,
+              162.5
+            ],
+            "axis_deg": null,
+            "confidence": 0.969971239566803
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 5.960464477539063e-08,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "cover",
+            "bbox": [
+              3,
+              104,
+              108,
+              208
+            ],
+            "center": [
+              55.5,
+              156.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9865512847900391
+          },
+          "kart": {
+            "name": "cover",
+            "bbox": [
+              3,
+              104,
+              108,
+              208
+            ],
+            "center": [
+              55.5,
+              156.0
+            ],
+            "axis_deg": null,
+            "confidence": 0.9865512847900391
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 0.0,
+          "aci_ayni": true
+        },
+        {
+          "pc": {
+            "name": "shaft",
+            "bbox": [
+              132,
+              15,
+              181,
+              92
+            ],
+            "center": [
+              156.5,
+              53.5
+            ],
+            "axis_deg": 110.53,
+            "confidence": 0.9450923204421997
+          },
+          "kart": {
+            "name": "shaft",
+            "bbox": [
+              132,
+              15,
+              181,
+              92
+            ],
+            "center": [
+              156.5,
+              53.5
+            ],
+            "axis_deg": 110.53,
+            "confidence": 0.9450922012329102
+          },
+          "iou": 1.0,
+          "bbox_ayni": true,
+          "guven_fark": 1.1920928955078125e-07,
+          "aci_ayni": true
+        }
+      ]
+    }
+  ]
+}

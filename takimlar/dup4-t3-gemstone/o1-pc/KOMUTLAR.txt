@@ -1,0 +1,16 @@
+O1 sonuçlarına kart olmadan ulaşmak için (PowerShell):
+
+cd C:\Users\MOSTER\Documents\GitHub\challenge-01\takimlar\dup4-t3-gemstone\o1-pc
+powershell -ExecutionPolicy Bypass -File .\yedek_dogrula.ps1
+
+Yedekler:
+- C:\Users\MOSTER\Documents\GitHub\challenge-01\takimlar\dup4-t3-gemstone\o1-sonuclar
+- C:\Users\MOSTER\Documents\GitHub\challenge-01\takimlar\dup4-t3-gemstone\o1-pc\arsiv
+- C:\Users\MOSTER\Documents\dup4-o1-yedek
+
+Yeni O1 oturumunda IP/port değişirse parametre verin:
+
+powershell -ExecutionPolicy Bypass -File .\karta_geri_yukle.ps1 -KartIp YENI_IP -Port YENI_PORT
+powershell -ExecutionPolicy Bypass -File .\sonuc_al.ps1 -KartIp YENI_IP -Port YENI_PORT
+
+sonuc_al.ps1 eski klasörün üzerine yazmaz; cekilen-tarih klasörü açar.

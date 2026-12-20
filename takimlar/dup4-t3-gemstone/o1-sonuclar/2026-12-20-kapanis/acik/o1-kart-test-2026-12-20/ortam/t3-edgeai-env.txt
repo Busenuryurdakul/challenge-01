@@ -1,0 +1,16 @@
+#!/bin/bash
+export CPLUS_INCLUDE_PATH=/usr/local/include/gstreamer-1.0:${CPLUS_INCLUDE_PATH:-}
+export LIBRARY_PATH=/usr/local/lib/python3.10/dist-packages/dlr:${LIBRARY_PATH:-}
+export LD_LIBRARY_PATH=/usr/local/lib/python3.10/dist-packages/dlr:${LD_LIBRARY_PATH:-}
+export GST_PLUGIN_PATH=/usr/local/lib/aarch64-linux-gnu/gstreamer-1.0
+export EDGEAI_GST_APPS_PATH=/opt/edgeai-gst-apps
+export OOB_DEMO_ASSETS_PATH=/opt/oob-demo-assets
+export MODEL_ZOO_PATH=/opt/model_zoo
+export EDGEAI_DATA_PATH=/opt/edgeai-test-data
+export EDGEAI_SDK_VERSION=11_00_00
+export EDGEAI_VERSION=11.0
+export SOC=j722s
+export DEVICE_NAME=AM67A
+export PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h(edge-ai)\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+echo -e "\033[1;32m[INFO] T3 EdgeAI environment successfully loaded!\033[0m"
+echo -e "\033[1;34mSOC: ${SOC} | DEVICE: ${DEVICE_NAME} | SDK: ${EDGEAI_SDK_VERSION}\033[0m"

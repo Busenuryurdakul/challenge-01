@@ -1,0 +1,52 @@
+=== 2026-12-20T16:29:27+03:00 remoteproc1 7e200000.dsp j722s-c71_1-fw durum=running
+[12825.659712] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+/home/busenuryurdakul/o1-tidl-2026-12-20/o1_c7x_kurtar_20.sh: line 12: echo: write error: No buffer space available
+stop_cikis=1
+durum=running
+start_cikis=0
+durum=running
+[12810.457032] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457037] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.457048] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457052] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12825.659138] rpmsg_ctrl virtio0.rpmsg_ctrl.0.0: timeout waiting for a tx buffer
+[12825.659425] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659439] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659461] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659465] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659480] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659484] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659498] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659502] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659515] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659520] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659533] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659537] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659551] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659556] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659569] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659573] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659586] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659591] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659604] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659609] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659621] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659625] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659636] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659641] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659654] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659659] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659672] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659677] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659690] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659695] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659707] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659712] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12853.672841] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12853.672863] k3-dsp-rproc 7e200000.dsp: PM mbox_send_message failed: -105
+[12853.672872] remoteproc remoteproc1: can't stop rproc: -105
+/home/busenuryurdakul/o1-tidl-2026-12-20/o1_c7x_kurtar_20.sh: line 19: 10003 Killed                  timeout -k 5 25 ./vx_app_arm_ipc.out > $D/${R}_ipc.txt 2>&1
+ipc c7x_1 0
+ipc c7x_2 0
+ipc mcu2_0 0
+=== bitti 2026-12-20T16:30:08+03:00

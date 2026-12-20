@@ -1,0 +1,14 @@
+{
+  "senaryo": "09_mcra_oneri",
+  "kaynak": "sentetik Decision; motor UNKNOWN uretir",
+  "status": "PLAN_FOUND",
+  "adimlar": [
+    {
+      "step": 1,
+      "action": "INSTALL",
+      "part_id": "washer_1",
+      "region_id": "washer_seat"
+    }
+  ],
+  "fiziksel_basari": false
+}

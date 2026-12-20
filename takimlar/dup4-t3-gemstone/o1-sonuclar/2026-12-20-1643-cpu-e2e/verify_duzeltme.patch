@@ -1,0 +1,98 @@
+diff --git a/takimlar/dup4-t3-gemstone/src/recovery/verify.py b/takimlar/dup4-t3-gemstone/src/recovery/verify.py
+index d349f39..ee7fce2 100644
+--- a/takimlar/dup4-t3-gemstone/src/recovery/verify.py
++++ b/takimlar/dup4-t3-gemstone/src/recovery/verify.py
+@@ -219,6 +219,7 @@ def _e03_neden(recete, plan, karar, gozlemler):
+     indeks = 0
+     zaman = -1
+     kurulum = {}
++    eslesen = {}
+     for eylem, part_id in beklenen:
+         bulunan = None
+         while indeks < len(sirali):
+@@ -234,6 +235,7 @@ def _e03_neden(recete, plan, karar, gozlemler):
+             break
+         if bulunan is None:
+             return "sira_kaniti_yok"
++        eslesen[bulunan] = part_id
+         if eylem == "INSTALL":
+             kurulum[part_id] = bulunan
+     baglar = {}
+@@ -260,6 +262,9 @@ def _e03_neden(recete, plan, karar, gozlemler):
+                 damga = gozlem.get("timestamp_ms")
+                 if type(damga) is not int or damga >= takilma:
+                     continue
++                # Plan adımıyla eşleşen REMOVE karesi o adımın parçasını söker.
++                if eslesen.get(damga, once) != once:
++                    continue
+                 if gozlem.get("event_type") == "REMOVE" and _gorunur(gozlem, once):
+                     return "bagimlilik_sirasi"
+     return None
+diff --git a/takimlar/dup4-t3-gemstone/tests/test_verify.py b/takimlar/dup4-t3-gemstone/tests/test_verify.py
+index bf66a16..c05ea28 100644
+--- a/takimlar/dup4-t3-gemstone/tests/test_verify.py
++++ b/takimlar/dup4-t3-gemstone/tests/test_verify.py
+@@ -394,6 +394,55 @@ def test_tolerans_karsilastirici_ve_sira():
+     assert bag.gercek_basari is False
+ 
+ 
++def test_plan_sokmesi_oncul_sokmesi_sayilmaz():
++    """Kapak sökme karesinde pul görünür. Bu kare pulun söküldüğü kanıtı değildir."""
++    adimlar = [
++        {"step": 1, "action": "REMOVE", "part_id": "cover_1"},
++        {"step": 2, "action": "INSTALL", "part_id": "circlip_1"},
++    ]
++    takili = durumlar(circlip_1=("FULL", "VISIBLE"))
++    duzeltme = plan_e03(adimlar)
++    duzeltme["target_state"]["circlip_1"] = "FULL"
++    basarili = dogrula_plani(
++        temsil(),
++        duzeltme,
++        kanit(
++            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
++            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
++        ),
++        karar(takili, nokta="T08", zaman=8000),
++        ortam="test",
++    )
++    assert basarili.mesaj["result"] == "SUCCESS"
++    assert basarili.gercek_basari is False
++    suren = dogrula_plani(
++        temsil(),
++        duzeltme,
++        kanit(
++            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
++            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
++        ),
++        karar(takili, ["E03"], nokta="T08", zaman=8000),
++        ortam="test",
++    )
++    assert suren.mesaj["result"] == "FAILED"
++    assert suren.mesaj["unresolved_errors"] == ["E03"]
++    assert suren.hata_suruyor is True
++    plan_disi = dogrula_plani(
++        temsil(),
++        duzeltme,
++        kanit(
++            gozlem(olay="REMOVE", nokta="T05", kare="frame_005", zaman=5000),
++            gozlem(olay="REMOVE", nokta="T06", kare="frame_006", zaman=6000),
++            gozlem(olay="INSTALL", nokta="T08", kare="frame_008", zaman=7000),
++        ),
++        karar(takili, nokta="T08", zaman=8000),
++        ortam="test",
++    )
++    assert plan_disi.mesaj["result"] == "UNVERIFIED"
++    assert plan_disi.neden == "bagimlilik_sirasi"
++
++
+ def sentetik(limit):
+     """Yalnız bellek içi karşılaştırıcı. Diske yazılmaz ve ölçülmüş limit değildir."""
+     recete = copy.deepcopy(temsil())
+@@ -452,6 +501,7 @@ def main():
+     test_gecersiz_plan_ve_uretim_recetesi()
+     test_kronoloji_kimlikten_ayri()
+     test_tolerans_karsilastirici_ve_sira()
++    test_plan_sokmesi_oncul_sokmesi_sayilmaz()
+     print("verify testleri gecti")
+ 
+ 

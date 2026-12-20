@@ -1,0 +1,582 @@
+{
+  "urun_modeli": false,
+  "fiziksel_test": false,
+  "v19_pt_sha256": "54365719df9cd14a13e45b69814a0748f3272067207f0dfa3837712be6821013",
+  "v19_onnx_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "v20_pt_sha256": "74084221cd3f0ed2496fa77dae6ca01dce7a28e0f091a63720bf9ebd2d3b1ae9",
+  "v20_onnx_sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+  "v21_pt_bayt": 17399273,
+  "v21_pt_sha256": "2cf13cc698dc4ff0fb8f75bb6f010790999c143cfa1bda3a01c7f1afb88faea3",
+  "onnx": {
+    "v19": {
+      "bayt": 10441808,
+      "sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      }
+    },
+    "v20_aday": {
+      "bayt": 10420402,
+      "sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      }
+    },
+    "v21": {
+      "bayt": 10420402,
+      "sha256": "b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      }
+    }
+  },
+  "onnx_kare": {
+    "kutu": {
+      "v19": [
+        {
+          "name": "shaft",
+          "bbox": [
+            134,
+            235,
+            186,
+            293
+          ],
+          "confidence": 0.9754188060760498
+        },
+        {
+          "name": "washer",
+          "bbox": [
+            29,
+            240,
+            81,
+            291
+          ],
+          "confidence": 0.9895988702774048
+        },
+        {
+          "name": "circlip",
+          "bbox": [
+            21,
+            17,
+            91,
+            89
+          ],
+          "confidence": 0.9645456075668335
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            220,
+            219,
+            312,
+            311
+          ],
+          "confidence": 0.9792807698249817
+        }
+      ],
+      "v20_aday": [
+        {
+          "name": "cover",
+          "bbox": [
+            220,
+            220,
+            310,
+            309
+          ],
+          "confidence": 0.9175195693969727
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            29,
+            240,
+            81,
+            291
+          ],
+          "confidence": 0.9150526523590088
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            22,
+            17,
+            91,
+            87
+          ],
+          "confidence": 0.8719644546508789
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            135,
+            235,
+            184,
+            293
+          ],
+          "confidence": 0.8298503756523132
+        }
+      ],
+      "v21": [
+        {
+          "name": "washer",
+          "bbox": [
+            30,
+            240,
+            80,
+            290
+          ],
+          "confidence": 0.9539385437965393
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            135,
+            236,
+            185,
+            293
+          ],
+          "confidence": 0.9110327959060669
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            220,
+            220,
+            311,
+            310
+          ],
+          "confidence": 0.8183466792106628
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            29,
+            239,
+            81,
+            291
+          ],
+          "confidence": 0.5144623517990112
+        }
+      ]
+    },
+    "sentetik640": {
+      "v19": [
+        {
+          "name": "shaft",
+          "bbox": [
+            305,
+            222,
+            585,
+            424
+          ],
+          "confidence": 0.8077334761619568
+        },
+        {
+          "name": "circlip",
+          "bbox": [
+            421,
+            41,
+            640,
+            234
+          ],
+          "confidence": 0.777807354927063
+        }
+      ],
+      "v20_aday": [
+        {
+          "name": "shaft",
+          "bbox": [
+            64,
+            258,
+            577,
+            397
+          ],
+          "confidence": 0.9589861035346985
+        },
+        {
+          "name": "bearing",
+          "bbox": [
+            250,
+            248,
+            343,
+            387
+          ],
+          "confidence": 0.9516658782958984
+        },
+        {
+          "name": "washer",
+          "bbox": [
+            307,
+            269,
+            365,
+            380
+          ],
+          "confidence": 0.8290889263153076
+        },
+        {
+          "name": "circlip",
+          "bbox": [
+            327,
+            286,
+            393,
+            369
+          ],
+          "confidence": 0.9081865549087524
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            429,
+            43,
+            639,
+            235
+          ],
+          "confidence": 0.9657109379768372
+        }
+      ],
+      "v21": [
+        {
+          "name": "shaft",
+          "bbox": [
+            75,
+            258,
+            572,
+            394
+          ],
+          "confidence": 0.9033151865005493
+        },
+        {
+          "name": "bearing",
+          "bbox": [
+            249,
+            249,
+            345,
+            387
+          ],
+          "confidence": 0.9667493104934692
+        },
+        {
+          "name": "washer",
+          "bbox": [
+            310,
+            272,
+            376,
+            377
+          ],
+          "confidence": 0.6534530520439148
+        },
+        {
+          "name": "circlip",
+          "bbox": [
+            328,
+            288,
+            395,
+            367
+          ],
+          "confidence": 0.9003398418426514
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            427,
+            40,
+            639,
+            232
+          ],
+          "confidence": 0.9813944101333618
+        }
+      ]
+    },
+    "ornek110": {
+      "v19": [
+        {
+          "name": "bearing",
+          "bbox": [
+            229,
+            98,
+            485,
+            429
+          ],
+          "confidence": 0.5884806513786316
+        }
+      ],
+      "v20_aday": [
+        {
+          "name": "bearing",
+          "bbox": [
+            268,
+            126,
+            472,
+            410
+          ],
+          "confidence": 0.7589383125305176
+        }
+      ],
+      "v21": [
+        {
+          "name": "shaft",
+          "bbox": [
+            316,
+            203,
+            463,
+            349
+          ],
+          "confidence": 0.9887863397598267
+        },
+        {
+          "name": "bearing",
+          "bbox": [
+            257,
+            134,
+            459,
+            391
+          ],
+          "confidence": 0.982318639755249
+        },
+        {
+          "name": "washer",
+          "bbox": [
+            110,
+            535,
+            397,
+            640
+          ],
+          "confidence": 0.9773352742195129
+        },
+        {
+          "name": "circlip",
+          "bbox": [
+            270,
+            516,
+            497,
+            640
+          ],
+          "confidence": 0.8692535758018494
+        },
+        {
+          "name": "cover",
+          "bbox": [
+            510,
+            56,
+            640,
+            355
+          ],
+          "confidence": 0.9712268710136414
+        }
+      ]
+    }
+  },
+  "cpu": {
+    "v19": {
+      "kare": 120,
+      "ortalama_ms": 12.687582500075223,
+      "p95_ms": 15.036099997814745,
+      "cihaz": "cpu",
+      "o1_olcumu": false,
+      "tidl": false
+    },
+    "v20_aday": {
+      "kare": 120,
+      "ortalama_ms": 13.389278333246088,
+      "p95_ms": 14.561499992851168,
+      "cihaz": "cpu",
+      "o1_olcumu": false,
+      "tidl": false
+    },
+    "v21": {
+      "kare": 120,
+      "ortalama_ms": 13.195458331999058,
+      "p95_ms": 14.233499998226762,
+      "cihaz": "cpu",
+      "o1_olcumu": false,
+      "tidl": false
+    }
+  },
+  "zincir": {
+    "kutu_320": {
+      "kaynak": [
+        320,
+        320
+      ],
+      "schema_version": "1.3.0",
+      "parcalar": [
+        {
+          "part_id": "shaft_1",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "bearing_1",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "washer_1",
+          "bbox": [
+            30,
+            240,
+            50,
+            50
+          ],
+          "confidence": 0.9539385437965393,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "circlip_1",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "cover_1",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        }
+      ],
+      "kutu_sayisi": 1,
+      "risk": "UNVERIFIED",
+      "hazir": false,
+      "recete": "UNVERIFIED",
+      "production_plan_allowed": false,
+      "kurtarma_uygulandi": false,
+      "fiziksel_basari": false
+    },
+    "sentetik_640": {
+      "kaynak": [
+        640,
+        640
+      ],
+      "schema_version": "1.3.0",
+      "parcalar": [
+        {
+          "part_id": "shaft_1",
+          "bbox": [
+            75,
+            258,
+            497,
+            136
+          ],
+          "confidence": 0.9033151865005493,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "bearing_1",
+          "bbox": [
+            249,
+            249,
+            96,
+            138
+          ],
+          "confidence": 0.9667493104934692,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "washer_1",
+          "bbox": [
+            310,
+            272,
+            66,
+            105
+          ],
+          "confidence": 0.6534530520439148,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "circlip_1",
+          "bbox": [
+            328,
+            288,
+            67,
+            79
+          ],
+          "confidence": 0.9003398418426514,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "cover_1",
+          "bbox": [
+            427,
+            40,
+            212,
+            192
+          ],
+          "confidence": 0.9813944101333618,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        }
+      ],
+      "kutu_sayisi": 5,
+      "risk": "UNVERIFIED",
+      "hazir": false,
+      "recete": "UNVERIFIED",
+      "production_plan_allowed": false,
+      "kurtarma_uygulandi": false,
+      "fiziksel_basari": false
+    }
+  },
+  "config_size": [
+    320,
+    320
+  ],
+  "calibration": null
+}

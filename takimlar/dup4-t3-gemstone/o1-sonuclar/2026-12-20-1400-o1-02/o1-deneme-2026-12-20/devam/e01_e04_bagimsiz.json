@@ -1,0 +1,13 @@
+{
+  "bagimsiz_test_yok": true,
+  "physical_data_collected": false,
+  "sessions": [],
+  "expected_json_sayisi": 0,
+  "kutu_301": true,
+  "kutu_301_not": "301 goruntu kutu F1 icindir; karar noktasi E01-E04 etiketi yoktur.",
+  "sentetik_bu_depoda_yok": true,
+  "mikro_f1": null,
+  "sonuc_json": false,
+  "neden": "bagimsiz_test_yok",
+  "sahte_basari": false
+}

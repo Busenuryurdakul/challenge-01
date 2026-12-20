@@ -1,0 +1,54 @@
+[adim 0.8s] girdi inputNet_IN [1, 3, 416, 416] tensor(uint8)
+[adim 0.8s] oturum olusturuluyor
+libtidl_onnxrt_EP loaded 0xaaaaea4cf480 
+artifacts_folder                                = /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416/artifacts 
+debug_level                                     = 1 
+target_priority                                 = 0 
+max_pre_empt_delay                              = 340282346638528859811704183484516925440.000000 
+Final number of subgraphs created are : 1, - Offloaded Nodes - 283, Total Nodes - 283 
+In TIDL_createStateInfer 
+Compute on node : TIDLExecutionProvider_TIDL_0_0
+************ in TIDL_subgraphRtCreate ************ 
+ APP: Init ... !!!
+174701.410352 s: MEM: Init ... !!!
+174701.410464 s: MEM: Initialized DMA HEAP (fd=6) !!!
+174701.410762 s: MEM: Init ... Done !!!
+174701.410809 s: IPC: Init ... !!!
+_rpmsg_char_find_ctrldev: could not find the matching rpmsg_ctrl device for virtio1.rpmsg_chrdev.-1.13
+174701.417169 s: IPC: ERROR: Unable to create TX channels for CPU [c7x_2] !!!
+174701.417212 s: IPC: Init ... Done !!!
+APP: ERROR: IPC init failed !!!
+REMOTE_SERVICE: Init ... !!!
+_rpmsg_char_find_ctrldev: could not find the matching rpmsg_ctrl device for virtio2.rpmsg_chrdev.-1.21
+_rpmsg_char_find_ctrldev: could not find the matching rpmsg_ctrl device for virtio0.rpmsg_chrdev.-1.21
+_rpmsg_char_find_ctrldev: could not find the matching rpmsg_ctrl device for virtio1.rpmsg_chrdev.-1.21
+REMOTE_SERVICE: Init ... Done !!!
+174701.421153 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+174701.421515 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+174701.421551 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+174701.421579 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+174701.423104 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+174701.423394 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+174701.423641 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+174701.423881 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+174701.423928 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+174701.423970 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+174701.437709 s:  VX_ZONE_ERROR: [ownIpcSendMsg:215] OpenVX send notification failed
+174701.437820 s:  VX_ZONE_ERROR: [ownObjDescSend:319] ownIpcSendMsg failed
+174701.437855 s:  VX_ZONE_ERROR: [ownNodeKernelInit:704] Target kernel, TIVX_CMD_NODE_CREATE failed for node node_84
+174701.437883 s:  VX_ZONE_ERROR: [ownNodeKernelInit:705] Please be sure the target callbacks have been registered for this core
+174701.437912 s:  VX_ZONE_ERROR: [ownNodeKernelInit:706] If the target callbacks have been registered, please ensure no errors are occurring within the create callback of this kernel
+174701.437941 s:  VX_ZONE_ERROR: [ownGraphNodeKernelInit:793] kernel init for node 0, kernel com.ti.tidl:1:2 ... failed !!!
+174701.438000 s:  VX_ZONE_ERROR: [ TIDL subgraph dets ] Node kernel init failed
+174701.438031 s:  VX_ZONE_ERROR: [ TIDL subgraph dets ] Graph verify failed
+************ TIDL_subgraphRtCreate done ************ 
+ ************ in TIDL_subgraphRtDelete ************ 
+ Traceback (most recent call last):
+  File "~/o1-tidl-868b/o1-tidl-cozum/tidl_tek.py", line 44, in <module>
+    s = ort.InferenceSession(str(a.model), sess_options=so,
+  File "/usr/local/lib/python3.10/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 387, in __init__
+    self._create_inference_session(providers, provider_options, disabled_optimizers)
+  File "/usr/local/lib/python3.10/dist-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 439, in _create_inference_session
+    sess.initialize_session(providers, provider_options, disabled_optimizers)
+onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Create state function failed. Return value:-1

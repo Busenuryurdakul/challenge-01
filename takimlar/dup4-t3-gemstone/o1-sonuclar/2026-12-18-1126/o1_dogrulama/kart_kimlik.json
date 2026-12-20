@@ -1,0 +1,44 @@
+{
+  "hostname": {
+    "kod": 0,
+    "stdout": "o1-01",
+    "stderr": ""
+  },
+  "uname": {
+    "kod": 0,
+    "stdout": "Linux o1-01 6.12.24-ti #1 SMP PREEMPT_RT Thu Sep  3 13:04:29 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+    "stderr": ""
+  },
+  "machine": "aarch64",
+  "system": "Linux",
+  "python": "3.10.12",
+  "device_tree_model": "T3 Gemstone O1 Obsidian\u0000",
+  "device_tree_compatible": "obsidian,am67a-t3-gem-o1\u0000ti,j722s\u0000",
+  "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+  "opt_var": false,
+  "t3_edgeai_env": false,
+  "uEnv": "firstboot=0\noverlays=k3-am67a-t3-gem-o1-i2c1-400000.dtbo k3-am67a-t3-gem-o1-pwm-ecap0-gpio12.dtbo k3-am67a-t3-gem-o1-pwm-epwm1-gpio13.dtbo k3-am67a-t3-gem-o1-spidev0-2cs.dtbo k3-am67a-t3-gem-o1-edgeai-apps.dtbo\n\nbootpart=1:1\ninitrdaddr=0x90000000\nfdtoverlayaddr=0x89000000\nget_kern_mmc=load mmc ${bootpart} ${loadaddr} Image\nget_fdt_mmc=load mmc ${bootpart} ${fdtaddr} k3-am67a-t3-gem-o1.dtb;fdt addr ${fdtaddr};fdt resize 8192\nget_overlays=for o in ${overlays}; do load mmc ${bootpart} ${fdtoverlayaddr} overlays/${o};fdt apply ${fdtoverlayaddr}; done\nargs_mmc=setenv bootargs console=${console} ${optargs} root=/dev/mmcblk${mmcdev}p2 rw rootfstype=btrfs bootpart=/dev/mmcblk${mmcdev}p1 firstboot=${firstboot} init_fatal_sh=1\nboot_mmc=run get_kern_mmc;run get_fdt_mmc;run get_overlays;run get_initrd_mmc;booti ${loadaddr} ${initrdaddr}:${filesize} ${fdtaddr}\ndistro_bootcmd=run check_and_run_cores;run args_mmc;run boot_mmc\nget_initrd_mmc=load mmc ${bootpart} ${initrdaddr} t3-initrd.cpio.gz || load mmc ${bootpart} ${initrdaddr} gemstone-image-rd-t3-gem-o1.cpio.gz\n",
+  "nproc": {
+    "kod": 0,
+    "stdout": "4",
+    "stderr": ""
+  },
+  "lscpu_model": {
+    "kod": 0,
+    "stdout": "Architecture:                         aarch64\nCPU(s):                               4\nOn-line CPU(s) list:                  0-3\nModel name:                           Cortex-A53",
+    "stderr": ""
+  },
+  "free": {
+    "kod": 0,
+    "stdout": "total        used        free      shared  buff/cache   available\nMem:           2.5Gi       436Mi       873Mi       7.0Mi       1.2Gi       2.0Gi\nSwap:             0B          0B          0B",
+    "stderr": ""
+  },
+  "uid": 20043,
+  "o1_olcumu": false,
+  "tidl_aktif": false,
+  "neden_o1_olcumu_false": [
+    "/opt/t3-edgeai-env yok",
+    "kart_izi() linux+aarch64+/opt/t3-edgeai-env ister",
+    "TIDLExecutionProvider yok"
+  ]
+}

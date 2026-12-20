@@ -9,3 +9,8 @@ training/v19/ek/
 
 .venv/
 .pytest_cache/
+
+# Kart teslim paketleri (kodun tam kopyası, ~25 MB/adet)
+o1-sonuclar/**/kart_cpu_e2e_kod_tam.tar.gz
+o1-sonuclar/**/teslim_agac.tar.gz
+o1-sonuclar/**/teslim_temiz.tar.gz

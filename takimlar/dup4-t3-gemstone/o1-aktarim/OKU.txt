@@ -1,0 +1,19 @@
+DUP4 T3 GEMSTONE O1 test aktarımı.
+
+Ürün modeli model/v19_best.onnx. Giriş 1x3x320x320. Çıkış 1x9x2100. Beş sınıf.
+V19 modeli ve karar motoru bu pakette değiştirilmez. Karar motoru bu testte çalışmaz.
+
+Kart bağlantısı yokken kart sonucu üretilmez.
+Yerel doğrulama kart FPS, gecikme, RAM veya TIDL başarısı değildir.
+
+Sıra:
+1. source /opt/t3-edgeai-env
+2. bash kart_hazirla.sh
+3. bash test_cpu.sh
+4. sudo -E bash tidl_derle.sh
+5. sudo -E bash test_tidl.sh
+
+TIDL aktifliği sağlayıcı adıyla yetinmez. tidl_dogrula.py oturum sağlayıcısını ve profildeki TIDL düğümlerini kontrol eder.
+
+Sonuçlar sonuclar/ altında JSON ve CSV olarak yazılır.
+Pip ile onnxruntime kurulmaz.

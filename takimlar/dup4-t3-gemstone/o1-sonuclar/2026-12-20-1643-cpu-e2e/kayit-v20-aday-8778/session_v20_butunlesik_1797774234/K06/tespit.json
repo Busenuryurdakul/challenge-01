@@ -1,0 +1,89 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797774234",
+      "frame_id": "6",
+      "timestamp_ms": 6000,
+      "part_id": "S1",
+      "bbox": [
+        59,
+        257,
+        586,
+        398
+      ],
+      "confidence": 0.9634160995483398,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774234-6-S1",
+      "event_type": "CLOSE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774234",
+      "frame_id": "6",
+      "timestamp_ms": 6000,
+      "part_id": "B1",
+      "bbox": [
+        251,
+        249,
+        345,
+        388
+      ],
+      "confidence": 0.9534909725189209,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774234-6-B1",
+      "event_type": "CLOSE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774234",
+      "frame_id": "6",
+      "timestamp_ms": 6000,
+      "part_id": "W1",
+      "bbox": [
+        306,
+        269,
+        366,
+        381
+      ],
+      "confidence": 0.8035793304443359,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774234-6-W1",
+      "event_type": "CLOSE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774234",
+      "frame_id": "6",
+      "timestamp_ms": 6000,
+      "part_id": "C1",
+      "bbox": [
+        328,
+        286,
+        393,
+        369
+      ],
+      "confidence": 0.9105064868927002,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774234-6-C1",
+      "event_type": "CLOSE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774234",
+      "frame_id": "6",
+      "timestamp_ms": 6000,
+      "part_id": "K1",
+      "bbox": [
+        428,
+        42,
+        639,
+        234
+      ],
+      "confidence": 0.9704420566558838,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774234-6-K1",
+      "event_type": "CLOSE"
+    }
+  ]
+}

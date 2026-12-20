@@ -1,0 +1,89 @@
+{
+  "temsil": true,
+  "fiziksel_basari": false,
+  "yarisma_skoru": false,
+  "senaryolar": [
+    {
+      "senaryo": "00_yolo_goruntu",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "01_dogru_montaj",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "02_eksik_pul",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "03_eksik_segman",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "04_kismi_rulman",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "05_yanlis_sira",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "06_erken_kapatma",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "07_gorunmeyen",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "08_coklu_hata",
+      "error_codes": [],
+      "risk": "UNVERIFIED",
+      "kurtarma": "uretim_kapisi",
+      "verify": "uretim_kapisi"
+    },
+    {
+      "senaryo": "04b_e02_bellek",
+      "error_codes": [
+        "E02"
+      ],
+      "risk": "FAULTY",
+      "kurtarma": "unknown_hedef",
+      "verify": "unknown_hedef"
+    },
+    {
+      "senaryo": "09_mcra_oneri",
+      "status": "PLAN_FOUND",
+      "neden": "plan"
+    },
+    {
+      "senaryo": "10_verify",
+      "result": "SUCCESS",
+      "gercek_basari": false
+    }
+  ]
+}

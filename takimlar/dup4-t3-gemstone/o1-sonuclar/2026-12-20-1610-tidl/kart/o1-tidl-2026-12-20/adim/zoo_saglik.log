@@ -1,0 +1,33 @@
+[adim 0.7s] girdi inputNet_IN [1, 3, 416, 416]
+[adim 0.7s] oturum olusturuluyor
+libtidl_onnxrt_EP loaded 0xaaaafd479c60 
+artifacts_folder                                = /opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416/artifacts 
+debug_level                                     = 1 
+target_priority                                 = 0 
+max_pre_empt_delay                              = 340282346638528859811704183484516925440.000000 
+Final number of subgraphs created are : 1, - Offloaded Nodes - 283, Total Nodes - 283 
+In TIDL_createStateInfer 
+Compute on node : TIDLExecutionProvider_TIDL_0_0
+************ in TIDL_subgraphRtCreate ************ 
+ APP: Init ... !!!
+165699.858147 s: MEM: Init ... !!!
+165699.858237 s: MEM: Initialized DMA HEAP (fd=5) !!!
+165699.858483 s: MEM: Init ... Done !!!
+165699.858529 s: IPC: Init ... !!!
+165699.866468 s: IPC: Init ... Done !!!
+REMOTE_SERVICE: Init ... !!!
+REMOTE_SERVICE: Init ... Done !!!
+165699.877858 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+165699.878169 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+165699.878214 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+165699.878243 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+165699.879277 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+165699.879567 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+165699.879769 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+165699.879946 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+165699.879990 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+165699.880030 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+
+Clean up and exit while handling signal 15
+Application did not close some rpmsg_char devices

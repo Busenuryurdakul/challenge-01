@@ -1,0 +1,739 @@
+{
+  "esik": 0.5,
+  "iou": 0.5,
+  "hat": "vision.runtime.detect ONNX",
+  "urun_modeli": false,
+  "fiziksel_test": false,
+  "resmi_sonuc": false,
+  "holdout_not": "ornek55 egitim, dogrulama ve esik seciminde kullanilmadi. Uc resmi test kumesinden ayri tutuldu.",
+  "kumeler": {
+    "kutu_eski": {
+      "v19": {
+        "kare": 301,
+        "sinif": {
+          "shaft": {
+            "tp": 260,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9961685823754789,
+            "recall": 1.0,
+            "f1": 0.9980806142034548
+          },
+          "bearing": {
+            "tp": 258,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.9923076923076923,
+            "recall": 0.9923076923076923,
+            "f1": 0.9923076923076923
+          },
+          "washer": {
+            "tp": 248,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "circlip": {
+            "tp": 265,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "cover": {
+            "tp": 264,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "toplam": {
+          "tp": 1295,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.99768875192604,
+          "recall": 0.9984579799537394,
+          "f1": 0.9980732177263969
+        },
+        "tahmin_sinif": {
+          "shaft": 261,
+          "bearing": 260,
+          "washer": 248,
+          "circlip": 265,
+          "cover": 264
+        }
+      },
+      "v20_aday": {
+        "kare": 301,
+        "sinif": {
+          "shaft": {
+            "tp": 17,
+            "fp": 5,
+            "fn": 243,
+            "precision": 0.7727272727272727,
+            "recall": 0.06538461538461539,
+            "f1": 0.12056737588652483
+          },
+          "bearing": {
+            "tp": 256,
+            "fp": 14,
+            "fn": 4,
+            "precision": 0.9481481481481482,
+            "recall": 0.9846153846153847,
+            "f1": 0.9660377358490566
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 248,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 4,
+            "fp": 2,
+            "fn": 261,
+            "precision": 0.6666666666666666,
+            "recall": 0.01509433962264151,
+            "f1": 0.02952029520295203
+          },
+          "cover": {
+            "tp": 256,
+            "fp": 627,
+            "fn": 8,
+            "precision": 0.289920724801812,
+            "recall": 0.9696969696969697,
+            "f1": 0.44638186573670446
+          }
+        },
+        "toplam": {
+          "tp": 533,
+          "fp": 649,
+          "fn": 764,
+          "precision": 0.4509306260575296,
+          "recall": 0.4109483423284503,
+          "f1": 0.43001210165389275
+        },
+        "tahmin_sinif": {
+          "shaft": 22,
+          "bearing": 270,
+          "washer": 1,
+          "circlip": 6,
+          "cover": 883
+        }
+      },
+      "v21": {
+        "kare": 301,
+        "sinif": {
+          "shaft": {
+            "tp": 70,
+            "fp": 47,
+            "fn": 190,
+            "precision": 0.5982905982905983,
+            "recall": 0.2692307692307692,
+            "f1": 0.37135278514588854
+          },
+          "bearing": {
+            "tp": 256,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.9846153846153847,
+            "f1": 0.9922480620155039
+          },
+          "washer": {
+            "tp": 240,
+            "fp": 53,
+            "fn": 8,
+            "precision": 0.8191126279863481,
+            "recall": 0.967741935483871,
+            "f1": 0.8872458410351202
+          },
+          "circlip": {
+            "tp": 148,
+            "fp": 26,
+            "fn": 117,
+            "precision": 0.8505747126436781,
+            "recall": 0.5584905660377358,
+            "f1": 0.6742596810933941
+          },
+          "cover": {
+            "tp": 257,
+            "fp": 331,
+            "fn": 7,
+            "precision": 0.4370748299319728,
+            "recall": 0.9734848484848485,
+            "f1": 0.6032863849765258
+          }
+        },
+        "toplam": {
+          "tp": 971,
+          "fp": 457,
+          "fn": 326,
+          "precision": 0.6799719887955182,
+          "recall": 0.748650732459522,
+          "f1": 0.7126605504587156
+        },
+        "tahmin_sinif": {
+          "shaft": 117,
+          "bearing": 256,
+          "washer": 293,
+          "circlip": 174,
+          "cover": 588
+        }
+      }
+    },
+    "ornek110_test": {
+      "v19": {
+        "kare": 22,
+        "sinif": {
+          "shaft": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "tp": 8,
+            "fp": 8,
+            "fn": 8,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 0,
+            "fp": 4,
+            "fn": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cover": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 12,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          }
+        },
+        "toplam": {
+          "tp": 12,
+          "fp": 12,
+          "fn": 60,
+          "precision": 0.5,
+          "recall": 0.16666666666666666,
+          "f1": 0.25
+        },
+        "tahmin_sinif": {
+          "shaft": 0,
+          "bearing": 16,
+          "washer": 0,
+          "circlip": 4,
+          "cover": 4
+        }
+      },
+      "v20_aday": {
+        "kare": 22,
+        "sinif": {
+          "shaft": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 18,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "bearing": {
+            "tp": 16,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9411764705882353,
+            "recall": 1.0,
+            "f1": 0.9696969696969697
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cover": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1": 0.7692307692307693
+          }
+        },
+        "toplam": {
+          "tp": 26,
+          "fp": 1,
+          "fn": 46,
+          "precision": 0.9629629629629629,
+          "recall": 0.3611111111111111,
+          "f1": 0.5252525252525253
+        },
+        "tahmin_sinif": {
+          "shaft": 0,
+          "bearing": 17,
+          "washer": 0,
+          "circlip": 0,
+          "cover": 10
+        }
+      },
+      "v21": {
+        "kare": 22,
+        "sinif": {
+          "shaft": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "washer": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "circlip": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.888888888888889
+          },
+          "cover": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "toplam": {
+          "tp": 70,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1": 0.9859154929577464
+        },
+        "tahmin_sinif": {
+          "shaft": 18,
+          "bearing": 16,
+          "washer": 12,
+          "circlip": 8,
+          "cover": 16
+        }
+      }
+    },
+    "v20_600_test": {
+      "v19": {
+        "kare": 120,
+        "sinif": {
+          "shaft": {
+            "tp": 2,
+            "fp": 54,
+            "fn": 118,
+            "precision": 0.03571428571428571,
+            "recall": 0.016666666666666666,
+            "f1": 0.022727272727272728
+          },
+          "bearing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 120,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 80,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 1,
+            "fp": 81,
+            "fn": 99,
+            "precision": 0.012195121951219513,
+            "recall": 0.01,
+            "f1": 0.010989010989010992
+          },
+          "cover": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 110,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "toplam": {
+          "tp": 3,
+          "fp": 135,
+          "fn": 527,
+          "precision": 0.021739130434782608,
+          "recall": 0.005660377358490566,
+          "f1": 0.008982035928143712
+        },
+        "tahmin_sinif": {
+          "shaft": 56,
+          "bearing": 0,
+          "washer": 0,
+          "circlip": 82,
+          "cover": 0
+        }
+      },
+      "v20_aday": {
+        "kare": 120,
+        "sinif": {
+          "shaft": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "washer": {
+            "tp": 80,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.975609756097561,
+            "recall": 1.0,
+            "f1": 0.9876543209876543
+          },
+          "circlip": {
+            "tp": 94,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.94,
+            "f1": 0.9690721649484536
+          },
+          "cover": {
+            "tp": 98,
+            "fp": 11,
+            "fn": 12,
+            "precision": 0.8990825688073395,
+            "recall": 0.8909090909090909,
+            "f1": 0.8949771689497716
+          }
+        },
+        "toplam": {
+          "tp": 512,
+          "fp": 13,
+          "fn": 18,
+          "precision": 0.9752380952380952,
+          "recall": 0.9660377358490566,
+          "f1": 0.9706161137440759
+        },
+        "tahmin_sinif": {
+          "shaft": 120,
+          "bearing": 120,
+          "washer": 82,
+          "circlip": 94,
+          "cover": 109
+        }
+      },
+      "v21": {
+        "kare": 120,
+        "sinif": {
+          "shaft": {
+            "tp": 111,
+            "fp": 3,
+            "fn": 9,
+            "precision": 0.9736842105263158,
+            "recall": 0.925,
+            "f1": 0.9487179487179489
+          },
+          "bearing": {
+            "tp": 119,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1": 0.99581589958159
+          },
+          "washer": {
+            "tp": 32,
+            "fp": 1,
+            "fn": 48,
+            "precision": 0.9696969696969697,
+            "recall": 0.4,
+            "f1": 0.5663716814159293
+          },
+          "circlip": {
+            "tp": 81,
+            "fp": 0,
+            "fn": 19,
+            "precision": 1.0,
+            "recall": 0.81,
+            "f1": 0.8950276243093923
+          },
+          "cover": {
+            "tp": 96,
+            "fp": 5,
+            "fn": 14,
+            "precision": 0.9504950495049505,
+            "recall": 0.8727272727272727,
+            "f1": 0.909952606635071
+          }
+        },
+        "toplam": {
+          "tp": 439,
+          "fp": 9,
+          "fn": 91,
+          "precision": 0.9799107142857143,
+          "recall": 0.8283018867924529,
+          "f1": 0.8977505112474439
+        },
+        "tahmin_sinif": {
+          "shaft": 114,
+          "bearing": 119,
+          "washer": 33,
+          "circlip": 81,
+          "cover": 101
+        }
+      }
+    },
+    "ornek55_holdout": {
+      "v19": {
+        "kare": 55,
+        "sinif": {
+          "shaft": {
+            "tp": 21,
+            "fp": 39,
+            "fn": 34,
+            "precision": 0.35,
+            "recall": 0.38181818181818183,
+            "f1": 0.3652173913043478
+          },
+          "bearing": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 48,
+            "precision": 1.0,
+            "recall": 0.04,
+            "f1": 0.07692307692307693
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 30,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 0,
+            "fp": 5,
+            "fn": 25,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cover": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 26,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "toplam": {
+          "tp": 23,
+          "fp": 47,
+          "fn": 163,
+          "precision": 0.32857142857142857,
+          "recall": 0.12365591397849462,
+          "f1": 0.1796875
+        },
+        "tahmin_sinif": {
+          "shaft": 60,
+          "bearing": 2,
+          "washer": 3,
+          "circlip": 5,
+          "cover": 0
+        }
+      },
+      "v20_aday": {
+        "kare": 55,
+        "sinif": {
+          "shaft": {
+            "tp": 20,
+            "fp": 10,
+            "fn": 35,
+            "precision": 0.6666666666666666,
+            "recall": 0.36363636363636365,
+            "f1": 0.4705882352941177
+          },
+          "bearing": {
+            "tp": 23,
+            "fp": 2,
+            "fn": 27,
+            "precision": 0.92,
+            "recall": 0.46,
+            "f1": 0.6133333333333333
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 30,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 24,
+            "precision": 1.0,
+            "recall": 0.04,
+            "f1": 0.07692307692307693
+          },
+          "cover": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.038461538461538464,
+            "f1": 0.07407407407407407
+          }
+        },
+        "toplam": {
+          "tp": 45,
+          "fp": 15,
+          "fn": 141,
+          "precision": 0.75,
+          "recall": 0.24193548387096775,
+          "f1": 0.36585365853658536
+        },
+        "tahmin_sinif": {
+          "shaft": 30,
+          "bearing": 25,
+          "washer": 3,
+          "circlip": 1,
+          "cover": 1
+        }
+      },
+      "v21": {
+        "kare": 55,
+        "sinif": {
+          "shaft": {
+            "tp": 23,
+            "fp": 6,
+            "fn": 32,
+            "precision": 0.7931034482758621,
+            "recall": 0.41818181818181815,
+            "f1": 0.5476190476190476
+          },
+          "bearing": {
+            "tp": 19,
+            "fp": 3,
+            "fn": 31,
+            "precision": 0.8636363636363636,
+            "recall": 0.38,
+            "f1": 0.5277777777777778
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 30,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 24,
+            "precision": 1.0,
+            "recall": 0.04,
+            "f1": 0.07692307692307693
+          },
+          "cover": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 24,
+            "precision": 0.3333333333333333,
+            "recall": 0.07692307692307693,
+            "f1": 0.125
+          }
+        },
+        "toplam": {
+          "tp": 45,
+          "fp": 14,
+          "fn": 141,
+          "precision": 0.7627118644067796,
+          "recall": 0.24193548387096775,
+          "f1": 0.3673469387755102
+        },
+        "tahmin_sinif": {
+          "shaft": 29,
+          "bearing": 22,
+          "washer": 1,
+          "circlip": 1,
+          "cover": 6
+        }
+      }
+    }
+  }
+}

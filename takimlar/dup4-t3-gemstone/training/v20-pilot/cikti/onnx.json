@@ -1,0 +1,18 @@
+{
+  "dosya": "v20_pilot_best.onnx",
+  "bayt": 10420402,
+  "sha256": "bef04ab81f77e7d4a55443de3b23fbf4952df99dfd3d878224f698182384be41",
+  "giris": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "cikis": [
+    1,
+    9,
+    2100
+  ],
+  "pt_bayt": 5432218,
+  "pt_sha256": "b1e642b98bda66f654cb4661e13acc1d9f316c2a08bca52d746850cbab160535"
+}

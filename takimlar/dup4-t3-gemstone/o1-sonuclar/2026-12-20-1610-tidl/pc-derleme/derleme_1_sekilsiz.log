@@ -1,0 +1,401 @@
+=== ortam ===
+2026-12-20T11:26:59+00:00
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+debconf: delaying package configuration, since apt-utils is not installed
+Python 3.10.12
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+24506b955d2059ebf6890d3b8be507dc0f3e427d2f54a99ead6eab762386e318  tidl_tools.tar.gz
+PC_dsp_test_dl_algo.out
+device_config.cfg
+itidl_rt.h
+itvm_rt.h
+libtidl_onnxrt_EP.so
+libtidl_tfl_delegate.so
+libvx_tidl_rt.so
+libvx_tidl_rt.so.1.0
+ti_cnnperfsim.out
+tidl_graphVisualiser.out
+tidl_graphVisualiser_runtimes.out
+tidl_model_custom_import.so
+tidl_model_import.out
+tidl_model_import.so
+tidl_model_import_onnx.so
+tidl_model_import_relay.so
+tidl_model_import_tflite.so
+tidl_model_secure.out
+version.txt
+SOC=am67a
+a20dedb0e7fb135488cefe346f51c1da7d793147
+ort 1.15.0 ['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider']
+numpy 1.23.0 cv2 4.8.1
+=== V19 derleme 8 bit ===
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  model/v19_best.onnx
+[35;1m========================= [Model Compilation Started] =========================
+
+[0mModel compilation will perform the following stages:
+1. Parsing
+2. Graph Optimization
+3. Quantization & Calibration
+4. Memory Planning
+
+[35;1m============================== [Version Summary] ==============================
+
+[0m-------------------------------------------------------------------------------
+|          TIDL Tools Version          |              [32;1m11_00_06_00[0m             |
+-------------------------------------------------------------------------------
+|         C7x Firmware Version         |              [32;1m11_00_00_00[0m             |
+-------------------------------------------------------------------------------
+|            Runtime Version           |                [32;1m1.15.0[0m                |
+-------------------------------------------------------------------------------
+|          Model Opset Version         |                  [32;1m13[0m                  |
+-------------------------------------------------------------------------------
+
+[35;1m============================== [Parsing Started] ==============================
+
+[0m[33m[TIDL Import] [PARSER] WARNING: Network not identified as Object Detection network : (1) Ignore if network is not Object Detection network (2) If network is Object Detection network, please specify "model_type":"OD" as part of OSRT compilation options[0m
+
+------------------------- Subgraph Information Summary -------------------------
+-------------------------------------------------------------------------------
+|          Core           |      No. of Nodes       |   Number of Subgraphs   |
+-------------------------------------------------------------------------------
+| C7x                     |                       0 |                       0 |
+| CPU                     |                     320 |                       x |
+-------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------
+|   Node    |                   Node Name                   |                                    Reason                                     |
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Conv      | /model.0/conv/Conv                            | Layer 0 - op type Conv, Unknown input dimension, not supported by TIDL        |
+| Sigmoid   | /model.0/act/Sigmoid                          | Layer 1 - op type Sigmoid, Unknown input dimension, not supported by TIDL     |
+| Mul       | /model.0/act/Mul                              | Layer 2 - op type Mul, Unknown input dimension, not supported by TIDL         |
+| Conv      | /model.1/conv/Conv                            | Layer 3 - op type Conv, Unknown input dimension, not supported by TIDL        |
+| Sigmoid   | /model.1/act/Sigmoid                          | Layer 4 - op type Sigmoid, Unknown input dimension, not supported by TIDL     |
+| Mul       | /model.1/act/Mul                              | Layer 5 - op type Mul, Unknown input dimension, not supported by TIDL         |
+| Conv      | /model.2/cv1/conv/Conv                        | Layer 6 - op type Conv, Unknown input dimension, not supported by TIDL        |
+| Sigmoid   | /model.2/cv1/act/Sigmoid                      | Layer 7 - op type Sigmoid, Unknown input dimension, not supported by TIDL     |
+| Mul       | /model.2/cv1/act/Mul                          | Layer 8 - op type Mul, Unknown input dimension, not supported by TIDL         |
+| Split     | /model.2/Split                                | Layer 9 - op type Split, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.2/m.0/cv1/conv/Conv                    | Layer 10 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.2/m.0/cv1/act/Sigmoid                  | Layer 11 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.2/m.0/cv1/act/Mul                      | Layer 12 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.2/m.0/cv2/conv/Conv                    | Layer 13 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.2/m.0/cv2/act/Sigmoid                  | Layer 14 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.2/m.0/cv2/act/Mul                      | Layer 15 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.2/m.0/Add                              | Layer 16 - op type Add, Unknown input dimension, not supported by TIDL        |
+| Concat    | /model.2/Concat                               | Layer 17 - op type Concat, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.2/cv2/conv/Conv                        | Layer 18 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.2/cv2/act/Sigmoid                      | Layer 19 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.2/cv2/act/Mul                          | Layer 20 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.3/conv/Conv                            | Layer 21 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.3/act/Sigmoid                          | Layer 22 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.3/act/Mul                              | Layer 23 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.4/cv1/conv/Conv                        | Layer 24 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.4/cv1/act/Sigmoid                      | Layer 25 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.4/cv1/act/Mul                          | Layer 26 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Split     | /model.4/Split                                | Layer 27 - op type Split, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.4/m.0/cv1/conv/Conv                    | Layer 28 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.4/m.0/cv1/act/Sigmoid                  | Layer 29 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.4/m.0/cv1/act/Mul                      | Layer 30 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.4/m.0/cv2/conv/Conv                    | Layer 31 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.4/m.0/cv2/act/Sigmoid                  | Layer 32 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.4/m.0/cv2/act/Mul                      | Layer 33 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.4/m.0/Add                              | Layer 34 - op type Add, Unknown input dimension, not supported by TIDL        |
+| Concat    | /model.4/Concat                               | Layer 35 - op type Concat, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.4/cv2/conv/Conv                        | Layer 36 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.4/cv2/act/Sigmoid                      | Layer 37 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.4/cv2/act/Mul                          | Layer 38 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.5/conv/Conv                            | Layer 39 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.5/act/Sigmoid                          | Layer 40 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.5/act/Mul                              | Layer 41 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.6/cv1/conv/Conv                        | Layer 42 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/cv1/act/Sigmoid                      | Layer 43 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/cv1/act/Mul                          | Layer 44 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Split     | /model.6/Split                                | Layer 45 - op type Split, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.6/m.0/cv2/conv/Conv                    | Layer 46 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.6/m.0/cv1/conv/Conv                    | Layer 49 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/cv2/act/Sigmoid                  | Layer 47 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Sigmoid   | /model.6/m.0/cv1/act/Sigmoid                  | Layer 50 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/cv2/act/Mul                      | Layer 48 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Mul       | /model.6/m.0/cv1/act/Mul                      | Layer 51 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.6/m.0/m/m.0/cv1/conv/Conv              | Layer 52 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/m/m.0/cv1/act/Sigmoid            | Layer 53 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/m/m.0/cv1/act/Mul                | Layer 54 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.6/m.0/m/m.0/cv2/conv/Conv              | Layer 55 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/m/m.0/cv2/act/Sigmoid            | Layer 56 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/m/m.0/cv2/act/Mul                | Layer 57 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.6/m.0/m/m.0/Add                        | Layer 58 - op type Add, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.6/m.0/m/m.1/cv1/conv/Conv              | Layer 59 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/m/m.1/cv1/act/Sigmoid            | Layer 60 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/m/m.1/cv1/act/Mul                | Layer 61 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.6/m.0/m/m.1/cv2/conv/Conv              | Layer 62 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/m/m.1/cv2/act/Sigmoid            | Layer 63 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/m/m.1/cv2/act/Mul                | Layer 64 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.6/m.0/m/m.1/Add                        | Layer 65 - op type Add, Unknown input dimension, not supported by TIDL        |
+| Concat    | /model.6/m.0/Concat                           | Layer 66 - op type Concat, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.6/m.0/cv3/conv/Conv                    | Layer 67 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/m.0/cv3/act/Sigmoid                  | Layer 68 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/m.0/cv3/act/Mul                      | Layer 69 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Concat    | /model.6/Concat                               | Layer 70 - op type Concat, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.6/cv2/conv/Conv                        | Layer 71 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.6/cv2/act/Sigmoid                      | Layer 72 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.6/cv2/act/Mul                          | Layer 73 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.7/conv/Conv                            | Layer 74 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.7/act/Sigmoid                          | Layer 75 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.7/act/Mul                              | Layer 76 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.8/cv1/conv/Conv                        | Layer 77 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/cv1/act/Sigmoid                      | Layer 78 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/cv1/act/Mul                          | Layer 79 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Split     | /model.8/Split                                | Layer 80 - op type Split, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.8/m.0/cv2/conv/Conv                    | Layer 81 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.8/m.0/cv1/conv/Conv                    | Layer 84 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/m.0/cv2/act/Sigmoid                  | Layer 82 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Sigmoid   | /model.8/m.0/cv1/act/Sigmoid                  | Layer 85 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/m.0/cv2/act/Mul                      | Layer 83 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Mul       | /model.8/m.0/cv1/act/Mul                      | Layer 86 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.8/m.0/m/m.0/cv1/conv/Conv              | Layer 87 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/m.0/m/m.0/cv1/act/Sigmoid            | Layer 88 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/m.0/m/m.0/cv1/act/Mul                | Layer 89 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.8/m.0/m/m.0/cv2/conv/Conv              | Layer 90 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/m.0/m/m.0/cv2/act/Sigmoid            | Layer 91 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/m.0/m/m.0/cv2/act/Mul                | Layer 92 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.8/m.0/m/m.0/Add                        | Layer 93 - op type Add, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.8/m.0/m/m.1/cv1/conv/Conv              | Layer 94 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/m.0/m/m.1/cv1/act/Sigmoid            | Layer 95 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/m.0/m/m.1/cv1/act/Mul                | Layer 96 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Conv      | /model.8/m.0/m/m.1/cv2/conv/Conv              | Layer 97 - op type Conv, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.8/m.0/m/m.1/cv2/act/Sigmoid            | Layer 98 - op type Sigmoid, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.8/m.0/m/m.1/cv2/act/Mul                | Layer 99 - op type Mul, Unknown input dimension, not supported by TIDL        |
+| Add       | /model.8/m.0/m/m.1/Add                        | Layer 100 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.8/m.0/Concat                           | Layer 101 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.8/m.0/cv3/conv/Conv                    | Layer 102 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.8/m.0/cv3/act/Sigmoid                  | Layer 103 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.8/m.0/cv3/act/Mul                      | Layer 104 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.8/Concat                               | Layer 105 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.8/cv2/conv/Conv                        | Layer 106 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.8/cv2/act/Sigmoid                      | Layer 107 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.8/cv2/act/Mul                          | Layer 108 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.9/cv1/conv/Conv                        | Layer 109 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.9/cv1/act/Sigmoid                      | Layer 110 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.9/cv1/act/Mul                          | Layer 111 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| MaxPool   | /model.9/m/MaxPool                            | Layer 112 - op type MaxPool, Unknown input dimension, not supported by TIDL   |
+| MaxPool   | /model.9/m_1/MaxPool                          | Layer 113 - op type MaxPool, Unknown input dimension, not supported by TIDL   |
+| MaxPool   | /model.9/m_2/MaxPool                          | Layer 114 - op type MaxPool, Unknown input dimension, not supported by TIDL   |
+| Concat    | /model.9/Concat                               | Layer 115 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.9/cv2/conv/Conv                        | Layer 116 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.9/cv2/act/Sigmoid                      | Layer 117 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.9/cv2/act/Mul                          | Layer 118 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.10/cv1/conv/Conv                       | Layer 119 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.10/cv1/act/Sigmoid                     | Layer 120 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.10/cv1/act/Mul                         | Layer 121 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Split     | /model.10/Split                               | Layer 122 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.10/m/m.0/attn/qkv/conv/Conv            | Layer 123 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Reshape   | /model.10/m/m.0/attn/Reshape                  | Layer 124 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Split     | /model.10/m/m.0/attn/Split                    | Layer 125 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Transpose | /model.10/m/m.0/attn/Transpose                | Layer 128 - op type Transpose, Unknown input dimension, not supported by TIDL |
+| Reshape   | /model.10/m/m.0/attn/Reshape_2                | Layer 126 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| MatMul    | /model.10/m/m.0/attn/MatMul                   | Layer 129 - op type MatMul, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.10/m/m.0/attn/pe/conv/Conv             | Layer 127 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.10/m/m.0/attn/Mul                      | Layer 130 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Softmax   | /model.10/m/m.0/attn/Softmax                  | Layer 131 - op type Softmax, Unknown input dimension, not supported by TIDL   |
+| Transpose | /model.10/m/m.0/attn/Transpose_1              | Layer 132 - op type Transpose, Unknown input dimension, not supported by TIDL |
+| MatMul    | /model.10/m/m.0/attn/MatMul_1                 | Layer 133 - op type MatMul, Unknown input dimension, not supported by TIDL    |
+| Reshape   | /model.10/m/m.0/attn/Reshape_1                | Layer 134 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Add       | /model.10/m/m.0/attn/Add                      | Layer 135 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.10/m/m.0/attn/proj/conv/Conv           | Layer 136 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Add       | /model.10/m/m.0/Add                           | Layer 137 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.10/m/m.0/ffn/ffn.0/conv/Conv           | Layer 138 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.10/m/m.0/ffn/ffn.0/act/Sigmoid         | Layer 139 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.10/m/m.0/ffn/ffn.0/act/Mul             | Layer 140 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.10/m/m.0/ffn/ffn.1/conv/Conv           | Layer 141 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Add       | /model.10/m/m.0/Add_1                         | Layer 142 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.10/Concat                              | Layer 143 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.10/cv2/conv/Conv                       | Layer 144 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.10/cv2/act/Sigmoid                     | Layer 145 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.10/cv2/act/Mul                         | Layer 146 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Resize    | /model.11/Resize                              | Layer 147 - op type Resize, Unknown input dimension, not supported by TIDL    |
+| Concat    | /model.12/Concat                              | Layer 148 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.13/cv1/conv/Conv                       | Layer 149 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.13/cv1/act/Sigmoid                     | Layer 150 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.13/cv1/act/Mul                         | Layer 151 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Split     | /model.13/Split                               | Layer 152 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.13/m.0/cv1/conv/Conv                   | Layer 153 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.13/m.0/cv1/act/Sigmoid                 | Layer 154 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.13/m.0/cv1/act/Mul                     | Layer 155 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.13/m.0/cv2/conv/Conv                   | Layer 156 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.13/m.0/cv2/act/Sigmoid                 | Layer 157 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.13/m.0/cv2/act/Mul                     | Layer 158 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Add       | /model.13/m.0/Add                             | Layer 159 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.13/Concat                              | Layer 160 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.13/cv2/conv/Conv                       | Layer 161 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.13/cv2/act/Sigmoid                     | Layer 162 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.13/cv2/act/Mul                         | Layer 163 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Resize    | /model.14/Resize                              | Layer 164 - op type Resize, Unknown input dimension, not supported by TIDL    |
+| Concat    | /model.15/Concat                              | Layer 165 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.16/cv1/conv/Conv                       | Layer 166 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.16/cv1/act/Sigmoid                     | Layer 167 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.16/cv1/act/Mul                         | Layer 168 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Split     | /model.16/Split                               | Layer 169 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Conv      | /model.16/m.0/cv1/conv/Conv                   | Layer 170 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.16/m.0/cv1/act/Sigmoid                 | Layer 171 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.16/m.0/cv1/act/Mul                     | Layer 172 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.16/m.0/cv2/conv/Conv                   | Layer 173 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.16/m.0/cv2/act/Sigmoid                 | Layer 174 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.16/m.0/cv2/act/Mul                     | Layer 175 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Add       | /model.16/m.0/Add                             | Layer 176 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.16/Concat                              | Layer 177 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.16/cv2/conv/Conv                       | Layer 178 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.16/cv2/act/Sigmoid                     | Layer 179 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.16/cv2/act/Mul                         | Layer 180 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.17/conv/Conv                           | Layer 181 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv3.0/cv3.0.0/cv3.0.0.0/conv/Conv   | Layer 280 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.0/cv2.0.0/conv/Conv             | Layer 293 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.17/act/Sigmoid                         | Layer 182 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Sigmoid | Layer 281 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.0/cv2.0.0/act/Sigmoid           | Layer 294 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.17/act/Mul                             | Layer 183 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv3.0/cv3.0.0/cv3.0.0.0/act/Mul     | Layer 282 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.0/cv2.0.0/act/Mul               | Layer 295 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.18/Concat                              | Layer 184 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.23/cv3.0/cv3.0.0/cv3.0.0.1/conv/Conv   | Layer 283 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.0/cv2.0.1/conv/Conv             | Layer 296 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.19/cv1/conv/Conv                       | Layer 185 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Sigmoid | Layer 284 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.0/cv2.0.1/act/Sigmoid           | Layer 297 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.19/cv1/act/Sigmoid                     | Layer 186 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.0/cv3.0.0/cv3.0.0.1/act/Mul     | Layer 285 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.0/cv2.0.1/act/Mul               | Layer 298 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.19/cv1/act/Mul                         | Layer 187 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.0/cv3.0.1/cv3.0.1.0/conv/Conv   | Layer 286 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.0/cv2.0.2/Conv                  | Layer 299 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Split     | /model.19/Split                               | Layer 188 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Sigmoid   | /model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Sigmoid | Layer 287 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.19/m.0/cv1/conv/Conv                   | Layer 189 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.23/cv3.0/cv3.0.1/cv3.0.1.0/act/Mul     | Layer 288 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.19/m.0/cv1/act/Sigmoid                 | Layer 190 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.23/cv3.0/cv3.0.1/cv3.0.1.1/conv/Conv   | Layer 289 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.19/m.0/cv1/act/Mul                     | Layer 191 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Sigmoid | Layer 290 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.19/m.0/cv2/conv/Conv                   | Layer 192 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.23/cv3.0/cv3.0.1/cv3.0.1.1/act/Mul     | Layer 291 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.19/m.0/cv2/act/Sigmoid                 | Layer 193 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.23/cv3.0/cv3.0.2/Conv                  | Layer 292 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.19/m.0/cv2/act/Mul                     | Layer 194 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.23/Concat                              | Layer 300 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Add       | /model.19/m.0/Add                             | Layer 195 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Reshape   | /model.23/Reshape                             | Layer 301 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Concat    | /model.19/Concat                              | Layer 196 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.19/cv2/conv/Conv                       | Layer 197 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.19/cv2/act/Sigmoid                     | Layer 198 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.19/cv2/act/Mul                         | Layer 199 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.20/conv/Conv                           | Layer 200 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv3.1/cv3.1.0/cv3.1.0.0/conv/Conv   | Layer 258 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.1/cv2.1.0/conv/Conv             | Layer 271 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.20/act/Sigmoid                         | Layer 201 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Sigmoid | Layer 259 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.1/cv2.1.0/act/Sigmoid           | Layer 272 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.20/act/Mul                             | Layer 202 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv3.1/cv3.1.0/cv3.1.0.0/act/Mul     | Layer 260 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.1/cv2.1.0/act/Mul               | Layer 273 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.21/Concat                              | Layer 203 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.23/cv3.1/cv3.1.0/cv3.1.0.1/conv/Conv   | Layer 261 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.1/cv2.1.1/conv/Conv             | Layer 274 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.22/cv1/conv/Conv                       | Layer 204 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Sigmoid | Layer 262 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.1/cv2.1.1/act/Sigmoid           | Layer 275 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.22/cv1/act/Sigmoid                     | Layer 205 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.1/cv3.1.0/cv3.1.0.1/act/Mul     | Layer 263 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.1/cv2.1.1/act/Mul               | Layer 276 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.22/cv1/act/Mul                         | Layer 206 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.1/cv3.1.1/cv3.1.1.0/conv/Conv   | Layer 264 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.1/cv2.1.2/Conv                  | Layer 277 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Split     | /model.22/Split                               | Layer 207 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Sigmoid   | /model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Sigmoid | Layer 265 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.22/m.0/cv2/conv/Conv                   | Layer 208 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.22/m.0/cv1/conv/Conv                   | Layer 211 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.23/cv3.1/cv3.1.1/cv3.1.1.0/act/Mul     | Layer 266 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.22/m.0/cv2/act/Sigmoid                 | Layer 209 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.22/m.0/cv1/act/Sigmoid                 | Layer 212 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.23/cv3.1/cv3.1.1/cv3.1.1.1/conv/Conv   | Layer 267 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.22/m.0/cv2/act/Mul                     | Layer 210 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.22/m.0/cv1/act/Mul                     | Layer 213 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Sigmoid | Layer 268 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.22/m.0/m/m.0/cv1/conv/Conv             | Layer 214 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.23/cv3.1/cv3.1.1/cv3.1.1.1/act/Mul     | Layer 269 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Sigmoid   | /model.22/m.0/m/m.0/cv1/act/Sigmoid           | Layer 215 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.23/cv3.1/cv3.1.2/Conv                  | Layer 270 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Mul       | /model.22/m.0/m/m.0/cv1/act/Mul               | Layer 216 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.23/Concat_1                            | Layer 278 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.22/m.0/m/m.0/cv2/conv/Conv             | Layer 217 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Reshape   | /model.23/Reshape_1                           | Layer 279 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.22/m.0/m/m.0/cv2/act/Sigmoid           | Layer 218 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.22/m.0/m/m.0/cv2/act/Mul               | Layer 219 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Add       | /model.22/m.0/m/m.0/Add                       | Layer 220 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.22/m.0/m/m.1/cv1/conv/Conv             | Layer 221 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.22/m.0/m/m.1/cv1/act/Sigmoid           | Layer 222 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.22/m.0/m/m.1/cv1/act/Mul               | Layer 223 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.22/m.0/m/m.1/cv2/conv/Conv             | Layer 224 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.22/m.0/m/m.1/cv2/act/Sigmoid           | Layer 225 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.22/m.0/m/m.1/cv2/act/Mul               | Layer 226 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Add       | /model.22/m.0/m/m.1/Add                       | Layer 227 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.22/m.0/Concat                          | Layer 228 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.22/m.0/cv3/conv/Conv                   | Layer 229 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.22/m.0/cv3/act/Sigmoid                 | Layer 230 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.22/m.0/cv3/act/Mul                     | Layer 231 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.22/Concat                              | Layer 232 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Conv      | /model.22/cv2/conv/Conv                       | Layer 233 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.22/cv2/act/Sigmoid                     | Layer 234 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.22/cv2/act/Mul                         | Layer 235 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.2/cv3.2.0/cv3.2.0.0/conv/Conv   | Layer 236 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.2/cv2.2.0/conv/Conv             | Layer 249 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Sigmoid | Layer 237 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.2/cv2.2.0/act/Sigmoid           | Layer 250 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.2/cv3.2.0/cv3.2.0.0/act/Mul     | Layer 238 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.2/cv2.2.0/act/Mul               | Layer 251 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.2/cv3.2.0/cv3.2.0.1/conv/Conv   | Layer 239 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.2/cv2.2.1/conv/Conv             | Layer 252 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Sigmoid | Layer 240 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/cv2.2/cv2.2.1/act/Sigmoid           | Layer 253 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.2/cv3.2.0/cv3.2.0.1/act/Mul     | Layer 241 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Mul       | /model.23/cv2.2/cv2.2.1/act/Mul               | Layer 254 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.2/cv3.2.1/cv3.2.1.0/conv/Conv   | Layer 242 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Conv      | /model.23/cv2.2/cv2.2.2/Conv                  | Layer 255 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Sigmoid | Layer 243 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.2/cv3.2.1/cv3.2.1.0/act/Mul     | Layer 244 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.2/cv3.2.1/cv3.2.1.1/conv/Conv   | Layer 245 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Sigmoid   | /model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Sigmoid | Layer 246 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Mul       | /model.23/cv3.2/cv3.2.1/cv3.2.1.1/act/Mul     | Layer 247 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Conv      | /model.23/cv3.2/cv3.2.2/Conv                  | Layer 248 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Concat    | /model.23/Concat/is/tools/tidl_tools/tidl_graphVisualiser_runtimes.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+_2                            | Layer 256 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Reshape   | /model.23/Reshape_2                           | Layer 257 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Concat    | /model.23/Concat_3                            | Layer 302 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Split     | /model.23/Split                               | Layer 303 - op type Split, Unknown input dimension, not supported by TIDL     |
+| Reshape   | /model.23/dfl/Reshape                         | Layer 305 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Sigmoid   | /model.23/Sigmoid                             | Layer 304 - op type Sigmoid, Unknown input dimension, not supported by TIDL   |
+| Transpose | /model.23/dfl/Transpose                       | Layer 306 - op type Transpose, Unknown input dimension, not supported by TIDL |
+| Softmax   | /model.23/dfl/Softmax                         | Layer 307 - op type Softmax, Unknown input dimension, not supported by TIDL   |
+| Conv      | /model.23/dfl/conv/Conv                       | Layer 308 - op type Conv, Unknown input dimension, not supported by TIDL      |
+| Reshape   | /model.23/dfl/Reshape_1                       | Layer 309 - op type Reshape, Unknown input dimension, not supported by TIDL   |
+| Slice     | /model.23/Slice_1                             | Layer 310 - op type Slice, Unknown input dimension, not supported by TIDL     |
+| Slice     | /model.23/Slice                               | Layer 312 - op type Slice, Unknown input dimension, not supported by TIDL     |
+| Add       | /model.23/Add_1                               | Layer 311 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Sub       | /model.23/Sub                                 | Layer 313 - op type Sub, Unknown input dimension, not supported by TIDL       |
+| Sub       | /model.23/Sub_1                               | Layer 314 - op type Sub, Unknown input dimension, not supported by TIDL       |
+| Add       | /model.23/Add_2                               | Layer 315 - op type Add, Unknown input dimension, not supported by TIDL       |
+| Div       | /model.23/Div_1                               | Layer 316 - op type Div, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.23/Concat_4                            | Layer 317 - op type Concat, Unknown input dimension, not supported by TIDL    |
+| Mul       | /model.23/Mul_2                               | Layer 318 - op type Mul, Unknown input dimension, not supported by TIDL       |
+| Concat    | /model.23/Concat_5                            | Layer 319 - op type Concat, Unknown input dimension, not supported by TIDL    |
+---------------------------------------------------------------------------------------------------------------------------------------------
+[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Runtimes GraphViz.[0m
+[35;1m============================= [Parsing Completed] =============================
+
+[0mTraceback (most recent call last):
+  File "/is/o1-aktarim/olcum/tidl_derle.py", line 94, in <module>
+    main()
+  File "/is/o1-aktarim/olcum/tidl_derle.py", line 62, in main
+    oturum = session(str(argumanlar.model), "compile", str(argumanlar.artifacts), len(goruntuler))
+  File "/is/o1-aktarim/src/vision/runtime.py", line 34, in session
+    if mode!='cpu' and ep not in s.get_providers():raise RuntimeError('TIDL provider failed')
+RuntimeError: TIDL provider failed

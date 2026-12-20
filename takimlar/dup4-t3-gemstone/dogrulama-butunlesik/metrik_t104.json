@@ -1,0 +1,252 @@
+{
+  "otomatik": {
+    "kaynak": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\takimlar\\dup4-t3-gemstone\\dogrulama-butunlesik\\senaryo_t104.json",
+    "sentetik": true,
+    "resmi_micro_f1": false,
+    "micro_f1": 0.5333,
+    "tp": 4,
+    "fp": 0,
+    "fn": 7,
+    "yanlis_alarm_senaryo": 0,
+    "kacirilan_senaryo": 3,
+    "unknown_oran": 0.125,
+    "unknown_parca": 5,
+    "parca_sayisi": 40,
+    "gecerli_plan": 2,
+    "plan_beklenen_senaryo": 2,
+    "satirlar": [
+      {
+        "senaryo": "dogru_montaj",
+        "risk": "VALID",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": "NOT_REQUIRED",
+        "plan_neden": "hedef_zaten",
+        "verify": null,
+        "verify_neden": "hedef_zaten",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "eksik_pul",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "eksik_segman",
+        "risk": "FAULTY",
+        "kodlar": [
+          "E01",
+          "E03"
+        ],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": "PLAN_FOUND",
+        "plan_neden": "plan",
+        "verify": null,
+        "verify_neden": "kanit_bekleniyor",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "yanlis_sira",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "erken_kapatma",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03",
+          "E04"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 2
+      },
+      {
+        "senaryo": "basarili_duzeltme",
+        "risk": "VALID",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": "NOT_REQUIRED",
+        "plan_neden": "hedef_zaten",
+        "verify": "UNVERIFIED",
+        "verify_neden": "bagimlilik_sirasi",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "basarisiz_duzeltme",
+        "risk": "FAULTY",
+        "kodlar": [
+          "E01",
+          "E03"
+        ],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": "PLAN_FOUND",
+        "plan_neden": "plan",
+        "verify": "UNVERIFIED",
+        "verify_neden": "bagimlilik_sirasi",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "yetersiz_kanit",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      }
+    ]
+  },
+  "taban_unknown": {
+    "kaynak": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\takimlar\\dup4-t3-gemstone\\dogrulama-butunlesik\\senaryo_t104_taban.json",
+    "sentetik": true,
+    "resmi_micro_f1": false,
+    "micro_f1": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 11,
+    "yanlis_alarm_senaryo": 0,
+    "kacirilan_senaryo": 5,
+    "unknown_oran": 0.175,
+    "unknown_parca": 7,
+    "parca_sayisi": 40,
+    "gecerli_plan": 0,
+    "plan_beklenen_senaryo": 2,
+    "satirlar": [
+      {
+        "senaryo": "dogru_montaj",
+        "risk": "VALID",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": "NOT_REQUIRED",
+        "plan_neden": "hedef_zaten",
+        "verify": null,
+        "verify_neden": "hedef_zaten",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "eksik_pul",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "eksik_segman",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "yanlis_sira",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "erken_kapatma",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03",
+          "E04"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 2
+      },
+      {
+        "senaryo": "basarili_duzeltme",
+        "risk": "VALID",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": "NOT_REQUIRED",
+        "plan_neden": "hedef_zaten",
+        "verify": null,
+        "verify_neden": "hedef_zaten",
+        "unknown_parca": 0
+      },
+      {
+        "senaryo": "basarisiz_duzeltme",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [
+          "E01",
+          "E03"
+        ],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      },
+      {
+        "senaryo": "yetersiz_kanit",
+        "risk": "UNVERIFIED",
+        "kodlar": [],
+        "beklenen": [],
+        "plan": null,
+        "plan_neden": "belirsiz",
+        "verify": null,
+        "verify_neden": "belirsiz",
+        "unknown_parca": 1
+      }
+    ]
+  }
+}

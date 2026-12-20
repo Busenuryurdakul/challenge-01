@@ -1,0 +1,350 @@
+{
+  "fiziksel_veri": false,
+  "sentetik": true,
+  "resmi_micro_f1": false,
+  "etiket_motora_girmedi": true,
+  "occupancy_motora_girmedi": true,
+  "yuva_kaniti": "YOLO kacirmasi bos yuva sayilmaz",
+  "oturum": 30,
+  "kare": 120,
+  "modeller": {
+    "v19": {
+      "onnx": {
+        "bayt": 10441808,
+        "sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+        "girdi": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "cikti": [
+          1,
+          9,
+          2100
+        ],
+        "uyumlu": true
+      },
+      "tespit": {
+        "precision": 0.021739130434782608,
+        "recall": 0.005660377358490566,
+        "f1": 0.008982035928143712,
+        "tp": 3,
+        "fp": 135,
+        "fn": 527,
+        "sinif": {
+          "shaft": {
+            "tp": 2,
+            "fp": 54,
+            "fn": 118,
+            "precision": 0.03571428571428571,
+            "recall": 0.016666666666666666,
+            "f1": 0.022727272727272728
+          },
+          "bearing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 120,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "washer": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 80,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "circlip": {
+            "tp": 1,
+            "fp": 81,
+            "fn": 99,
+            "precision": 0.012195121951219513,
+            "recall": 0.01,
+            "f1": 0.010989010989010992
+          },
+          "cover": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 110,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "eksik_pul": {
+          "dogru": 40,
+          "toplam": 40
+        },
+        "eksik_segman": {
+          "dogru": 10,
+          "toplam": 20
+        },
+        "dogru_montaj_yanlis_alarm": {
+          "yanlis": 20,
+          "toplam": 20
+        }
+      },
+      "uretim_zinciri": {
+        "unknown_oran": 1.0,
+        "unverified_oran": 1.0,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 150.6219041665645,
+        "cpu_zincir_p95_ms": 290.1727000007668,
+        "kare": 120
+      },
+      "temsil_varsayilan_gorunurluk": {
+        "unknown_oran": 1.0,
+        "unverified_oran": 1.0,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 89.97641583334068,
+        "cpu_zincir_p95_ms": 101.79409999909694,
+        "kare": 120
+      },
+      "temsil_visible_test": {
+        "unknown_oran": 0.87,
+        "unverified_oran": 1.0,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 87.02592999993612,
+        "cpu_zincir_p95_ms": 107.21439999906579,
+        "kare": 120
+      },
+      "e04_close": {
+        "nokta": 10,
+        "e04": 0,
+        "oran": 0.0
+      }
+    },
+    "v20": {
+      "onnx": {
+        "bayt": 10420402,
+        "sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+        "girdi": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "cikti": [
+          1,
+          9,
+          2100
+        ],
+        "uyumlu": true
+      },
+      "tespit": {
+        "precision": 0.9752380952380952,
+        "recall": 0.9660377358490566,
+        "f1": 0.9706161137440759,
+        "tp": 512,
+        "fp": 13,
+        "fn": 18,
+        "sinif": {
+          "shaft": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "bearing": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "washer": {
+            "tp": 80,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.975609756097561,
+            "recall": 1.0,
+            "f1": 0.9876543209876543
+          },
+          "circlip": {
+            "tp": 94,
+            "fp": 0,
+            "fn": 6,
+            "precision": 1.0,
+            "recall": 0.94,
+            "f1": 0.9690721649484536
+          },
+          "cover": {
+            "tp": 98,
+            "fp": 11,
+            "fn": 12,
+            "precision": 0.8990825688073395,
+            "recall": 0.8909090909090909,
+            "f1": 0.8949771689497716
+          }
+        },
+        "eksik_pul": {
+          "dogru": 38,
+          "toplam": 40
+        },
+        "eksik_segman": {
+          "dogru": 20,
+          "toplam": 20
+        },
+        "dogru_montaj_yanlis_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        }
+      },
+      "uretim_zinciri": {
+        "unknown_oran": 1.0,
+        "unverified_oran": 1.0,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 147.03594416673695,
+        "cpu_zincir_p95_ms": 295.68119999930786,
+        "kare": 120
+      },
+      "temsil_varsayilan_gorunurluk": {
+        "unknown_oran": 1.0,
+        "unverified_oran": 1.0,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 218.94947666676975,
+        "cpu_zincir_p95_ms": 314.99929999881715,
+        "kare": 120
+      },
+      "temsil_visible_test": {
+        "unknown_oran": 0.125,
+        "unverified_oran": 0.45,
+        "micro": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 140,
+          "micro_f1": 0.0,
+          "nokta": 120
+        },
+        "plan": {
+          "gerek": 50,
+          "plan_found": 0,
+          "oran": 0.0
+        },
+        "verify": {
+          "gerek": 0,
+          "success": 0,
+          "oran": 0.0
+        },
+        "dogru_montaj_karar_alarm": {
+          "yanlis": 0,
+          "toplam": 20
+        },
+        "cpu_zincir_ortalama_ms": 88.88468499994815,
+        "cpu_zincir_p95_ms": 96.19850000126462,
+        "kare": 120
+      },
+      "e04_close": {
+        "nokta": 10,
+        "e04": 0,
+        "oran": 0.0
+      }
+    }
+  }
+}

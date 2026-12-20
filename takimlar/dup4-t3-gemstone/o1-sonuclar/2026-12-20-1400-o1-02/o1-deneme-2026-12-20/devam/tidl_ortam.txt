@@ -1,0 +1,22 @@
+hostname=o1-02
+date=2026-12-20T14:18:39+03:00
+--- unshare ---
+unshare_n_fail
+unshare_user_net_ok
+sudo_unshare_n_ok
+--- firmware ---
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name               Version              Architecture Description
++++-==================-====================-============-==============================================================================
+ii  arm-tidl-j722s     11.0.0-2~ubuntu22.04 arm64        TI TIDL runtime libraries for J722S — shared libraries and headers.
+ii  t3-edgeai-firmware 11.0.1               arm64        Edge AI remote core firmware for J722S based T3 Gemstone boards
+ii  t3-gem-o1-edgeai   11.0-3~ubuntu22.04   arm64        T3 EdgeAI development package with necessary libraries, header files and tools
+ii  t3-onnxruntime     1.15.0-3~ubuntu22.04 arm64        ONNX Runtime development headers and shared library for ARM64 architecture.
+--- tidl import bins ---
+TIDL_TOOLS_PATH=
+EDGEAI_SDK_VERSION=11_00_00
+SOC=j722s
+tidl_tools_yok
+tidl_model_import_yok

@@ -1,0 +1,5 @@
+path: C:/Users/MOSTER/Documents/GitHub/challenge-01-vision-final/takimlar/dup4-t3-gemstone/gelistirme/v20/ornek110
+train: images/train
+val: images/test
+nc: 5
+names: [shaft, bearing, washer, circlip, cover]

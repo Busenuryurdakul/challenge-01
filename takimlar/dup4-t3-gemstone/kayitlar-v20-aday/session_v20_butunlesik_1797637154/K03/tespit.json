@@ -1,0 +1,84 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797637154",
+      "frame_id": "3",
+      "timestamp_ms": 3000,
+      "part_id": "S1",
+      "bbox": [
+        61,
+        256,
+        582,
+        397
+      ],
+      "confidence": 0.9656442403793335,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797637154-3-S1",
+      "event_type": "REMOVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797637154",
+      "frame_id": "3",
+      "timestamp_ms": 3000,
+      "part_id": "B1",
+      "bbox": [
+        251,
+        249,
+        343,
+        388
+      ],
+      "confidence": 0.9626048803329468,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797637154-3-B1",
+      "event_type": "REMOVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797637154",
+      "frame_id": "3",
+      "timestamp_ms": 3000,
+      "part_id": "W1",
+      "bbox": [
+        306,
+        268,
+        368,
+        377
+      ],
+      "confidence": 0.941862940788269,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797637154-3-W1",
+      "event_type": "REMOVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797637154",
+      "frame_id": "3",
+      "timestamp_ms": 3000,
+      "part_id": "C1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797637154-3-C1",
+      "event_type": "REMOVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797637154",
+      "frame_id": "3",
+      "timestamp_ms": 3000,
+      "part_id": "K1",
+      "bbox": [
+        428,
+        43,
+        640,
+        235
+      ],
+      "confidence": 0.9700264930725098,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797637154-3-K1",
+      "event_type": "REMOVE"
+    }
+  ]
+}

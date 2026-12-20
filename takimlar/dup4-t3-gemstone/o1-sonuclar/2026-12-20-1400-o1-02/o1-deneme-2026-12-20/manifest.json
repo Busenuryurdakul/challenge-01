@@ -1,0 +1,1360 @@
+{
+  "dosya_sayisi": 271,
+  "dosyalar": [
+    {
+      "yol": "aktarim/cpu/cpu.csv",
+      "bayt": 288,
+      "sha256": "43cf3c6d601a034d367521980eff3a441968bf36fbce1af8733bd3ebaa747584"
+    },
+    {
+      "yol": "aktarim/cpu/cpu.json",
+      "bayt": 775,
+      "sha256": "3dbd4fcb75fd8f69e7ae9bea1ac32b85d167fb63613de611069660f7a97b9483"
+    },
+    {
+      "yol": "aktarim/cpu/cpu_kareler.csv",
+      "bayt": 1326,
+      "sha256": "047146b1287d1df9cddc5a82b0c35c67414a6fff2ba79d56fc13e43eb2360a50"
+    },
+    {
+      "yol": "aktarim/tam_301/kart_301.csv",
+      "bayt": 260,
+      "sha256": "ffc7856124a4cdc92f2b4df53e9103c1b559a014758deb95e7e7eb77e88377c6"
+    },
+    {
+      "yol": "aktarim/tam_301/kart_301.json",
+      "bayt": 1511,
+      "sha256": "0d381b3cc31b2ae5b7c2f9e4da25106454896257b1f0aad2fce5c1c92ccc1de7"
+    },
+    {
+      "yol": "aktarim/tam_301/kart_301_hatali.json",
+      "bayt": 3627,
+      "sha256": "4ebbf2abbb7c2cd6254f607e0c03ef62497f091c5446fad531c2129a3ae1f6ac"
+    },
+    {
+      "yol": "aktarim/tam_301/kart_301_sinif.csv",
+      "bayt": 251,
+      "sha256": "741c6d2c3d7ae475104bd96a7399169c75766c1b98b8e6711885f25894f756c4"
+    },
+    {
+      "yol": "aktarim/tam_301/kart_301_tahminler.json",
+      "bayt": 169296,
+      "sha256": "82fb62fc445eb0f71419fbcfe7359554862405da7808c8aa9ef0b336ef8bbb33"
+    },
+    {
+      "yol": "aktarim/tidl/tidl_derleme.json",
+      "bayt": 414,
+      "sha256": "6847d2cb429c7fd750d38d761a10cd75b15e9232135eb44b01de14846a552c6a"
+    },
+    {
+      "yol": "calisma.out",
+      "bayt": 7670,
+      "sha256": "92e12de3d318012b4b322c3782299f7df422ceecce452ca001628285ef8a1e4d"
+    },
+    {
+      "yol": "cikti-o1/sonuc.durum.json",
+      "bayt": 78,
+      "sha256": "3f5d85a7503e6bc05d0df1ab44e0b7db49e77f98f72ca6b35e3534c710630311"
+    },
+    {
+      "yol": "devam/cevrimdisi.json",
+      "bayt": 227,
+      "sha256": "97dd5c142a9edb0b7146fc975318bc74ba5918699d87e2e49ace8c186fad1507"
+    },
+    {
+      "yol": "devam/cevrimdisi_host.json",
+      "bayt": 41,
+      "sha256": "113b91fe33c2933ac8692a42acea9b0a32a02a027413b4f14205018975633e72"
+    },
+    {
+      "yol": "devam/cevrimdisi_host_sonra.json",
+      "bayt": 47,
+      "sha256": "a22f99d01fa363e93b47ebbb97fd7d3a97b4f918ecaf8b88737d56587b2f48e8"
+    },
+    {
+      "yol": "devam/degerlendirme/sonuc.durum.json",
+      "bayt": 78,
+      "sha256": "3f5d85a7503e6bc05d0df1ab44e0b7db49e77f98f72ca6b35e3534c710630311"
+    },
+    {
+      "yol": "devam/degerlendirme.json",
+      "bayt": 138,
+      "sha256": "75c150531bd393d598bbf2706aadebce0d4a07cad67bcca612aa1e2c8f12d0fb"
+    },
+    {
+      "yol": "devam/e01_e04_bagimsiz.json",
+      "bayt": 357,
+      "sha256": "27ab8909d6b8d9285475205bce6ac5cc3e1147cdbe8b3a6af72af065cce9d243"
+    },
+    {
+      "yol": "devam/karar_arastirma.json",
+      "bayt": 3206,
+      "sha256": "eec23523850ae85752137c7e3245b22684cb841cbe4d8cca926e9b60a644f841"
+    },
+    {
+      "yol": "devam/ozet.json",
+      "bayt": 21061,
+      "sha256": "0070cf68c8a5a5b78215ac20ae7ef7016b1bb81f65eca97ceb130616867c75d9"
+    },
+    {
+      "yol": "devam/tidl_ortam.txt",
+      "bayt": 1151,
+      "sha256": "329dd157f63fc5fcf2e8f2666b6d441d86bd11b450c6aa49cb36de4bae65dbf9"
+    },
+    {
+      "yol": "devam/v19_sha256_son.txt",
+      "bayt": 113,
+      "sha256": "2aabf5ea0aa9f966471ad4e8505368177887c466b5a9db796bcbc18c67ce974a"
+    },
+    {
+      "yol": "devam/v19_zincir.json",
+      "bayt": 6266,
+      "sha256": "6fc0fe1e59b0b159727b853d0b93b245d542246c4f250b1b0735a356288023d8"
+    },
+    {
+      "yol": "devam/v21_cpu/cpu.csv",
+      "bayt": 290,
+      "sha256": "534057a713486d50c83da551ced4e4a0efc6f94dec3c6c3018efcd52946d45ea"
+    },
+    {
+      "yol": "devam/v21_cpu/cpu.json",
+      "bayt": 775,
+      "sha256": "a57e83a3f9d474c27ff360402df93adc957839e594be4cc4553684eb61ad4b91"
+    },
+    {
+      "yol": "devam/v21_cpu/cpu_kareler.csv",
+      "bayt": 1328,
+      "sha256": "582af5d0b287e56ca75bd44ef60f7ac7d3f5bc17b3f30342b7a28fa00558332d"
+    },
+    {
+      "yol": "devam/v21_kimlik.json",
+      "bayt": 1255,
+      "sha256": "f590a6fe1f95cb75050d8d8747ac1fc9a34afd2db4124c09ea71f55080528065"
+    },
+    {
+      "yol": "devam/v21_zincir.json",
+      "bayt": 6264,
+      "sha256": "7710a521deeac6bca10db9aca607f58b74bc43508787f41f1ae5eacc56de1db5"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/dama.json",
+      "bayt": 329,
+      "sha256": "7ff618bcdc77be2e40fee47dd2862d63f9a1fdf7a6cff01569426aa203525f79"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/decision.json",
+      "bayt": 1527,
+      "sha256": "3508ae9dc34f169c4f9ba556e92c593c4cfda51edcc0bb865eda400482b973d8"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/observation.json",
+      "bayt": 1839,
+      "sha256": "9cd5f4ebf681911578825d9fe513152b435192844d83f987d9410985d2dc4273"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/recovery_durum.json",
+      "bayt": 407,
+      "sha256": "802f2f9d956eab350cea5c44a6b90e0c1796a93363087bbbe02d745d4c437b50"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S1/verification_durum.json",
+      "bayt": 94,
+      "sha256": "5bb02fa26038fa1666beec22b34a2ab0e5332fb1be8f0fd8b40116fce23ba6cf"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/dama.json",
+      "bayt": 329,
+      "sha256": "cc0c50f256e8dc40b8701a81036a3a2f4afdc37f0dd13cfa24338f12a8094e40"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/decision.json",
+      "bayt": 2196,
+      "sha256": "1cfa59ba82fa9fe90a79a04f7bbd14d41db520b74efa4daf8da39f4a98418265"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/observation.json",
+      "bayt": 1788,
+      "sha256": "da9f5badef9a8bb909fb14dcc3599dcc365176724880cbc798a1bdd72d5a8ef2"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/recovery_durum.json",
+      "bayt": 411,
+      "sha256": "8b810f290dbe3159910cbceae481e4007d3ca35c8a69dad6a596a023134a706e"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S2/verification_durum.json",
+      "bayt": 96,
+      "sha256": "9ba64a679ef1338956df11e7043418ebb296fa77aae93d5fca2d41f89f674ac0"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/dama.json",
+      "bayt": 329,
+      "sha256": "1d6a78013b09e052443ad98254a5cf60f6af28609f8796b92bbf615d2021253c"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/decision.json",
+      "bayt": 1807,
+      "sha256": "c93fea4c4c8ff67460d32a7de44cc4ae5cf1445a74c9b2cdc17e0a91ec032740"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/observation.json",
+      "bayt": 1839,
+      "sha256": "97af39301abba7662aeda4758b8c8683c3c5520b554c5c60776a0cf45510076a"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/recovery_durum.json",
+      "bayt": 683,
+      "sha256": "6da04b8022f64b05d9d480754521dcc7f0f1d01a7dbce9f6b4abc0e033353415"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S3/verification_durum.json",
+      "bayt": 99,
+      "sha256": "c50e2db2ece94be8148300c329a98a91d39c80d1d8e4030ad789052fdc043d09"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/dama.json",
+      "bayt": 329,
+      "sha256": "08bb7020af6adf26bb6b6fd6687f2c7bb6f722fcd07bbd1142eddcd8406cd737"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/decision.json",
+      "bayt": 2197,
+      "sha256": "9cd9c0071a50d6de69149a00012f912dfa5775d57df341272b09ba27040ec1c4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/observation.json",
+      "bayt": 1789,
+      "sha256": "4f2fb2d9c0b28799355623dde063b87b60b5b9d6967a6af074041d89b1a6729e"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/recovery_durum.json",
+      "bayt": 411,
+      "sha256": "5efe8b15fa617ebe0460b19f0d7c3b246f1674cd5a0c6d0163958b7357fad793"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S4/verification_durum.json",
+      "bayt": 96,
+      "sha256": "9ba64a679ef1338956df11e7043418ebb296fa77aae93d5fca2d41f89f674ac0"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/dama.json",
+      "bayt": 245,
+      "sha256": "7275bde0c2998a18112b3650cf4732c22e6df583cea3a72151befe065f67cc06"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/decision.json",
+      "bayt": 2510,
+      "sha256": "848d93c44b3af0695e5574e86411c92a890f72fc9b1b4e94687f32eec45580cd"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/observation.json",
+      "bayt": 1786,
+      "sha256": "22be8ba719e99b3a9a1a5be11163585dbfafd840a30f066a0601123acb1be081"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/recovery_durum.json",
+      "bayt": 411,
+      "sha256": "d13ca34b7c27f6bdace887f2a07eec23347c0a8c5742d543ecdf51469497137f"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S5/verification_durum.json",
+      "bayt": 96,
+      "sha256": "9ba64a679ef1338956df11e7043418ebb296fa77aae93d5fca2d41f89f674ac0"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/dama.json",
+      "bayt": 329,
+      "sha256": "d6f01736b33ed5e85ae3c2656ab4304084f5b5022cbde51bdc6f6dc91a131032"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/decision.json",
+      "bayt": 1536,
+      "sha256": "a7b184a53626e56950404eb37784a1619c18d77a5f708add4685ae556b9537f9"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/observation.json",
+      "bayt": 1789,
+      "sha256": "c0a0dc56083c4eea243adfacb16a61b36fb23b6a614bf25a08d02d5eb2daa0d0"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/yazilim_senaryo/session_temsil_yazilim/S6/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/yazilim_senaryolari.json",
+      "bayt": 1557,
+      "sha256": "c349f7184666ee9992faf31d448972c6cde0f797f8e4185a92480f87960e140a"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/dama.json",
+      "bayt": 328,
+      "sha256": "d0c7246a1c0de52f38f3ac98697268d639aeb96fdce619853accc5e253f90bcd"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/decision.json",
+      "bayt": 1616,
+      "sha256": "f81502865fc65035db76c5220b2eb061df011a149db5d5abf04a39a6d49ccf36"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/observation.json",
+      "bayt": 1952,
+      "sha256": "3ab719bcedc38cd894bd1674825f3b427672704590f667f8c5cf5c73dbf00a85"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/tespit.json",
+      "bayt": 1856,
+      "sha256": "00389e58eac9e2da3a3e34aff8772f1eb2929fb177b7dc61cd677275e5f82d5d"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K01/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/dama.json",
+      "bayt": 328,
+      "sha256": "5a36bb48a125f94033f578f571151876225feb3dd446cd52fe75851921123fb4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/decision.json",
+      "bayt": 1616,
+      "sha256": "5276607540262b60893b5fff6a94466e5bd6c581d78c85530cef8c42a1e95cc0"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/observation.json",
+      "bayt": 1748,
+      "sha256": "fce3e9c2f31e9c5cae4f7191ac1fb5817f61fef83aa5a1ddc4d70f66d3a0029c"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/tespit.json",
+      "bayt": 1646,
+      "sha256": "edda8360ba9bb3ceace5e75292cc1c3afa98a6c1ba89998a7dbd1f3b4b9b7d0a"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K02/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/dama.json",
+      "bayt": 328,
+      "sha256": "a58aac4aac8896ba7b91b092f46c3968c5a4985579495e0b148f711d86af010a"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/decision.json",
+      "bayt": 1616,
+      "sha256": "fd7d86514e054c9360b37b1e1d61c515a2b1e34f38aa4ac6ebfb612e8308ad95"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/observation.json",
+      "bayt": 1687,
+      "sha256": "a41c1cbab7b14a51776410efb496ad2054bbddfc75c6d2a845a145fed8619df7"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/tespit.json",
+      "bayt": 1578,
+      "sha256": "b7b2c65fae4d801b43263778425965c8d01486634388184427012a9c36b389f1"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K03/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/dama.json",
+      "bayt": 328,
+      "sha256": "d89fbf04a6a95cac9305a8335345ce198279e1b4ebd609907cbec68b29800bce"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/decision.json",
+      "bayt": 1616,
+      "sha256": "0dd7430b313ddf003fb2ecf7c6a27de7a4e83d79c7412bee17d46580fa240b8b"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/observation.json",
+      "bayt": 1830,
+      "sha256": "257e968b4d32770c5fb1b2af39df40f12b9265007a3460760d311c2520b286d3"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/tespit.json",
+      "bayt": 1719,
+      "sha256": "991f268e52872c50b1b1d219f3119a5cf4e90bfb82d13f9fcc4af698aad9ebe8"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K04/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/dama.json",
+      "bayt": 328,
+      "sha256": "974b0db7f109c4a018be7c01758e955a92f32cbac3ad891f25d23d74aded32a3"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/decision.json",
+      "bayt": 1616,
+      "sha256": "f73f18414c592f3beb39bc721f13c6188cb0fb108b43ce3c1e077788022ef3dc"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/observation.json",
+      "bayt": 1959,
+      "sha256": "a1e368642aab3101903cd3c32317a50ad62969505e83e579787ca97452b6857d"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/tespit.json",
+      "bayt": 1863,
+      "sha256": "ad60ef236721e1050e3089a70f066fd8deff1315c600bdaa2d8866672302465a"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K05/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/dama.json",
+      "bayt": 328,
+      "sha256": "1e19f414024c412bdbed6b13edaa1cf4a88152a3b653c15b06a9375395baba72"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/decision.json",
+      "bayt": 1616,
+      "sha256": "ca6d8cc0a06cd93f30fc140a0f41fcb1b450a98db5d0270ea8d24fc6227ad8ff"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/observation.json",
+      "bayt": 2020,
+      "sha256": "0ee482ee3477bfa4604a23f8ceedf082e041d5bd110cb43fd49c42c5b4cbdbda"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/tespit.json",
+      "bayt": 1927,
+      "sha256": "478b9f941ed258e350fe139cbd908646083f74c705150edc13da12583b8728dc"
+    },
+    {
+      "yol": "devam/zincir/v19/temsil/session_v19_kayitli/K06/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/dama.json",
+      "bayt": 328,
+      "sha256": "d0c7246a1c0de52f38f3ac98697268d639aeb96fdce619853accc5e253f90bcd"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/decision.json",
+      "bayt": 1616,
+      "sha256": "f81502865fc65035db76c5220b2eb061df011a149db5d5abf04a39a6d49ccf36"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/observation.json",
+      "bayt": 1952,
+      "sha256": "3ab719bcedc38cd894bd1674825f3b427672704590f667f8c5cf5c73dbf00a85"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/tespit.json",
+      "bayt": 1856,
+      "sha256": "00389e58eac9e2da3a3e34aff8772f1eb2929fb177b7dc61cd677275e5f82d5d"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K01/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/dama.json",
+      "bayt": 328,
+      "sha256": "5a36bb48a125f94033f578f571151876225feb3dd446cd52fe75851921123fb4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/decision.json",
+      "bayt": 1616,
+      "sha256": "5276607540262b60893b5fff6a94466e5bd6c581d78c85530cef8c42a1e95cc0"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/observation.json",
+      "bayt": 1748,
+      "sha256": "fce3e9c2f31e9c5cae4f7191ac1fb5817f61fef83aa5a1ddc4d70f66d3a0029c"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/tespit.json",
+      "bayt": 1646,
+      "sha256": "edda8360ba9bb3ceace5e75292cc1c3afa98a6c1ba89998a7dbd1f3b4b9b7d0a"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K02/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/dama.json",
+      "bayt": 328,
+      "sha256": "a58aac4aac8896ba7b91b092f46c3968c5a4985579495e0b148f711d86af010a"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/decision.json",
+      "bayt": 1616,
+      "sha256": "fd7d86514e054c9360b37b1e1d61c515a2b1e34f38aa4ac6ebfb612e8308ad95"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/observation.json",
+      "bayt": 1687,
+      "sha256": "a41c1cbab7b14a51776410efb496ad2054bbddfc75c6d2a845a145fed8619df7"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/tespit.json",
+      "bayt": 1578,
+      "sha256": "b7b2c65fae4d801b43263778425965c8d01486634388184427012a9c36b389f1"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K03/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/dama.json",
+      "bayt": 328,
+      "sha256": "d89fbf04a6a95cac9305a8335345ce198279e1b4ebd609907cbec68b29800bce"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/decision.json",
+      "bayt": 1616,
+      "sha256": "0dd7430b313ddf003fb2ecf7c6a27de7a4e83d79c7412bee17d46580fa240b8b"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/observation.json",
+      "bayt": 1830,
+      "sha256": "257e968b4d32770c5fb1b2af39df40f12b9265007a3460760d311c2520b286d3"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/tespit.json",
+      "bayt": 1719,
+      "sha256": "991f268e52872c50b1b1d219f3119a5cf4e90bfb82d13f9fcc4af698aad9ebe8"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K04/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/dama.json",
+      "bayt": 328,
+      "sha256": "974b0db7f109c4a018be7c01758e955a92f32cbac3ad891f25d23d74aded32a3"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/decision.json",
+      "bayt": 1616,
+      "sha256": "f73f18414c592f3beb39bc721f13c6188cb0fb108b43ce3c1e077788022ef3dc"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/observation.json",
+      "bayt": 1959,
+      "sha256": "a1e368642aab3101903cd3c32317a50ad62969505e83e579787ca97452b6857d"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/tespit.json",
+      "bayt": 1863,
+      "sha256": "ad60ef236721e1050e3089a70f066fd8deff1315c600bdaa2d8866672302465a"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K05/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/dama.json",
+      "bayt": 328,
+      "sha256": "1e19f414024c412bdbed6b13edaa1cf4a88152a3b653c15b06a9375395baba72"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/decision.json",
+      "bayt": 1616,
+      "sha256": "ca6d8cc0a06cd93f30fc140a0f41fcb1b450a98db5d0270ea8d24fc6227ad8ff"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/observation.json",
+      "bayt": 2020,
+      "sha256": "0ee482ee3477bfa4604a23f8ceedf082e041d5bd110cb43fd49c42c5b4cbdbda"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/tespit.json",
+      "bayt": 1927,
+      "sha256": "478b9f941ed258e350fe139cbd908646083f74c705150edc13da12583b8728dc"
+    },
+    {
+      "yol": "devam/zincir/v19/uretim/session_v19_kayitli/K06/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/dama.json",
+      "bayt": 328,
+      "sha256": "d81b97efa752a2aa10ed5bdeb185814cf0011f1c9b95956eeb9d78282ed3448d"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/decision.json",
+      "bayt": 1616,
+      "sha256": "c6cab73b573207c782c615d74f1168af9de4c3a9d1c03c0fdd9b462e15c91a43"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/observation.json",
+      "bayt": 1750,
+      "sha256": "7bbac5ba8b59776b9a88bfd523edf1c4c604761d5ca051f48627110ed9ab8ccb"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/tespit.json",
+      "bayt": 1647,
+      "sha256": "68bc3a25e0d02f41faf52af75eb0a98f7c043ca1cbea9400865bb6a2e1e4c8fa"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K01/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/dama.json",
+      "bayt": 328,
+      "sha256": "02f2d9dcd12ad57b37a41b4ea47f89a76bf41302c993072b8207e25b1617823a"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/decision.json",
+      "bayt": 1616,
+      "sha256": "c5b5410c4563b41a5edc6abdc1d6d4d43dfb5c62461375a02e0d633ac2d0d6dd"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/observation.json",
+      "bayt": 1681,
+      "sha256": "a0f54e925c5285c6579fc7d8055297f616fb12b3d149293b655086f60988e521"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/tespit.json",
+      "bayt": 1578,
+      "sha256": "5fe37b9afc66b4cae1fc56a8768d6d22aa993a3a46fd3ed7926faebe072be4ed"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K02/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/dama.json",
+      "bayt": 328,
+      "sha256": "09fd8be67f8f1ded4953dcb27073eb6ca91a1b5bec6d1456605597d138c6b442"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/decision.json",
+      "bayt": 1616,
+      "sha256": "2b31b00d60af7d36f573f3b6774e05314fd191879b717879a5b351bfefe06ed6"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/observation.json",
+      "bayt": 1755,
+      "sha256": "236e30bb6ebed0e5de1d2de8fd289cb46f0da4a9a373f598541001f55a310a9b"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/tespit.json",
+      "bayt": 1647,
+      "sha256": "ab136bdc14736f627fc9485fba06c04b38a804523559fa8f7a13e4f7a3e38941"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K03/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/dama.json",
+      "bayt": 328,
+      "sha256": "b8c6ee1e18f8240d45e331abeeca6722981a2409e600926672d5d4352f15e425"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/decision.json",
+      "bayt": 1616,
+      "sha256": "c7b84868b8c483edaba22a60069449f5d58c0995e77dde8c43a3f28fa12be654"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/observation.json",
+      "bayt": 1829,
+      "sha256": "1c88a9c6e3a89e413b09e09b3fc5089755089f47cef246e1e810dbae1feb71bc"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/tespit.json",
+      "bayt": 1718,
+      "sha256": "a91f0e0e11a3f4e22c17402852e7d4c53279c28ad9699f6767fb6aeafe2e844e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K04/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/dama.json",
+      "bayt": 328,
+      "sha256": "ff365f22d893c0051f6d4484a43c099891e3e56b560030367522b3ca0059f6d9"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/decision.json",
+      "bayt": 1616,
+      "sha256": "a71333c4d3fe802e17fc347679f9df53b5ec19ec21feb22e92739b151d2ebdd7"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/observation.json",
+      "bayt": 1889,
+      "sha256": "99b061218f488827d7f3cf76a5ce048a69d409ba12e9119371507ec730734bf9"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/tespit.json",
+      "bayt": 1791,
+      "sha256": "2ecaaf6300b6bf17d2b12ff4da88c5e32bafca8efeca7bc7f8a9f423d4e621b1"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K05/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/adg.json",
+      "bayt": 394,
+      "sha256": "43ab53f64bbfcb530aa87fd3ab7cc588bbd86edd30414860dabf40b78233f591"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/dama.json",
+      "bayt": 328,
+      "sha256": "5356a9123d4d45f213c2c3d14c3d8e780fd61488a451aaeba0906333259c2fce"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/decision.json",
+      "bayt": 1616,
+      "sha256": "b6e976fcaa1cfa603ff8588865c321f141cce21f241af240a46d8810c847f607"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/observation.json",
+      "bayt": 1886,
+      "sha256": "d6a329c2aa5ffc01987702ba1c66008c631e86fb23743c5a48709ca91b45febb"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/recovery_durum.json",
+      "bayt": 100,
+      "sha256": "8ddb96ed883cd4f1a9eacf95b6491f0b0c970e6b93690c97aa2199002cc8429e"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/tespit.json",
+      "bayt": 1789,
+      "sha256": "e49e7968908638817f30063ffdf3e91c3f0f99aceeb2674fb799e61904d3969d"
+    },
+    {
+      "yol": "devam/zincir/v21/temsil/session_v21_kayitli/K06/verification_durum.json",
+      "bayt": 91,
+      "sha256": "18f8eccbff45ffebbb997a15a099bc74f1b62342909e8b816e508a6bad2f4f70"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/dama.json",
+      "bayt": 328,
+      "sha256": "d81b97efa752a2aa10ed5bdeb185814cf0011f1c9b95956eeb9d78282ed3448d"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/decision.json",
+      "bayt": 1616,
+      "sha256": "c6cab73b573207c782c615d74f1168af9de4c3a9d1c03c0fdd9b462e15c91a43"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/observation.json",
+      "bayt": 1750,
+      "sha256": "7bbac5ba8b59776b9a88bfd523edf1c4c604761d5ca051f48627110ed9ab8ccb"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/tespit.json",
+      "bayt": 1647,
+      "sha256": "68bc3a25e0d02f41faf52af75eb0a98f7c043ca1cbea9400865bb6a2e1e4c8fa"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K01/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/dama.json",
+      "bayt": 328,
+      "sha256": "02f2d9dcd12ad57b37a41b4ea47f89a76bf41302c993072b8207e25b1617823a"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/decision.json",
+      "bayt": 1616,
+      "sha256": "c5b5410c4563b41a5edc6abdc1d6d4d43dfb5c62461375a02e0d633ac2d0d6dd"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/observation.json",
+      "bayt": 1681,
+      "sha256": "a0f54e925c5285c6579fc7d8055297f616fb12b3d149293b655086f60988e521"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/tespit.json",
+      "bayt": 1578,
+      "sha256": "5fe37b9afc66b4cae1fc56a8768d6d22aa993a3a46fd3ed7926faebe072be4ed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K02/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/dama.json",
+      "bayt": 328,
+      "sha256": "09fd8be67f8f1ded4953dcb27073eb6ca91a1b5bec6d1456605597d138c6b442"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/decision.json",
+      "bayt": 1616,
+      "sha256": "2b31b00d60af7d36f573f3b6774e05314fd191879b717879a5b351bfefe06ed6"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/observation.json",
+      "bayt": 1755,
+      "sha256": "236e30bb6ebed0e5de1d2de8fd289cb46f0da4a9a373f598541001f55a310a9b"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/tespit.json",
+      "bayt": 1647,
+      "sha256": "ab136bdc14736f627fc9485fba06c04b38a804523559fa8f7a13e4f7a3e38941"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K03/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/dama.json",
+      "bayt": 328,
+      "sha256": "b8c6ee1e18f8240d45e331abeeca6722981a2409e600926672d5d4352f15e425"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/decision.json",
+      "bayt": 1616,
+      "sha256": "c7b84868b8c483edaba22a60069449f5d58c0995e77dde8c43a3f28fa12be654"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/observation.json",
+      "bayt": 1829,
+      "sha256": "1c88a9c6e3a89e413b09e09b3fc5089755089f47cef246e1e810dbae1feb71bc"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/tespit.json",
+      "bayt": 1718,
+      "sha256": "a91f0e0e11a3f4e22c17402852e7d4c53279c28ad9699f6767fb6aeafe2e844e"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K04/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/dama.json",
+      "bayt": 328,
+      "sha256": "ff365f22d893c0051f6d4484a43c099891e3e56b560030367522b3ca0059f6d9"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/decision.json",
+      "bayt": 1616,
+      "sha256": "a71333c4d3fe802e17fc347679f9df53b5ec19ec21feb22e92739b151d2ebdd7"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/observation.json",
+      "bayt": 1889,
+      "sha256": "99b061218f488827d7f3cf76a5ce048a69d409ba12e9119371507ec730734bf9"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/tespit.json",
+      "bayt": 1791,
+      "sha256": "2ecaaf6300b6bf17d2b12ff4da88c5e32bafca8efeca7bc7f8a9f423d4e621b1"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K05/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/adg.json",
+      "bayt": 48,
+      "sha256": "1ae09333b42b562759f1ba9a711a00117c9ee653fbf5a045b3a569385e9c4eed"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/dama.json",
+      "bayt": 328,
+      "sha256": "5356a9123d4d45f213c2c3d14c3d8e780fd61488a451aaeba0906333259c2fce"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/decision.json",
+      "bayt": 1616,
+      "sha256": "b6e976fcaa1cfa603ff8588865c321f141cce21f241af240a46d8810c847f607"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/kayit_turu.json",
+      "bayt": 40,
+      "sha256": "e74023cf8cfd577479cafa737213b27dcdf5a3497102fcc9be9e82fe5b3aa1f4"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/observation.json",
+      "bayt": 1886,
+      "sha256": "d6a329c2aa5ffc01987702ba1c66008c631e86fb23743c5a48709ca91b45febb"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/recovery_durum.json",
+      "bayt": 101,
+      "sha256": "1df8ec9d68c345b384ce294b06f708603283e02d022e61b4048f88224ae87795"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/tespit.json",
+      "bayt": 1789,
+      "sha256": "e49e7968908638817f30063ffdf3e91c3f0f99aceeb2674fb799e61904d3969d"
+    },
+    {
+      "yol": "devam/zincir/v21/uretim/session_v21_kayitli/K06/verification_durum.json",
+      "bayt": 96,
+      "sha256": "57721cc7f1e040e3e2ffdbfc188b7b6203f6c1cd3252c04bd022008365e3b634"
+    },
+    {
+      "yol": "devam.log",
+      "bayt": 1561,
+      "sha256": "20f6acd1ebe4ada2aab7f308f81a769a7f80158f5ac29626fff99782520177d0"
+    },
+    {
+      "yol": "kart_test.log",
+      "bayt": 5994,
+      "sha256": "14b74ba5dedabd5b93f45bd723a010b534dac8a5ccd203107e445ab77d3154ff"
+    },
+    {
+      "yol": "ortam/kurulum_oncesi.txt",
+      "bayt": 253,
+      "sha256": "4e7ac3694602654841360d04c6dadf4f0c4922e22da3a62db4062ba9f3780124"
+    },
+    {
+      "yol": "ortam/kurulum_sonrasi.txt",
+      "bayt": 1240,
+      "sha256": "2befd25aafe674d417eaaee12f24fd4693ae657d3622b91f8cf56fd67e7faef3"
+    },
+    {
+      "yol": "ortam/o1_cevrimdisi_ic_20.py",
+      "bayt": 1210,
+      "sha256": "073fc6d60b2103e01437634e7f4eb289ad918566fa77e864fba685fd0bf535cd"
+    },
+    {
+      "yol": "ortam/o1_deneme_20.sh",
+      "bayt": 4035,
+      "sha256": "5e1c4a81238367abeeeae244249dee4551e3cb45497aa255cfaa65baeffeff22"
+    },
+    {
+      "yol": "ortam/o1_devam_20.sh",
+      "bayt": 3670,
+      "sha256": "eb1e1d010fc77a7908aa66e40a493221eec1d21e8fa1e71b690b459458f5d118"
+    },
+    {
+      "yol": "ortam/o1_devam_test_20.py",
+      "bayt": 15661,
+      "sha256": "435e73706b21db7bc99d11862029535c3a67ecba010001458c6ff063833c83de"
+    },
+    {
+      "yol": "ortam/o1_kurulum_20.sh",
+      "bayt": 997,
+      "sha256": "07ffccecc2729de8f0b4111beb61f1dc362da9fa0892d730a10df5d0ab312ebf"
+    }
+  ]
+}

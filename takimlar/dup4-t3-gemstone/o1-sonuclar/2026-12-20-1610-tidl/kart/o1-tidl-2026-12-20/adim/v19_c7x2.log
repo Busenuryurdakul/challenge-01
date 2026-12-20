@@ -1,0 +1,40 @@
+[adim 0.8s] girdi images [1, 3, 320, 320]
+[adim 0.8s] oturum olusturuluyor
+libtidl_onnxrt_EP loaded 0xaaaae4a414e0 
+artifacts_folder                                = /home/busenuryurdakul/o1-tidl-2026-12-20/artifacts_v19_8bit_bas16 
+debug_level                                     = 1 
+target_priority                                 = 0 
+max_pre_empt_delay                              = 340282346638528859811704183484516925440.000000 
+Final number of subgraphs created are : 2, - Offloaded Nodes - 293, Total Nodes - 320 
+In TIDL_createStateInfer 
+Compute on node : TIDLExecutionProvider_TIDL_0_0
+************ in TIDL_subgraphRtCreate ************ 
+ APP: Init ... !!!
+166236.158331 s: MEM: Init ... !!!
+166236.158565 s: MEM: Initialized DMA HEAP (fd=5) !!!
+166236.158831 s: MEM: Init ... Done !!!
+166236.158874 s: IPC: Init ... !!!
+166236.166713 s: IPC: Init ... Done !!!
+REMOTE_SERVICE: Init ... !!!
+REMOTE_SERVICE: Init ... Done !!!
+166236.176247 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+166236.176564 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+166236.176611 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+166236.176640 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+166236.177631 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+166236.177923 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+166236.178144 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+166236.178448 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+166236.178515 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+166236.178560 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+************ TIDL_subgraphRtCreate done ************ 
+ In TIDL_createStateInfer 
+Compute on node : TIDLExecutionProvider_TIDL_1_1
+************ in TIDL_subgraphRtCreate ************ 
+ ************ TIDL_subgraphRtCreate done ************ 
+ [adim 1.8s] oturum hazir ['TIDLExecutionProvider', 'CPUExecutionProvider']
+*******   In TIDL_subgraphRtInvoke  ******** 
+
+Clean up and exit while handling signal 15
+Application did not close some rpmsg_char devices

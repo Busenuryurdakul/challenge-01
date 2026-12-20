@@ -1,0 +1,344 @@
+2026-12-20T13:16:37+00:00
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+64fb18bab551a09488794b0b1ab863c053bfc0c1769da237657b6d77b5986613  tidl_tools.tar.gz
+SOC=am67a
+92c90a3db6d26f27e19fc4d15b61d4fdbbf0476a
+ret=30 dugum, bas_cikislari=['/model.23/cv2.0/cv2.0.2/Conv_output_0', '/model.23/cv3.0/cv3.0.2/Conv_output_0', '/model.23/cv2.1/cv2.1.2/Conv_output_0', '/model.23/cv3.1/cv3.1.2/Conv_output_0', '/model.23/cv2.2/cv2.2.2/Conv_output_0', '/model.23/cv3.2/cv3.2.2/Conv_output_0']
+ek={"deny_list:layer_name": "/model.23/Concat,/model.23/Concat_1,/model.23/Concat_2,/model.23/Reshape,/model.23/Reshape_1,/model.23/Reshape_2,/model.23/Concat_3,/model.23/Split,/model.23/dfl/Reshape,/model.23/dfl/Transpose,/model.23/dfl/Softmax,/model.23/dfl/conv/Conv,/model.23/dfl/Reshape_1,/model.23/Shape,/model.23/Gather,/model.23/Add,/model.23/Div,/model.23/Mul,/model.23/Slice,/model.23/Mul_1,/model.23/Slice_1,/model.23/Sub,/model.23/Add_1,/model.23/Add_2,/model.23/Div_1,/model.23/Sub_1,/model.23/Concat_4,/model.23/Mul_2,/model.23/Sigmoid,/model.23/Concat_5"}
+[35;1m========================= [Model Compilation Started] =========================
+
+[0mModel compilation will perform the following stages:
+1. Parsing
+2. Graph Optimization
+3. Quantization & Calibration
+4. Memory Planning
+
+[35;1m============================== [Version Summary] ==============================
+
+[0m-------------------------------------------------------------------------------
+|          TIDL Tools Version          |              [32;1m11_00_00_00[0m             |
+-------------------------------------------------------------------------------
+|         C7x Firmware Version         |              [32;1m11_00_00_00[0m             |
+-------------------------------------------------------------------------------
+|            Runtime Version           |                [32;1m1.15.0[0m                |
+-------------------------------------------------------------------------------
+|          Model Opset Version         |                  [32;1m13[0m                  |
+-------------------------------------------------------------------------------
+
+[35;1m============================== [Parsing Started] ==============================
+
+[0m[33m[TIDL Import] [PARSER] WARNING: Network not identified as Object Detection network : (1) Ignore if network is not Object Detection network (2) If network is Object Detection network, please specify "model_type":"OD" as part of OSRT compilation options[0m
+
+------------------------- Subgraph Information Summary -------------------------
+-------------------------------------------------------------------------------
+|          Core           |      No. of Nodes       |   Number of Subgraphs   |
+-------------------------------------------------------------------------------
+| C7x                     |                     293 |                       2 |
+| CPU                     |                      27 |                       x |
+-------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------
+|   Node    |        Node Name        |                                      Reason                                       |
+---------------------------------------------------------------------------------------------------------------------------
+| MaxPool   | /model.9/m/MaxPool      | Kernel size (5x5) with stride (1x1) not supported                                 |
+| MaxPool   | /model.9/m_1/MaxPool    | Kernel size (5x5) with stride (1x1) not supported                                 |
+| MaxPool   | /model.9/m_2/MaxPool    | Kernel size (5x5) with stride (1x1) not supported                                 |
+| Concat    | /model.23/Concat_2      | Node /model.23/Concat_2 added to unsupported nodes as specified in deny list      |
+| Reshape   | /model.23/Reshape_2     | Node /model.23/Reshape_2 added to unsupported nodes as specified in deny list     |
+| Concat    | /model.23/Concat_1      | Node /model.23/Concat_1 added to unsupported nodes as specified in deny list      |
+| Reshape   | /model.23/Reshape_1     | Node /model.23/Reshape_1 added to unsupported nodes as specified in deny list     |
+| Concat    | /model.23/Concat        | Node /model.23/Concat added to unsupported nodes as specified in deny list        |
+| Reshape   | /model.23/Reshape       | Node /model.23/Reshape added to unsupported nodes as specified in deny list       |
+| Concat    | /model.23/Concat_3      | Node /model.23/Concat_3 added to unsupported nodes as specified in deny list      |
+| Split     | /model.23/Split         | Node /model.23/Split added to unsupported nodes as specified in deny list         |
+| Sigmoid   | /model.23/Sigmoid       | Node /model.23/Sigmoid added to unsupported nodes as specified in deny list       |
+| Reshape   | /model.23/dfl/Reshape   | Node /model.23/dfl/Reshape added to unsupported nodes as specified in deny list   |
+| Transpose | /model.23/dfl/Transpose | Node /model.23/dfl/Transpose added to unsupported nodes as specified in /is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser_runtimes.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+/is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+deny list |
+| Softmax   | /model.23/dfl/Softmax   | Node /model.23/dfl/Softmax added to unsupported nodes as specified in deny list   |
+| Conv      | /model.23/dfl/conv/Conv | Node /model.23/dfl/conv/Conv added to unsupported nodes as specified in deny list |
+| Reshape   | /model.23/dfl/Reshape_1 | Node /model.23/dfl/Reshape_1 added to unsupported nodes as specified in deny list |
+| Slice     | /model.23/Slice_1       | Node /model.23/Slice_1 added to unsupported nodes as specified in deny list       |
+| Add       | /model.23/Add_1         | Node /model.23/Add_1 added to unsupported nodes as specified in deny list         |
+| Slice     | /model.23/Slice         | Node /model.23/Slice added to unsupported nodes as specified in deny list         |
+| Sub       | /model.23/Sub           | Node /model.23/Sub added to unsupported nodes as specified in deny list           |
+| Sub       | /model.23/Sub_1         | Node /model.23/Sub_1 added to unsupported nodes as specified in deny list         |
+| Add       | /model.23/Add_2         | Node /model.23/Add_2 added to unsupported nodes as specified in deny list         |
+| Div       | /model.23/Div_1         | Node /model.23/Div_1 added to unsupported nodes as specified in deny list         |
+| Concat    | /model.23/Concat_4      | Node /model.23/Concat_4 added to unsupported nodes as specified in deny list      |
+| Mul       | /model.23/Mul_2         | Node /model.23/Mul_2 added to unsupported nodes as specified in deny list         |
+| Concat    | /model.23/Concat_5      | Node /model.23/Concat_5 added to unsupported nodes as specified in deny list      |
+---------------------------------------------------------------------------------------------------------------------------
+[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Runtimes GraphViz.[0m
+[35;1m============================= [Parsing Completed] =============================
+
+[0m[35;1m==================== [Optimization for subgraph_0 Started] ====================
+
+[0m----------------------------- Optimization Summary -----------------------------
+--------------------------------------------------------------------------------
+|         Layer         | Nodes before optimization | Nodes after optimization |
+--------------------------------------------------------------------------------
+| TIDL_BatchNormLayer   |                         0 |                       32 |
+| TIDL_ConcatLayer      |                         6 |                        6 |
+| TIDL_EltWiseLayer     |                        38 |                       38 |
+| TIDL_SigmoidLayer     |                        32 |                        [32;1m0[0m |
+| TIDL_SliceLayer       |                         4 |                        [31;1m8[0m |
+| TIDL_ConvolutionLayer |                        32 |                       32 |
+--------------------------------------------------------------------------------
+
+[35;1m=================== [Optimization for subgraph_0 Completed] ===================
+
+[0m[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+The soft limit is 10240
+The hard limit is 10240
+MEM: Init ... !!!
+MEM: Init ... Done !!!
+ 0.0s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+ 0.8s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+ 0.8s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+ 0.4569s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-1
+ 0.4585s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-2
+ 0.6995s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+ 0.7048s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+ 0.7157s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+ 0.7216s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+ 0.7266s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1 
+ 0.7330s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_2 
+ 0.7419s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_3 
+ 0.7476s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_4 
+ 0.7525s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_5 
+ 0.7574s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_6 
+ 0.7633s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_7 
+ 0.7718s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_8 
+ 0.7794s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2 
+ 0.7841s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_2 
+ 0.7894s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_3 
+ 0.7939s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_4 
+ 0.7986s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_5 
+ 0.8153s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_6 
+ 0.8208s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_7 
+ 0.8256s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_8 
+ 0.8320s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MCU2-0 
+ 0.8367s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_LDC1 
+ 0.8419s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC1 
+ 0.8476s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC2 
+ 0.8531s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_VISS1 
+ 0.8597s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE1 
+ 0.8666s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE2 
+ 0.8719s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE3 
+ 0.8773s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE4 
+ 0.8828s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY1 
+ 0.8881s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY2 
+ 0.8926s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX 
+ 0.9018s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX2 
+ 0.9137s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_SDE 
+ 0.9205s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_DOF 
+ 0.9247s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_FC 
+ 0.9316s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MCU1-0 
+ 0.9319s:  VX_ZONE_INFO: [tivxInit:152] Initialization Done !!!
+ 0.9329s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+[35;1m============= [Quantization & Calibration for subgraph_0 Started] =============
+
+[0m[35;1m==================== [Optimization for subgraph_1 Started] ====================
+
+[0m----------------------------- Optimization Summary -----------------------------
+---------------------------------------------------------------------------------
+|          Layer         | Nodes before optimization | Nodes after optimization |
+---------------------------------------------------------------------------------
+| TIDL_BatchNormLayer    |                         0 |                       46 |
+| TIDL_SoftMaxLayer      |                         1 |                        1 |
+| TIDL_InnerProductLayer |                         2 |                        2 |
+| TIDL_EltWiseLayer      |                        54 |                       [32;1m53[0m |
+| TIDL_SigmoidLayer      |                        45 |                        [32;1m0[0m |
+| TIDL_ResizeLayer       |                         2 |                        2 |
+| TIDL_TransposeLayer    |                         2 |                        2 |
+| TIDL_SliceLayer        |                         6 |                       [31;1m13[0m |
+| TIDL_ConvolutionLayer  |                        55 |                       55 |
+| TIDL_ConcatLayer       |                        11 |                 /is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %------------------------- Network Compiler Traces ------------------------------
+Successful Memory Allocation
+Successful Workload Creation
+------------------------- Network Compiler Traces ------------------------------
+Successful Memory Allocation
+Successful Workload Creation
+/is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+/is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %[===>                                                                         ] 4 %[======>                                                                      ] 8 %[=========>                                                                   ] 12 %[============>                                                                ] 16 %[================>                                                            ] 20 %[===================>                                                         ] 25 %[======================>                                                      ] 29 %[=========================>                                                   ] 33 %[============================>                                                ] 37 %[================================>                                            ] 41 %[===================================>                                         ] 45 %[======================================>                                      ] 50 %[=========================================>                                   ] 54 %[============================================>                                ] 58 %[================================================>                            ] 62 %[===================================================>                         ] 66 %[======================================================>                      ] 70 %[=========================================================>                   ] 75 %[============================================================>                ] 79 %[================================================================>            ] 83 %[===================================================================>         ] 87 %[======================================================================>      ] 91 %[=========================================================================>   ] 95 %[=============================================================================] 100 %------------------------- Network Compiler Traces ------------------------------
+Successful Memory Allocation
+Successful Workload Creation
+------------------------- Network Compiler Traces ------------------------------
+Successful Memory Allocation
+Successful Workload Creation
+/is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+/is/tools_11_00_00_00/tidl_tools/tidl_graphVisualiser.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+{
+  "model": "/is/model_tidl/v19_best_sekilli.onnx",
+  "model_sha256": "54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084",
+  "secenekler": {
+    "artifacts_folder": "/is/cikti/artifacts_v19_8bit_t110000",
+    "tidl_tools_path": "/is/tools_11_00_00_00/tidl_tools",
+    "tensor_bits": "8",
+    "advanced_options:calibration_frames": "24",
+    "advanced_options:calibration_iterations": "3",
+    "deny_list:layer_name": "/model.23/Concat,/model.23/Concat_1,/model.23/Concat_2,/model.23/Reshape,/model.23/Reshape_1,/model.23/Reshape_2,/model.23/Concat_3,/model.23/Split,/model.23/dfl/Reshape,/model.23/dfl/Transpose,/model.23/dfl/Softmax,/model.23/dfl/conv/Conv,/model.23/dfl/Reshape_1,/model.23/Shape,/model.23/Gather,/model.23/Add,/model.23/Div,/model.23/Mul,/model.23/Slice,/model.23/Mul_1,/model.23/Slice_1,/model.23/Sub,/model.23/Add_1,/model.23/Add_2,/model.23/Div_1,/model.23/Sub_1,/model.23/Concat_4,/model.23/Mul_2,/model.23/Sigmoid,/model.23/Concat_5"
+  },
+  "oturum_saglayicilar": [
+    "TIDLExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "kalibrasyon": [
+    "ahsap.png",
+    "p00_s05_9.jpg",
+    "p00_s13_2.jpg",
+    "p00_stresss06_5.jpg",
+    "p00_stresss13_8.jpg",
+    "p02_glare0_s07_1.jpg",
+    "p02_glare1_s00_4.jpg",
+    "p02_glare1_s07_7.jpg",
+    "p03_S10.png",
+    "p04_aug_S04_7.jpg",
+    "p04_aug_S10_0.jpg",
+    "p04_aug_S15_11.jpg",
+    "p04_shines06_2.jpg",
+    "p04_shines13_5.jpg",
+    "p05_occs00_4.jpg",
+    "p05_occs07_7.jpg",
+    "p06_new0_4.jpg",
+    "p06_new14_11.jpg",
+    "p06_new3_6.jpg",
+    "p06_new8_13.jpg",
+    "p07_B50.jpg",
+    "p07_M1_5.jpg",
+    "p07_M6_0.jpg",
+    "p08_ek72_cover_003.jpg"
+  ],
+  "sure_s": 421.6,
+  "artifact_dosyalari": [
+    "allowedNode.txt",
+    "onnxrtMetaData.txt",
+    "subgraph_0_tidl_io_1.bin",
+    "subgraph_0_tidl_net.bin",
+    "subgraph_1_tidl_io_1.bin",
+    "subgraph_1_tidl_net.bin",
+    "tempDir/graphvizInfo.txt",
+    "tempDir/subgraph_0_calib_raw_data.bin",
+    "tempDir/subgraph_0_tidl_io_.perf_sim_config.txt",
+    "tempDir/subgraph_0_tidl_io_.qunat_stats_config.txt",
+    "tempDir/subgraph_0_tidl_io_1.bin",
+    "tempDir/subgraph_0_tidl_io__LayerPerChannelMean.bin",
+    "tempDir/subgraph_0_tidl_io__stats_tool_out.bin",
+    "tempDir/subgraph_0_tidl_net.bin",
+    "tempDir/subgraph_0_tidl_net.bin.layer_info.txt",
+    "tempDir/subgraph_0_tidl_net.bin_netLog.txt",
+    "tempDir/subgraph_0_tidl_net.bin_paramDebug.csv",
+    "tempDir/subgraph_0_tidl_net/bufinfolog_0.csv",
+    "tempDir/subgraph_0_tidl_net/bufinfolog_0.txt",
+    "tempDir/subgraph_0_tidl_net/perfSimInfo.bin",
+    "tempDir/subgraph_0_tidl_net/wlinfolog_0.txt",
+    "tempDir/subgraph_1_calib_raw_data.bin",
+    "tempDir/subgraph_1_tidl_io_.perf_sim_config.txt",
+    "tempDir/subgraph_1_tidl_io_.qunat_stats_config.txt",
+    "tempDir/subgraph_1_tidl_io_1.bin",
+    "tempDir/subgraph_1_tidl_io__LayerPerChannelMean.bin",
+    "tempDir/subgraph_1_tidl_io__stats_tool_out.bin",
+    "tempDir/subgraph_1_tidl_net.bin",
+    "tempDir/subgraph_1_tidl_net.bin.layer_info.txt",
+    "tempDir/subgraph_1_tidl_net.bin_netLog.txt",
+    "tempDir/subgraph_1_tidl_net.bin_paramDebug.csv",
+    "tempDir/subgraph_1_tidl_net/bufinfolog_0.csv",
+    "tempDir/subgraph_1_tidl_net/bufinfolog_0.txt",
+    "tempDir/subgraph_1_tidl_net/perfSimInfo.bin",
+    "tempDir/subgraph_1_tidl_net/wlinfolog_0.txt"
+  ],
+  "derleme": true
+}
+      11 |
+---------------------------------------------------------------------------------
+
+[35;1m=================== [Optimization for subgraph_1 Completed] ===================
+
+[0m[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+[35;1m============= [Quantization & Calibration for subgraph_1 Started] =============
+
+[0m
+-------- Running Calibration in Float Mode to Collect Tensor Statistics --------
+
+
+------------------ Fixed-point Calibration Iteration [1 / 3]: ------------------
+
+
+------------------ Fixed-point Calibration Iteration [2 / 3]: ------------------
+
+
+------------------ Fixed-point Calibration Iteration [3 / 3]: ------------------
+
+
+[35;1m==================== [Quantization & Calibration Completed] ====================
+
+[0m[35;1m========================== [Memory Planning Started] ==========================
+
+[0m
+
+[35;1m========================= [Memory Planning Completed] =========================
+
+[0mRerunning network compiler...
+[35;1m========================== [Memory Planning Started] ==========================
+
+[0m
+
+[35;1m========================= [Memory Planning Completed] =========================
+
+[0m[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+[32;1m======================== Subgraph Compiled Successfully ========================
+
+[0m
+
+
+-------- Running Calibration in Float Mode to Collect Tensor Statistics --------
+
+
+------------------ Fixed-point Calibration Iteration [1 / 3]: ------------------
+
+
+------------------ Fixed-point Calibration Iteration [2 / 3]: ------------------
+
+
+------------------ Fixed-point Calibration Iteration [3 / 3]: ------------------
+
+
+[35;1m==================== [Quantization & Calibration Completed] ====================
+
+[0m[35;1m========================== [Memory Planning Started] ==========================
+
+[0m
+
+[35;1m========================= [Memory Planning Completed] =========================
+
+[0mRerunning network compiler...
+[35;1m========================== [Memory Planning Started] ==========================
+
+[0m
+
+[35;1m========================= [Memory Planning Completed] =========================
+
+[0m[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Graph Visualization.[0m
+[32;1m======================== Subgraph Compiled Successfully ========================
+
+[0m
+
+MEM: Deinit ... !!!
+MEM: Alloc's: 64 alloc's of 131054202 bytes 
+MEM: Free's : 64 free's  of 131054202 bytes 
+MEM: Open's : 0 allocs  of 0 bytes 
+MEM: Deinit ... Done !!!
+cikis=0
+1072 /is/cikti/artifacts_v19_8bit_t110000/allowedNode.txt
+727 /is/cikti/artifacts_v19_8bit_t110000/onnxrtMetaData.txt
+65 /is/cikti/artifacts_v19_8bit_t110000/sha256.txt
+189208 /is/cikti/artifacts_v19_8bit_t110000/subgraph_0_tidl_io_1.bin
+2685584 /is/cikti/artifacts_v19_8bit_t110000/subgraph_0_tidl_net.bin
+189208 /is/cikti/artifacts_v19_8bit_t110000/subgraph_1_tidl_io_1.bin
+3579776 /is/cikti/artifacts_v19_8bit_t110000/subgraph_1_tidl_net.bin
+2026-12-20T13:24:03+00:00

@@ -1,0 +1,21 @@
+{
+  "tarih": "2026-12-19T12:40:21+03:00",
+  "hostname": "o1-05",
+  "kart_arsiv": "/home/busenuryurdakul/o1-yedek-2026-12-19-bugun.tar.gz",
+  "kart_sha256": "f783b4c46207b3840dd42b469c9fd7b74c46ea4c0bddaea2cc51f7dd8e340198",
+  "yerel_sha256": "f783b4c46207b3840dd42b469c9fd7b74c46ea4c0bddaea2cc51f7dd8e340198",
+  "tar_eslesme": true,
+  "dosya_sayisi": 19,
+  "dosya_uyusmazligi": 0,
+  "yerel_klasor": "takimlar/dup4-t3-gemstone/o1-sonuclar/2026-12-19-1240-yedek",
+  "onceki_klasorler_korundu": [
+    "o1-sonuclar/2026-12-18-1126",
+    "o1-sonuclar/2026-12-19-1236"
+  ],
+  "kapsam": [
+    "bugunku aktarim sonuclari",
+    "bugunku dup4 kapi kayitlari",
+    "ortam kimligi",
+    "python ve TIDL saglayici listesi"
+  ]
+}

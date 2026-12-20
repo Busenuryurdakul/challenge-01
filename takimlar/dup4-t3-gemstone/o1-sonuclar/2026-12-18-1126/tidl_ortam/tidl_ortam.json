@@ -1,0 +1,156 @@
+{
+  "kurulum_yapilmadi": true,
+  "sistem_paketi_degismedi": true,
+  "kimlik": {
+    "hostname": "o1-01",
+    "makine": "aarch64",
+    "islemci": "aarch64",
+    "sistem": "Linux",
+    "surum": "#1 SMP PREEMPT_RT Thu Sep  3 13:04:29 UTC 2026",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "device_tree": {
+      "model": "T3 Gemstone O1 Obsidian",
+      "compatible": "obsidian,am67a-t3-gem-o1 ti,j722s"
+    },
+    "cpuinfo": "processor\t: 0\nBogoMIPS\t: 400.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\nprocessor\t: 1\nBogoMIPS\t: 400.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\nprocessor\t: 2\nBogoMIPS\t: 400.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\nprocessor\t: 3\nBogoMIPS\t: 400.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd03\nCPU revision\t: 4\n\n",
+    "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+    "nproc": {
+      "kod": 0,
+      "stdout": "4",
+      "stderr": ""
+    },
+    "lscpu": {
+      "kod": 0,
+      "stdout": "Architecture:                         aarch64\nCPU op-mode(s):                       32-bit, 64-bit\nByte Order:                           Little Endian\nCPU(s):                               4\nOn-line CPU(s) list:                  0-3\nVendor ID:                            ARM\nModel name:                           Cortex-A53\nModel:                                4\nThread(s) per core:                   1\nCore(s) per cluster:                  4\nSocket(s):                            -\nCluster(s):                           1\nStepping:                             r0p4\nBogoMIPS:                             400.00\nFlags:                                fp asimd evtstrm aes pmull sha1 sha2 crc32 cpuid\nL1d cache:                            128 KiB (4 instances)\nL1i cache:                            128 KiB (4 instances)\nL2 cache:                             512 KiB (1 instance)\nVulnerability Gather data sampling:   Not affected\nVulnerability Itlb multihit:          Not affected\nVulnerability L1tf:                   Not affected\nVulnerability Mds:                    Not affected\nVulnerability Meltdown:               Not affected\nVulnerability Mmio stale data:        Not affected\nVulnerability Reg file data sampling: Not affected\nVulnerability Retbleed:               Not affected\nVulnerability Spec rstack overflow:   Not affected\nVulnerability Spec store bypass:      Not affected\nVulnerability Spectre v1:             Mitigation; __user pointer sanitization\nVulnerability Spectre v2:             Not affected\nVulnerability Srbds:                  Not affected\nVulnerability Tsx async abort:        Not affected",
+      "stderr": ""
+    },
+    "free": {
+      "kod": 0,
+      "stdout": "total        used        free      shared  buff/cache   available\nMem:           2.5Gi       428Mi       1.0Gi       7.0Mi       1.1Gi       2.0Gi\nSwap:             0B          0B          0B",
+      "stderr": ""
+    }
+  },
+  "hizlandirici_izleri": {
+    "dev": [
+      "/dev/dma_heap",
+      "/dev/dri",
+      "/dev/udmabuf",
+      "/dev/video0",
+      "/dev/video1"
+    ],
+    "sys_class": {
+      "misc": [
+        "autofs",
+        "btrfs-control",
+        "fuse",
+        "hw_random",
+        "rfkill",
+        "snapshot",
+        "ubi_ctrl",
+        "udmabuf",
+        "userfaultfd",
+        "vfio",
+        "vga_arbiter"
+      ]
+    }
+  },
+  "ortam_dosyalari": {
+    "/opt": null,
+    "/opt/t3-edgeai-env": false,
+    "TIDL_TOOLS_PATH": null,
+    "LD_LIBRARY_PATH": null,
+    "PYTHONPATH": "/home/busenuryurdakul/dup4_lib",
+    "uEnv": "firstboot=0\noverlays=k3-am67a-t3-gem-o1-i2c1-400000.dtbo k3-am67a-t3-gem-o1-pwm-ecap0-gpio12.dtbo k3-am67a-t3-gem-o1-pwm-epwm1-gpio13.dtbo k3-am67a-t3-gem-o1-spidev0-2cs.dtbo k3-am67a-t3-gem-o1-edgeai-apps.dtbo\n\nbootpart=1:1\ninitrdaddr=0x90000000\nfdtoverlayaddr=0x89000000\nget_kern_mmc=load mmc ${bootpart} ${loadaddr} Image\nget_fdt_mmc=load mmc ${bootpart} ${fdtaddr} k3-am67a-t3-gem-o1.dtb;fdt addr ${fdtaddr};fdt resize 8192\nget_overlays=for o in ${overlays}; do load mmc ${bootpart} ${fdtoverlayaddr} overlays/${o};fdt apply ${fdtoverlayaddr}; done\nargs_mmc=setenv bootargs console=${console} ${optargs} root=/dev/mmcblk${mmcdev}p2 rw rootfstype=btrfs bootpart=/dev/mmcblk${mmcdev}p1 firstboot=${firstboot} init_fatal_sh=1\nboot_mmc=run get_kern_mmc;run get_fdt_mmc;run get_overlays;run get_initrd_mmc;booti ${loadaddr} ${initrdaddr}:${filesize} ${fdtaddr}\ndistro_bootcmd=run check_and_run_cores;run args_mmc;run boot_mmc\nget_initrd_mmc=load mmc ${bootpart} ${initrdaddr} t3-initrd.cpio.gz || load mmc ${bootpart} ${initrdaddr} gemstone-image-rd-t3-gem-o1.cpio.gz\n"
+  },
+  "paketler": [
+    "python3-numpy\t1:1.21.5-1ubuntu22.04.1\tinstall ok installed",
+    "t3-gem-vnc\t0.0.1-1\tinstall ok installed",
+    "u-boot-t3-gem-o1-env\t1:2025.04+git97963+e9f6869059-r0\tinstall ok installed"
+  ],
+  "python": {
+    "yorumlayicilar": [
+      {
+        "ad": "python3",
+        "yol": "/usr/bin/python3",
+        "surum": {
+          "kod": 0,
+          "stdout": "Python 3.10.12",
+          "stderr": ""
+        }
+      },
+      {
+        "ad": "python3.10",
+        "yol": "/usr/bin/python3.10",
+        "surum": {
+          "kod": 0,
+          "stdout": "Python 3.10.12",
+          "stderr": ""
+        }
+      }
+    ],
+    "sanal_ortamlar": [],
+    "sys_executable": "/usr/bin/python3",
+    "sys_path": [
+      "/home/busenuryurdakul",
+      "/home/busenuryurdakul/dup4_lib",
+      "/usr/lib/python310.zip",
+      "/usr/lib/python3.10",
+      "/usr/lib/python3.10/lib-dynload",
+      "/usr/local/lib/python3.10/dist-packages",
+      "/usr/lib/python3/dist-packages",
+      "/usr/lib/python3.10/dist-packages"
+    ]
+  },
+  "kutuphaneler": {
+    "bulunan": [
+      "/usr/lib/libtivision_apps.so",
+      "/usr/lib/firefox/libonnxruntime.so",
+      "/lib/libtivision_apps.so",
+      "/lib/firefox/libonnxruntime.so",
+      "/home/busenuryurdakul/tidl_arastir.py",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime-1.23.2.dist-info",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/libonnxruntime.so.1.23.2",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/libonnxruntime_providers_shared.so",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/onnxruntime_collect_build_info.py",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/onnxruntime_inference_collection.py",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/onnxruntime_pybind11_state.cpython-310-aarch64-linux-gnu.so",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/onnxruntime_validation.py",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/__pycache__/onnxruntime_collect_build_info.cpython-310.pyc",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/__pycache__/onnxruntime_inference_collection.cpython-310.pyc",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/capi/__pycache__/onnxruntime_validation.cpython-310.pyc",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/tools/onnxruntime_test.py",
+      "/home/busenuryurdakul/dup4_lib/onnxruntime/tools/__pycache__/onnxruntime_test.cpython-310.pyc",
+      "/home/busenuryurdakul/o1-aktarim/test_tidl.sh",
+      "/home/busenuryurdakul/o1-aktarim/tidl_derle.sh",
+      "/home/busenuryurdakul/o1-aktarim/olcum/test_tidl.py",
+      "/home/busenuryurdakul/o1-aktarim/olcum/tidl_derle.py",
+      "/home/busenuryurdakul/o1-aktarim/olcum/tidl_dogrula.py",
+      "/home/busenuryurdakul/o1-aktarim/sonuclar/tidl_dogrulama.json",
+      "/home/busenuryurdakul/o1-aktarim/sonuclar/tidl_ortam"
+    ],
+    "kesildi": false,
+    "bakilan": 91408
+  },
+  "onnxruntime": {
+    "sistem": {
+      "surum": "1.23.2",
+      "dosya": "/home/busenuryurdakul/dup4_lib/onnxruntime/__init__.py",
+      "providers": [
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "dup4_lib": null
+  },
+  "gereksinim": {
+    "tidl_icin": [
+      "t3-gem-o1-edgeai / TI ONNX Runtime",
+      "TIDLExecutionProvider ve TIDLCompilationProvider",
+      "TIDL_TOOLS_PATH",
+      "TIDL derleme artifact klasoru",
+      "kalibrasyon goruntuleri",
+      "root veya TIDL aygit erisimi"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "senaryo": "02_eksik_pul",
+  "kaynak": "temsilî Observation; uretim recetesi",
+  "temsil": true,
+  "fiziksel_basari": false,
+  "error_codes": [],
+  "risk": "UNVERIFIED",
+  "assembly_state": [
+    "UNKNOWN"
+  ],
+  "kurtarma_neden": "uretim_kapisi",
+  "kurtarma_status": null,
+  "verify_neden": "uretim_kapisi",
+  "verify_result": null,
+  "adg_kenar": [],
+  "dama_processed": [
+    "S2"
+  ]
+}

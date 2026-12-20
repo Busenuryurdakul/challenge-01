@@ -1,0 +1,191 @@
+[MCU2_0] 154878.107166 s: CIO: Init ... Done !!!
+[MCU2_0] 154878.107206 s: CPU is running FreeRTOS
+[MCU2_0] 154878.107220 s: APP: Init ... !!!
+[MCU2_0] 154878.107233 s: SCICLIENT: Init ... !!!
+[MCU2_0] 154878.107294 s: SCICLIENT: DMSC FW version [11.2.8--v11.02.08 (Fancy Rat)]
+[MCU2_0] 154878.107312 s: SCICLIENT: DMSC FW revision 0xb  
+[MCU2_0] 154878.107327 s: SCICLIENT: DMSC FW ABI revision 4.0
+[MCU2_0] 154878.107342 s: SCICLIENT: Init ... Done !!!
+[MCU2_0] 154878.107356 s: UDMA: Init ... !!!
+[MCU2_0] 154878.107523 s: UDMA: Init ... Done !!!
+[MCU2_0] 154878.107541 s: MEM: Init ... !!!
+[MCU2_0] 154878.107555 s: MEM: Created heap (DDR_LOCAL_MEM, id=0, flags=0x00000004) @ b5800000 of size 33554432 bytes !!!
+[MCU2_0] 154878.107585 s: MEM: Init ... Done !!!
+[MCU2_0] 154878.107597 s: IPC: Init ... !!!
+[MCU2_0] 154878.107612 s: IPC: 4 CPUs participating in IPC !!!
+[MCU2_0] 154878.107824 s: IPC: Waiting for HLOS to be ready ... !!!
+[MCU2_0] 154878.872065 s: IPC: HLOS is ready !!!
+[MCU2_0] 154878.872124 s: IPC: Init ... Done !!!
+[MCU2_0] 154878.872142 s: APP: Syncing with 3 CPUs ... !!!
+[MCU2_0] 154878.872161 s: APP: Syncing with 3 CPUs ... Done !!!
+[MCU2_0] 154878.872176 s: REMOTE_SERVICE: Init ... !!!
+[MCU2_0] 154878.873088 s: REMOTE_SERVICE: Init ... Done !!!
+[MCU2_0] 154878.873112 s: FVID2: Init ... !!!
+[MCU2_0] 154878.873138 s: FVID2: Init ... Done !!!
+[MCU2_0] 154878.873152 s: VHWA: VPAC Init ... !!!
+[MCU2_0] 154878.873165 s: SCICLIENT: Sciclient_pmSetModuleState module=219 state=2
+[MCU2_0] 154878.873241 s: SCICLIENT: Sciclient_pmSetModuleState success
+[MCU2_0] 154878.873278 s: VHWA: LDC Init ... !!!
+[MCU2_0] 154878.873379 s: VHWA: LDC Init ... Done !!!
+[MCU2_0] 154878.873402 s: VHWA: MSC Init ... !!!
+[MCU2_0] 154878.874144 s: VHWA: MSC Init ... Done !!!
+[MCU2_0] 154878.874215 s: VHWA: VISS Init ... !!!
+[MCU2_0] 154878.875483 s: VHWA: VISS Init ... Done !!!
+[MCU2_0] 154878.875505 s: VHWA: FC Init ... !!!
+[MCU2_0] 154878.875547 s: VHWA: FC Init ... Done !!!
+[MCU2_0] 154878.875562 s: VHWA: VPAC Init ... Done !!!
+[MCU2_0] 154878.875578 s: VHWA: DMPAC: Init ... !!!
+[MCU2_0] 154878.875592 s: SCICLIENT: Sciclient_pmSetModuleState module=277 state=2
+[MCU2_0] 154878.875685 s: SCICLIENT: Sciclient_pmSetModuleState success
+[MCU2_0] 154878.875701 s: VHWA: DOF Init ... !!!
+[MCU2_0] 154878.875881 s: VHWA: DOF Init ... Done !!!
+[MCU2_0] 154878.875922 s: VHWA: SDE Init ... !!!
+[MCU2_0] 154878.876126 s: VHWA: SDE Init ... Done !!!
+[MCU2_0] 154878.876149 s: VHWA: DMPAC: Init ... Done !!!
+[MCU2_0] 154878.876173 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+[MCU2_0] 154878.876193 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+[MCU2_0] 154878.876211 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+[MCU2_0] 154878.876455 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.cmd_timeout_test on target MCU2-0
+[MCU2_0] 154878.876523 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.tiovx_overhead on target MCU2-0
+[MCU2_0] 154878.876568 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink on target MCU2-0
+[MCU2_0] 154878.876611 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source on target MCU2-0
+[MCU2_0] 154878.876654 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink2 on target MCU2-0
+[MCU2_0] 154878.876694 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source2 on target MCU2-0
+[MCU2_0] 154878.876735 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_intermediate on target MCU2-0
+[MCU2_0] 154878.876777 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_intermediate_2 on target MCU2-0
+[MCU2_0] 154878.876819 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_error on target MCU2-0
+[MCU2_0] 154878.876863 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_obj_array on target MCU2-0
+[MCU2_0] 154878.876907 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_sink_obj_array on target MCU2-0
+[MCU2_0] 154878.876950 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_intermediate on target MCU2-0
+[MCU2_0] 154878.876992 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_source on target MCU2-0
+[MCU2_0] 154878.877034 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_sink on target MCU2-0
+[MCU2_0] 154878.877078 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.test_target on target MCU2-0
+[MCU2_0] 154878.877120 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.image_intermediate on target MCU2-0
+[MCU2_0] 154878.877166 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.ext.obj_array_split on target MCU2-0
+[MCU2_0] 154878.877258 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MCU2-0 
+[MCU2_0] 154878.877325 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_LDC1 
+[MCU2_0] 154878.877385 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC1 
+[MCU2_0] 154878.877443 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC2 
+[MCU2_0] 154878.877541 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_VISS1 
+[MCU2_0] 154878.877624 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE1 
+[MCU2_0] 154878.877709 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE2 
+[MCU2_0] 154878.877782 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE3 
+[MCU2_0] 154878.877858 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE4 
+[MCU2_0] 154878.877936 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY1 
+[MCU2_0] 154878.878011 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY2 
+[MCU2_0] 154878.878083 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX 
+[MCU2_0] 154878.878143 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX2 
+[MCU2_0] 154878.878203 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_SDE 
+[MCU2_0] 154878.878270 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_DOF 
+[MCU2_0] 154878.878370 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_FC 
+[MCU2_0] 154878.878396 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+[MCU2_0] 154878.878416 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+[MCU2_0] 154878.878430 s: APP: OpenVX Target kernel init ... !!!
+[MCU2_0] 154878.884182 s: APP: OpenVX Target kernel init ... Done !!!
+[MCU2_0] 154878.884203 s: VISS REMOTE SERVICE: Init ... !!!
+[MCU2_0] 154878.884245 s: VISS REMOTE SERVICE: Init ... Done !!!
+[MCU2_0] 154878.884260 s: UDMA Copy: Init ... !!!
+[MCU2_0] 154878.884514 s: UDMA Copy: Init ... Done !!!
+[MCU2_0] 154878.884540 s: APP: Init ... Done !!!
+[MCU2_0] 154878.884556 s: APP: Run ... !!!
+[MCU2_0] 154878.884568 s: IPC: Starting echo test ...
+[MCU2_0] 154878.884634 s: APP: Run ... Done !!!
+[MCU2_0] 154878.885004 s: IPC: Echo status: a530-0[.] main-r5f0-0[s] c75ss0[P] c75ss1[.] 
+[MCU2_0] 154878.885440 s: IPC: Echo status: a530-0[.] main-r5f0-0[s] c75ss0[P] c75ss1[P] 
+[C7x_1 ] 154878.009323 s: CIO: Init ... Done !!!
+[C7x_1 ] 154878.009341 s: CPU is running FreeRTOS
+[C7x_1 ] 154878.009353 s: APP: Init ... !!!
+[C7x_1 ] 154878.009364 s: SCICLIENT: Init ... !!!
+[C7x_1 ] 154878.009425 s: SCICLIENT: DMSC FW version [11.2.8--v11.02.08 (Fancy Rat)]
+[C7x_1 ] 154878.009444 s: SCICLIENT: DMSC FW revision 0xb  
+[C7x_1 ] 154878.009458 s: SCICLIENT: DMSC FW ABI revision 4.0
+[C7x_1 ] 154878.009471 s: SCICLIENT: Init ... Done !!!
+[C7x_1 ] 154878.009483 s: UDMA: Init ... !!!
+[C7x_1 ] 154878.009509 s: UDMA: Init ... Done !!!
+[C7x_1 ] 154878.009524 s: MEM: Init ... !!!
+[C7x_1 ] 154878.009535 s: MEM: Created heap (DDR_LOCAL_MEM, id=0, flags=0x00000004) @ 108000000 of size 67108864 bytes !!!
+[C7x_1 ] 154878.009560 s: MEM: Init ... Done !!!
+[C7x_1 ] 154878.009570 s: IPC: Init ... !!!
+[C7x_1 ] 154878.009582 s: IPC: 4 CPUs participating in IPC !!!
+[C7x_1 ] 154878.009920 s: IPC: Waiting for HLOS to be ready ... !!!
+[C7x_1 ] 154878.865905 s: IPC: HLOS is ready !!!
+[C7x_1 ] 154878.865981 s: IPC: Init ... Done !!!
+[C7x_1 ] 154878.865996 s: APP: Syncing with 3 CPUs ... !!!
+[C7x_1 ] 154878.872163 s: APP: Syncing with 3 CPUs ... Done !!!
+[C7x_1 ] 154878.872180 s: REMOTE_SERVICE: Init ... !!!
+[C7x_1 ] 154878.872313 s: REMOTE_SERVICE: Init ... Done !!!
+[C7x_1 ] 154878.872339 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+[C7x_1 ] 154878.872381 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+[C7x_1 ] 154878.872421 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+[C7x_1 ] 154878.872955 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-1
+[C7x_1 ] 154878.873001 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink on target DSP_C7-1
+[C7x_1 ] 154878.873043 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source on target DSP_C7-1
+[C7x_1 ] 154878.873085 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink2 on target DSP_C7-1
+[C7x_1 ] 154878.873127 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source2 on target DSP_C7-1
+[C7x_1 ] 154878.873170 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_intermediate on target DSP_C7-1
+[C7x_1 ] 154878.873213 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_intermediate_2 on target DSP_C7-1
+[C7x_1 ] 154878.873256 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_error on target DSP_C7-1
+[C7x_1 ] 154878.873301 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_obj_array on target DSP_C7-1
+[C7x_1 ] 154878.873345 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_sink_obj_array on target DSP_C7-1
+[C7x_1 ] 154878.873389 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_intermediate on target DSP_C7-1
+[C7x_1 ] 154878.873434 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_source on target DSP_C7-1
+[C7x_1 ] 154878.873509 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.pyramid_sink on target DSP_C7-1
+[C7x_1 ] 154878.873569 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.test_target on target DSP_C7-1
+[C7x_1 ] 154878.873623 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.image_intermediate on target DSP_C7-1
+[C7x_1 ] 154878.873678 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.multi_in_out on target DSP_C7-1
+[C7x_1 ] 154878.873732 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.test_target on target DSP_C7-1
+[C7x_1 ] 154878.873790 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.tiovx_overhead on target DSP_C7-1
+[C7x_1 ] 154878.873960 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1 
+[C7x_1 ] 154878.874123 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_2 
+[C7x_1 ] 154878.874272 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_3 
+[C7x_1 ] 154878.874403 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_4 
+[C7x_1 ] 154878.874581 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_5 
+[C7x_1 ] 154878.874735 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_6 
+[C7x_1 ] 154878.874891 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_7 
+[C7x_1 ] 154878.875040 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_8 
+[C7x_1 ] 154878.875108 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+[C7x_1 ] 154878.875129 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+[C7x_1 ] 154878.875144 s: APP: OpenVX Target kernel init ... !!!
+[C7x_1 ] 154878.875717 s: APP: OpenVX Target kernel init ... Done !!!
+[C7x_1 ] 154878.875739 s: APP: Init ... Done !!!
+[C7x_1 ] 154878.875750 s: APP: Run ... !!!
+[C7x_1 ] 154878.875761 s: IPC: Starting echo test ...
+[C7x_1 ] 154878.875911 s: APP: Run ... Done !!!
+[C7x_1 ] 154878.885099 s: IPC: Echo status: a530-0[.] main-r5f0-0[P] c75ss0[s] c75ss1[.] 
+[C7x_1 ] 154878.885623 s: IPC: Echo status: a530-0[.] main-r5f0-0[P] c75ss0[s] c75ss1[P] 
+[C7x_2 ] 154878.064872 s: CIO: Init ... Done !!!
+[C7x_2 ] 154878.064892 s: CPU is running FreeRTOS
+[C7x_2 ] 154878.064904 s: APP: Init ... !!!
+[C7x_2 ] 154878.064916 s: SCICLIENT: Init ... !!!
+[C7x_2 ] 154878.064979 s: SCICLIENT: DMSC FW version [11.2.8--v11.02.08 (Fancy Rat)]
+[C7x_2 ] 154878.064997 s: SCICLIENT: DMSC FW revision 0xb  
+[C7x_2 ] 154878.065011 s: SCICLIENT: DMSC FW ABI revision 4.0
+[C7x_2 ] 154878.065025 s: SCICLIENT: Init ... Done !!!
+[C7x_2 ] 154878.065037 s: UDMA: Init ... !!!
+[C7x_2 ] 154878.065065 s: UDMA: Init ... Done !!!
+[C7x_2 ] 154878.065080 s: MEM: Init ... !!!
+[C7x_2 ] 154878.065092 s: MEM: Created heap (DDR_LOCAL_MEM, id=0, flags=0x00000004) @ 118000000 of size 67108864 bytes !!!
+[C7x_2 ] 154878.065118 s: MEM: Init ... Done !!!
+[C7x_2 ] 154878.065130 s: IPC: Init ... !!!
+[C7x_2 ] 154878.065142 s: IPC: 4 CPUs participating in IPC !!!
+[C7x_2 ] 154878.065479 s: IPC: Waiting for HLOS to be ready ... !!!
+[C7x_2 ] 154878.871448 s: IPC: HLOS is ready !!!
+[C7x_2 ] 154878.871527 s: IPC: Init ... Done !!!
+[C7x_2 ] 154878.871542 s: APP: Syncing with 3 CPUs ... !!!
+[C7x_2 ] 154878.872164 s: APP: Syncing with 3 CPUs ... Done !!!
+[C7x_2 ] 154878.872180 s: REMOTE_SERVICE: Init ... !!!
+[C7x_2 ] 154878.872428 s: REMOTE_SERVICE: Init ... Done !!!
+[C7x_2 ] 154878.872466 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+[C7x_2 ] 154878.872526 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+[C7x_2 ] 154878.872544 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+[C7x_2 ] 154878.873094 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-2
+[C7x_2 ] 154878.873142 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink on target DSP_C7-2
+[C7x_2 ] 154878.873185 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source on target DSP_C7-2
+[C7x_2 ] 154878.873227 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_sink2 on target DSP_C7-2
+[C7x_2 ] 154878.873269 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_source2 on target DSP_C7-2
+[C7x_2 ] 154878.873314 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.capture.scalar_intermediate on target DSP_C7-2
+[C7x_2 ] 154878.873367 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_intermediate_2 on target DSP_C7-2
+[C7x_2 ] 154878.873414 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_error on target DSP_C7-2
+[C7x_2 ] 154878.873464 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_source_obj_array on target DSP_C7-2
+[C7x_2 ] 154878.873516 s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel com.ti.test_kernels.scalar_sink_obj_array on target DSP_C7-2
+[C7x_2 ] 154878.873570 s: 

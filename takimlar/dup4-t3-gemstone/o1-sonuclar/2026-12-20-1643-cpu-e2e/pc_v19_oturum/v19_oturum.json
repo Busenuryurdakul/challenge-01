@@ -1,0 +1,127 @@
+{
+  "source": "representative",
+  "metrik_degil": true,
+  "kaynak_kareler": [
+    "p00_s16_0.jpg",
+    "p00_s16_1.jpg",
+    "p00_s16_2.jpg"
+  ],
+  "saglayicilar": [
+    "CPUExecutionProvider"
+  ],
+  "toplam_s": 0.689,
+  "nokta_sureleri_ms": [
+    560.4,
+    64.1,
+    62.7
+  ],
+  "deneyler": {
+    "A": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "A",
+        "producer": "yolo",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "B",
+        "producer": "yolo_opencv",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "C": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "C",
+        "producer": "decision_engine",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "D": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "D",
+        "producer": "decision_engine",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ]
+  },
+  "e01_kanit": {
+    "doluluk": [
+      {
+        "session_id": "oturum_temsil",
+        "decision_point_id": "T01",
+        "occupancy": {
+          "W1": "EMPTY"
+        },
+        "occupancy_source": "human",
+        "kullanildi": true
+      },
+      {
+        "session_id": "oturum_temsil",
+        "decision_point_id": "T02",
+        "occupancy": {
+          "W1": "EMPTY"
+        },
+        "occupancy_source": null,
+        "kullanildi": false
+      }
+    ],
+    "e01": []
+  }
+}

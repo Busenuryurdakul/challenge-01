@@ -1,0 +1,101 @@
+{
+  "oturum": "2026-12-20-1400",
+  "hostname": "o1-02",
+  "onceki_kart": "o1-05 (2026-12-19)",
+  "kart_acik_kaldi": true,
+  "yeniden_baslatma": false,
+  "ag_kesilmedi": true,
+  "commit_push_merge": false,
+  "yeni_egitim": false,
+  "kod_paketi": "dup4-o1-takim.zip sha256 0d03490668032dd7fa7e6e88a07718386773c935358ee2661a97934adf432dce (2026-12-19 ile ayni)",
+  "kurulum": {
+    "apt": "t3-gem-o1-edgeai 11.0-3~ubuntu22.04",
+    "pip_user": "jsonschema 4.26.0",
+    "sdk": "11_00_00",
+    "onnxruntime": "1.15.0"
+  },
+  "arsiv": {
+    "tar_sha256": "8753f229efd43802e1edf6b1d21154bda1fd9ba29945f0065c99a3a98be79a44",
+    "dosya_sayisi": 271,
+    "uyusmaz": 0
+  },
+  "urun_modeli": "v19",
+  "v19_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "v21_sha256": "b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca",
+  "kapilar": {
+    "paket_uctan_uca": "dogrulandi",
+    "paket_v20_aday": "dogrulandi",
+    "model_yokken": "model_yok",
+    "model_varken": "OKUNDU / oturum_calistirilmadi",
+    "kamera": "kamera_acilmadi",
+    "hazir": false,
+    "karar_recetesiz": "karar_motoru_yok",
+    "degerlendirme": "bagimsiz_test_yok",
+    "sonuc_json": false
+  },
+  "v19_cpu_40": {
+    "kutu_f1": 0.9839228295819936,
+    "dogru": 153,
+    "fazla": 3,
+    "kacan": 2,
+    "fps": 2.5629049940073934,
+    "gecikme_ort_ms": 377.9049295000732,
+    "gecikme_p95_ms": 388.1050919999325,
+    "ram_bayt": 202973184,
+    "saglayici": "CPUExecutionProvider"
+  },
+  "v19_cpu_301": {
+    "f1": 0.9980732177263969,
+    "tp": 1295,
+    "fp": 3,
+    "fn": 2,
+    "fps_tespit": 2.6483899882220876,
+    "fps_uctan_uca": 2.602407216396958,
+    "gecikme_ort_ms": 377.58789470100595,
+    "gecikme_p95_ms": 380.3401960003612,
+    "ram_bayt": 203366400,
+    "saglayici": "CPUExecutionProvider"
+  },
+  "v21_cpu_40": {
+    "kutu_f1": 0.7232704402515723,
+    "dogru": 115,
+    "fazla": 48,
+    "kacan": 40,
+    "fps": 2.5382427943815404,
+    "gecikme_p95_ms": 383.0128629997489
+  },
+  "zincir": {
+    "kaynak": "kayitli_gercek_goruntu",
+    "canli_kamera_testi": false,
+    "source": "representative",
+    "uretim_kurtarma": "uretim_kapisi",
+    "fiziksel_basari": false
+  },
+  "cevrimdisi_izole": {
+    "durum": "PASS",
+    "yontem": "unshare --user --map-root-user --net",
+    "ssh_kesilmedi": true
+  },
+  "tidl": {
+    "saglayici_listelendi": true,
+    "root_saglayici_listelendi": true,
+    "derleme": false,
+    "tidl_aktif": false,
+    "neden": "tidl_tools_path_yok"
+  },
+  "kartlar_arasi_tekrar": {
+    "v19_zincir": "ayni",
+    "v21_zincir": "ayni",
+    "zincir_dosyalari": "192/192 ayni",
+    "yazilim_senaryolari": "ayni",
+    "v19_301_tahminler": "ayni",
+    "v19_cpu40_sayilar": "ayni",
+    "v21_cpu40_sayilar": "ayni"
+  },
+  "test_edilemeyen": [
+    "canli kamera: yakalama kamerasi yok, /dev/video0-1 codec",
+    "E01-E04 bagimsiz oturum: test-seti bos, expected.json yok",
+    "TIDL derleme ve hizlandirma: TIDL_TOOLS_PATH yok",
+    "NIC kapatilarak tam kart cevrimdisi tekrar"
+  ]
+}

@@ -1,0 +1,3 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: cannot import name 'sistemi_hazirla' from 'edge.healthcheck' (/home/busenuryurdakul/o1-cpu-e2e-2026-12-20-1722/repo/takimlar/dup4-t3-gemstone/src/edge/healthcheck.py)

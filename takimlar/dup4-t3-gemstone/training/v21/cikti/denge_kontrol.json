@@ -1,0 +1,208 @@
+{
+  "yeni_train": {
+    "kare": 408,
+    "aile": {
+      "dogru_montaj": 68,
+      "eksik_pul": 68,
+      "eksik_segman": 68,
+      "kismi_montaj": 68,
+      "erken_kapatma": 68,
+      "duzeltme": 68
+    },
+    "kamera": {
+      "4": 60,
+      "7": 48,
+      "2": 48,
+      "5": 52,
+      "0": 52,
+      "3": 48,
+      "6": 48,
+      "1": 52
+    },
+    "zaman": {
+      "T01": 102,
+      "T02": 102,
+      "T03": 102,
+      "T04": 102
+    },
+    "odak_mm": {
+      "32": 60,
+      "38": 48,
+      "35": 48,
+      "40": 104,
+      "50": 48,
+      "48": 48,
+      "45": 52
+    },
+    "kutu": {
+      "shaft": 408,
+      "bearing": 408,
+      "washer": 272,
+      "circlip": 340,
+      "cover": 372
+    }
+  },
+  "yeni_val": {
+    "kare": 72,
+    "aile": {
+      "dogru_montaj": 12,
+      "eksik_pul": 12,
+      "eksik_segman": 12,
+      "kismi_montaj": 12,
+      "erken_kapatma": 12,
+      "duzeltme": 12
+    },
+    "kamera": {
+      "7": 16,
+      "2": 16,
+      "5": 12,
+      "4": 4,
+      "0": 4,
+      "3": 8,
+      "6": 8,
+      "1": 4
+    },
+    "zaman": {
+      "T01": 18,
+      "T02": 18,
+      "T03": 18,
+      "T04": 18
+    },
+    "odak_mm": {
+      "38": 16,
+      "35": 16,
+      "40": 16,
+      "32": 4,
+      "50": 8,
+      "48": 8,
+      "45": 4
+    },
+    "kutu": {
+      "shaft": 72,
+      "bearing": 72,
+      "washer": 48,
+      "circlip": 60,
+      "cover": 66
+    }
+  },
+  "ornek110_train": {
+    "kare": 66,
+    "aile": {
+      "sira_00": 5,
+      "sira_01": 5,
+      "sira_02": 5,
+      "sira_03": 5,
+      "sira_04": 5,
+      "sira_05": 5,
+      "eksik_pul_00": 1,
+      "eksik_pul_01": 1,
+      "eksik_pul_02": 1,
+      "eksik_pul_03": 1,
+      "eksik_pul_04": 1,
+      "eksik_pul_05": 1,
+      "eksik_segman_00": 1,
+      "eksik_segman_01": 1,
+      "eksik_segman_02": 1,
+      "eksik_segman_03": 1,
+      "eksik_segman_04": 1,
+      "eksik_segman_05": 1,
+      "yanlis_00": 1,
+      "yanlis_01": 1,
+      "yanlis_02": 1,
+      "yanlis_03": 1,
+      "yanlis_04": 1,
+      "yanlis_05": 1,
+      "erken_00": 1,
+      "erken_01": 1,
+      "erken_02": 1,
+      "erken_03": 1,
+      "erken_04": 1,
+      "erken_05": 1,
+      "duzeltme_00": 2,
+      "duzeltme_01": 2,
+      "duzeltme_02": 2,
+      "duzeltme_03": 2,
+      "duzeltme_04": 2,
+      "duzeltme_05": 2
+    },
+    "kamera": {
+      "on": 24,
+      "capraz": 24,
+      "ust": 9,
+      "yakin": 9
+    },
+    "asama": {
+      "A01": 6,
+      "A02": 6,
+      "A03": 6,
+      "A04": 6,
+      "A05": 6,
+      "eksik_pul": 6,
+      "eksik_segman": 6,
+      "yanlis": 6,
+      "erken": 6,
+      "once": 6,
+      "sonra": 6
+    },
+    "kutu": {
+      "shaft": 54,
+      "bearing": 48,
+      "washer": 36,
+      "circlip": 30,
+      "cover": 48
+    }
+  },
+  "ornek110_val": {
+    "kare": 22,
+    "aile": {
+      "sira_06": 5,
+      "sira_07": 5,
+      "eksik_pul_06": 1,
+      "eksik_pul_07": 1,
+      "eksik_segman_06": 1,
+      "eksik_segman_07": 1,
+      "yanlis_06": 1,
+      "yanlis_07": 1,
+      "erken_06": 1,
+      "erken_07": 1,
+      "duzeltme_06": 2,
+      "duzeltme_07": 2
+    },
+    "kamera": {
+      "ust": 9,
+      "yakin": 9,
+      "on": 2,
+      "capraz": 2
+    },
+    "asama": {
+      "A01": 2,
+      "A02": 2,
+      "A03": 2,
+      "A04": 2,
+      "A05": 2,
+      "eksik_pul": 2,
+      "eksik_segman": 2,
+      "yanlis": 2,
+      "erken": 2,
+      "once": 2,
+      "sonra": 2
+    },
+    "kutu": {
+      "shaft": 18,
+      "bearing": 16,
+      "washer": 12,
+      "circlip": 10,
+      "cover": 16
+    }
+  },
+  "wikimedia_train": {
+    "kare": 3,
+    "kutu": {
+      "bearing": 1,
+      "circlip": 2
+    },
+    "lisans": "CC0/CC-BY-SA"
+  },
+  "video_haric": 2016,
+  "test_dahil": false
+}

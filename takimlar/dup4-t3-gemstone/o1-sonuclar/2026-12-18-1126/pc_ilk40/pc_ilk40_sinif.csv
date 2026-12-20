@@ -1,0 +1,6 @@
+sinif,tp,fp,fn,precision,recall,f1
+shaft,39,0,0,1.0,1.0,1.0
+bearing,33,0,0,1.0,1.0,1.0
+washer,35,0,0,1.0,1.0,1.0
+circlip,33,0,0,1.0,1.0,1.0
+cover,36,0,0,1.0,1.0,1.0

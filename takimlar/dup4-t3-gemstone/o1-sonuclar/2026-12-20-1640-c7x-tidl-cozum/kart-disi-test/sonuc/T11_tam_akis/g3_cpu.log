@@ -1,0 +1,54 @@
+[adim 0.0s] oturum olusturuluyor cpu
+[adim 0.1s] oturum hazir ['CPUExecutionProvider'] 0.06s
+[adim 0.1s] ilk cagri tamam 14.4 ms
+[adim 1.1s] 50/341 goruntu
+[adim 2.2s] 100/341 goruntu
+[adim 3.0s] 150/341 goruntu
+[adim 3.8s] 200/341 goruntu
+[adim 4.6s] 250/341 goruntu
+[adim 5.4s] 300/341 goruntu
+[adim 6.2s] 341 goruntu bitti
+{
+  "mod": "cpu",
+  "setler": {
+    "test-seti": {
+      "dogru": 154,
+      "fazla": 2,
+      "kacan": 1,
+      "ornek": 40,
+      "kutu_f1": 0.9904,
+      "precision": 0.9872,
+      "recall": 0.9935,
+      "model_ort_ms": 13.8749,
+      "model_p50_ms": 10.7966,
+      "model_p95_ms": 22.1768,
+      "uctan_ort_ms": 18.527,
+      "uctan_p95_ms": 28.822,
+      "fps_model": 72.0728,
+      "fps_uctan": 53.9753
+    },
+    "kutu-test-seti": {
+      "dogru": 1296,
+      "fazla": 2,
+      "kacan": 1,
+      "ornek": 301,
+      "kutu_f1": 0.9988,
+      "precision": 0.9985,
+      "recall": 0.9992,
+      "model_ort_ms": 12.8426,
+      "model_p50_ms": 10.9758,
+      "model_p95_ms": 22.2448,
+      "uctan_ort_ms": 16.1541,
+      "uctan_p95_ms": 28.0796,
+      "fps_model": 77.8658,
+      "fps_uctan": 61.904
+    }
+  },
+  "vm_son": {
+    "VmHWM": 154873856,
+    "VmRSS": 154873856
+  },
+  "tidl_aktif": null,
+  "tidl_dogrulama": null
+}
+[adim 7.1s] bitti

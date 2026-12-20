@@ -1,0 +1,2 @@
+motor,threads,ornek_sayisi,fps_tespit,fps_uctan_uca,gecikme_ort_ms,gecikme_p95_ms,ram_bayt,on_isleme_ms,cikarim_ms,nms_ms,son_isleme_ms
+onnxruntime_cpu,1,40,1.5356772270653753,1.5134277829343297,651.1785044250246,693.7850919994162,123371520,8.600352775056308,634.4580265749528,3.124832649950804,4.89132969998991

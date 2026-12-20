@@ -1,0 +1,145 @@
+{
+  "source": "representative",
+  "metrik_degil": true,
+  "kaynak_kareler": [
+    "p09_h00.png",
+    "p09_h03.png",
+    "p00_s16_0.jpg"
+  ],
+  "saglayicilar": [
+    "CPUExecutionProvider"
+  ],
+  "toplam_s": 5.829,
+  "nokta_sureleri_ms": [
+    4841.4,
+    498.0,
+    484.7
+  ],
+  "deneyler": {
+    "A": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "A",
+        "producer": "yolo",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": [
+              "E01"
+            ]
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "B",
+        "producer": "yolo_opencv",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": [
+              "E01"
+            ]
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "C": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "C",
+        "producer": "decision_engine",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": [
+              "E01",
+              "E03"
+            ]
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ],
+    "D": [
+      {
+        "session_id": "oturum_temsil",
+        "experiment": "D",
+        "producer": "decision_engine",
+        "decision_points": [
+          {
+            "decision_point_id": "T01",
+            "error_codes": [
+              "E01",
+              "E03"
+            ]
+          },
+          {
+            "decision_point_id": "T02",
+            "error_codes": []
+          },
+          {
+            "decision_point_id": "T03",
+            "error_codes": []
+          }
+        ]
+      }
+    ]
+  },
+  "e01_kanit": {
+    "doluluk": [
+      {
+        "session_id": "oturum_temsil",
+        "decision_point_id": "T01",
+        "occupancy": {
+          "W1": "EMPTY"
+        },
+        "occupancy_source": "human",
+        "kullanildi": true
+      },
+      {
+        "session_id": "oturum_temsil",
+        "decision_point_id": "T02",
+        "occupancy": {
+          "W1": "EMPTY"
+        },
+        "occupancy_source": null,
+        "kullanildi": false
+      }
+    ],
+    "e01": [
+      {
+        "session_id": "oturum_temsil",
+        "decision_point_id": "T01",
+        "part_id": "washer_1",
+        "yuva": "W1",
+        "kanit": "insan_dogrulamali_bos_yuva"
+      }
+    ]
+  }
+}

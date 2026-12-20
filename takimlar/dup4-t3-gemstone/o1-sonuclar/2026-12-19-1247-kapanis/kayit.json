@@ -1,0 +1,25 @@
+{
+  "tarih": "2026-12-19T12:47:38+03:00",
+  "hostname": "o1-05",
+  "kart_acik": true,
+  "kart_arsiv": "/home/busenuryurdakul/o1-kayit-2026-12-19-kapanis.tar.gz",
+  "kart_sha256": "2adede5c8075f448bcdee3c037fec2ab408a83ccc2f0393cea580bb0ee0fa95e",
+  "yerel_sha256": "2adede5c8075f448bcdee3c037fec2ab408a83ccc2f0393cea580bb0ee0fa95e",
+  "tar_eslesme": true,
+  "dosya_sayisi": 294,
+  "dosya_uyusmazligi": 0,
+  "commit": false,
+  "onceki_klasorler_korundu": [
+    "o1-sonuclar/2026-12-18-1126",
+    "o1-sonuclar/2026-12-19-1236",
+    "o1-sonuclar/2026-12-19-1240-yedek",
+    "o1-sonuclar/2026-12-19-1243"
+  ],
+  "kapsam": [
+    "devam test kayitlari",
+    "ilk oturum kart sonuclari",
+    "sabah yedegi",
+    "ortam kimligi",
+    "yerel rapor kopyasi"
+  ]
+}

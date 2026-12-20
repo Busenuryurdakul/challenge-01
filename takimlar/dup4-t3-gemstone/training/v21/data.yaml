@@ -1,0 +1,5 @@
+path: C:/Users/MOSTER/Documents/GitHub/challenge-01-vision-final/takimlar/dup4-t3-gemstone/gelistirme/v20/veri
+train: C:/Users/MOSTER/Documents/GitHub/challenge-01/takimlar/dup4-t3-gemstone/training/v21/listeler/train.txt
+val: C:/Users/MOSTER/Documents/GitHub/challenge-01/takimlar/dup4-t3-gemstone/training/v21/listeler/val.txt
+nc: 5
+names: [shaft, bearing, washer, circlip, cover]

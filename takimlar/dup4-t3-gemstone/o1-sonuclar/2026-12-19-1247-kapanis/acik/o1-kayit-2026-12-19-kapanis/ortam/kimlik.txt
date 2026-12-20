@@ -1,0 +1,40 @@
+hostname=o1-05
+date=2026-12-19T12:47:23+03:00
+Linux o1-05 6.12.24-ti #1 SMP PREEMPT_RT Thu Sep  3 13:04:29 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+--- nproc ---
+4
+--- free ---
+               total        used        free      shared  buff/cache   available
+Mem:           2.5Gi       446Mi       139Mi       8.0Mi       1.9Gi       2.0Gi
+Swap:             0B          0B          0B
+--- os ---
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+--- uEnv ---
+firstboot=0
+overlays=k3-am67a-t3-gem-o1-i2c1-400000.dtbo k3-am67a-t3-gem-o1-pwm-ecap0-gpio12.dtbo k3-am67a-t3-gem-o1-pwm-epwm1-gpio13.dtbo k3-am67a-t3-gem-o1-spidev0-2cs.dtbo k3-am67a-t3-gem-o1-edgeai-apps.dtbo
+
+bootpart=1:1
+initrdaddr=0x90000000
+fdtoverlayaddr=0x89000000
+get_kern_mmc=load mmc ${bootpart} ${loadaddr} Image
+get_fdt_mmc=load mmc ${bootpart} ${fdtaddr} k3-am67a-t3-gem-o1.dtb;fdt addr ${fdtaddr};fdt resize 8192
+get_overlays=for o in ${overlays}; do load mmc ${bootpart} ${fdtoverlayaddr} overlays/${o};fdt apply ${fdtoverlayaddr}; done
+args_mmc=setenv bootargs console=${console} ${optargs} root=/dev/mmcblk${mmcdev}p2 rw rootfstype=btrfs bootpart=/dev/mmcblk${mmcdev}p1 firstboot=${firstboot} init_fatal_sh=1
+boot_mmc=run get_kern_mmc;run get_fdt_mmc;run get_overlays;run get_initrd_mmc;booti ${loadaddr} ${initrdaddr}:${filesize} ${fdtaddr}
+distro_bootcmd=run check_and_run_cores;run args_mmc;run boot_mmc
+get_initrd_mmc=load mmc ${bootpart} ${initrdaddr} t3-initrd.cpio.gz || load mmc ${bootpart} ${initrdaddr} gemstone-image-rd-t3-gem-o1.cpio.gz
+--- hashes ---
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/dup4/model/v19_best.onnx
+b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca  /home/busenuryurdakul/v21-aday/v21_best.onnx
+f783b4c46207b3840dd42b469c9fd7b74c46ea4c0bddaea2cc51f7dd8e340198  /home/busenuryurdakul/o1-yedek-2026-12-19-bugun.tar.gz

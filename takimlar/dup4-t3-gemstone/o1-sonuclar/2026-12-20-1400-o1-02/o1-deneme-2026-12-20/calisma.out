@@ -1,0 +1,105 @@
+[1;32m[INFO] T3 EdgeAI environment successfully loaded![0m
+[1;34mSOC: j722s | DEVICE: AM67A | SDK: 11_00_00[0m
+
+=== kimlik ===
+o1-02
+2026-12-20T14:15:58+03:00
+Linux o1-02 6.12.24-ti #1 SMP PREEMPT_RT Thu Sep  3 13:04:29 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:           2.5Gi       138Mi       325Mi       0.0Ki       2.0Gi       2.3Gi
+Swap:             0B          0B          0B
+overlays=k3-am67a-t3-gem-o1-i2c1-400000.dtbo k3-am67a-t3-gem-o1-pwm-ecap0-gpio12.dtbo k3-am67a-t3-gem-o1-pwm-epwm1-gpio13.dtbo k3-am67a-t3-gem-o1-spidev0-2cs.dtbo k3-am67a-t3-gem-o1-edgeai-apps.dtbo
+get_overlays=for o in ${overlays}; do load mmc ${bootpart} ${fdtoverlayaddr} overlays/${o};fdt apply ${fdtoverlayaddr}; done
+wave5-dec (platform:30210000.video-codec):
+	/dev/video0
+	/dev/video1
+
+/dev/video0
+/dev/video1
+
+=== ortam izi ===
+{"o1_iz": {"o1_uzerinde": true, "tidl_dogrulandi": false, "metrik": null, "izler": {"env_dosyasi": true, "edgeai_overlay": true, "ubuntu_22_04": true, "sdk_11_izi": true, "makine_aarch64": true}, "eksikler": ["v13_onnx_yok", "tidl_saglayici_calistirilmadi", "kamera_kaydi_yok"], "canli_kok": true}, "giris_beyani": {"genislik": 320, "yukseklik": 320, "beyan_320": true}, "ortam": {"onnxruntime": "VAR", "surum": "1.15.0", "saglayicilar": ["TIDLExecutionProvider", "TIDLCompilationProvider", "CPUExecutionProvider"], "tidl_listelendi": true, "hizlandirma": "NOT_TESTED"}, "kamera": {"durum": "NOT_TESTED", "arayuz": null, "gstreamer_komutu": true, "gstreamer_acildi": false, "boru": null, "kare": null}, "model": {"durum": "MODEL_YOK", "girdiler": null, "ciktilar": null, "giris_320": null, "cikarim_yapildi": false, "neden": "model_yok"}, "kalibrasyon": {"durum": "NOT_TESTED", "olculdu": false, "matris": null, "bozulma": null, "piksel_mm": null, "beyan_yoksayildi": false}, "cikarim_yapildi": false, "tidl_hizlandirma": "NOT_TESTED", "metrik": null}
+
+=== saglayicilar kullanici ===
+1.15.0 ['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider']
+TIDL_TOOLS_PATH=yok
+
+=== saglayicilar root ===
+['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider']
+
+=== paket dogrulama uctan-uca ===
+o1-uctan-uca dogrulandi
+agirlik_yok
+model_yok
+uretim_kapisi_kapali
+cikis=0
+
+=== paket dogrulama v20-aday ===
+o1-v20-aday dogrulandi
+agirlik_yok
+model_yok
+uretim_kapisi_kapali
+cikis=0
+
+=== model yok kapisi ===
+README.md
+{"durum": "MODEL_YOK", "girdiler": null, "ciktilar": null, "giris_320": null, "cikarim_yapildi": false, "neden": "model_yok"}
+CIKARIM model_yok
+
+=== V19 kopyasi ===
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/o1-aktarim/model/v19_best.onnx
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/dup4/model/v19_best.onnx
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d beklenen
+
+=== model var kapisi ===
+{"durum": "OKUNDU", "girdiler": [{"ad": "images", "sekil": [1, 3, 320, 320]}], "ciktilar": [{"ad": "output0", "sekil": [1, 9, 2100]}], "giris_320": true, "neden": null, "cikarim_yapildi": false}
+CIKARIM {'durum': 'NOT_TESTED', 'cikarim_yapildi': False, 'cikti': None, 'neden': 'oturum_calistirilmadi'}
+
+=== kamera kapisi ===
+{"durum": "NOT_TESTED", "arayuz": null, "gstreamer_komutu": true, "gstreamer_acildi": false, "boru": null, "kare": null}
+AKIS kamera_acilmadi
+
+=== karar kapisi ===
+hazir False
+karar karar_motoru_yok
+
+=== degerlendirme kapisi ===
+degerlendirme durdu
+cikis=1
+sonuc.durum.json
+SONUC_YOK
+
+=== V19 CPU 40 ===
+{"sonuc": {"ornek_sayisi": 40, "isinma": 3, "fps": 2.5629049940073934, "gecikme_ort_ms": 377.9049295000732, "gecikme_p95_ms": 388.1050919999325, "sure_s": 15.607289421000132, "ram_bayt": 202973184, "kutu_f1": 0.9839228295819936, "precision": 0.9807692307692307, "recall": 0.9870967741935484, "dogru": 153, "fazla": 3, "kacan": 2, "iou": 0.5, "guven_esigi": 0.5, "o1_olcumu": true, "olcum_yeri": "o1", "kart": {"sistem": "Linux", "makine": "aarch64", "python": "3.10.12", "linux": true, "aarch64": true, "edgeai_env": true, "o1_uzerinde": true, "uid": 20043}, "yol": "cpu", "saglayicilar": ["CPUExecutionProvider"], "tidl_aktif": false, "model": "/home/busenuryurdakul/dup4/model/v19_best.onnx"}, "kayit": {"json": "/home/busenuryurdakul/o1-deneme-2026-12-20/aktarim/cpu/cpu.json", "csv": "/home/busenuryurdakul/o1-deneme-2026-12-20/aktarim/cpu/cpu.csv", "kare_csv": "/home/busenuryurdakul/o1-deneme-2026-12-20/aktarim/cpu/cpu_kareler.csv"}}
+cikis=0
+
+=== V19 CPU 301 ===
+{"etiket": "kart_301", "model": "/home/busenuryurdakul/dup4/model/v19_best.onnx", "esik": 0.5, "iou": 0.5, "ornek_sayisi": 301, "isinma": 3, "isinma_ms": [407.38987700024154, 382.3590960000729, 376.94727100006276], "tp": 1295, "fp": 3, "fn": 2, "precision": 0.99768875192604, "recall": 0.9984579799537394, "f1": 0.9980732177263969, "sinif": {"shaft": {"tp": 260, "fp": 1, "fn": 0, "precision": 0.9961685823754789, "recall": 1.0, "f1": 0.9980806142034548}, "bearing": {"tp": 258, "fp": 2, "fn": 2, "precision": 0.9923076923076923, "recall": 0.9923076923076923, "f1": 0.9923076923076923}, "washer": {"tp": 248, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0}, "circlip": {"tp": 265, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0}, "cover": {"tp": 264, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0}}, "fps_tespit": 2.6483899882220876, "fps_uctan_uca": 2.602407216396958, "gecikme_ort_ms": 377.58789470100595, "gecikme_p95_ms": 380.3401960003612, "sure_s": 115.6621446879999, "ram_bayt": 203366400, "hatali_goruntu_sayisi": 4, "model_yeniden_yuklenmedi": true, "saglayicilar": ["CPUExecutionProvider"], "o1_olcumu": false, "tidl_aktif": false, "yol": "cpu"}
+cikis=0
+
+=== TIDL derleme kapisi ===
+TIDL_TOOLS_PATH yok
+cikis=1
+tidl_tools_yok
+[1;32m[INFO] T3 EdgeAI environment successfully loaded![0m
+[1;34mSOC: j722s | DEVICE: AM67A | SDK: 11_00_00[0m
+unshare: unshare failed: Operation not permitted
+karar ok
+e_kod ok
+degerlendirme ok
+yazilim ok
+v19_zincir ok
+v21 ok
+v21_zincir ok
+bitti /home/busenuryurdakul/o1-deneme-2026-12-20/devam
+{"sonuc": {"ornek_sayisi": 40, "isinma": 3, "fps": 2.5382427943815404, "gecikme_ort_ms": 379.7125137750754, "gecikme_p95_ms": 383.0128629997489, "sure_s": 15.758933735000028, "ram_bayt": 202178560, "kutu_f1": 0.7232704402515723, "precision": 0.7055214723926381, "recall": 0.7419354838709677, "dogru": 115, "fazla": 48, "kacan": 40, "iou": 0.5, "guven_esigi": 0.5, "o1_olcumu": true, "olcum_yeri": "o1", "kart": {"sistem": "Linux", "makine": "aarch64", "python": "3.10.12", "linux": true, "aarch64": true, "edgeai_env": true, "o1_uzerinde": true, "uid": 20043}, "yol": "cpu", "saglayicilar": ["CPUExecutionProvider"], "tidl_aktif": false, "model": "/home/busenuryurdakul/v21-aday/v21_best.onnx"}, "kayit": {"json": "/home/busenuryurdakul/o1-deneme-2026-12-20/devam/v21_cpu/cpu.json", "csv": "/home/busenuryurdakul/o1-deneme-2026-12-20/devam/v21_cpu/cpu.csv", "kare_csv": "/home/busenuryurdakul/o1-deneme-2026-12-20/devam/v21_cpu/cpu_kareler.csv"}}
+{"ssh_kesilmedi": true, "canli_kamera": false, "kaynak": "kayitli_gercek_goruntu", "dis_baglanti": false, "dis_hata": "OSError", "yerel_cikarim": true, "tespit_sayisi": 4, "durum": "PASS"}
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/dup4/model/v19_best.onnx
+devam bitti
+
+=== son durum ===
+o1-02
+2026-12-20T14:19:39+03:00
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/dup4/model/v19_best.onnx
+b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca  /home/busenuryurdakul/v21-aday/v21_best.onnx

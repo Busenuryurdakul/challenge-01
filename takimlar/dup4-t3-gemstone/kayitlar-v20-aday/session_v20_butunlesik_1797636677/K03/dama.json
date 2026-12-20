@@ -1,0 +1,27 @@
+{
+  "session_id": "session_v20_butunlesik_1797636677",
+  "session_status": "ACTIVE",
+  "processed": [
+    "K01",
+    "K02",
+    "K03"
+  ],
+  "history": [
+    {
+      "decision_point_id": "K01",
+      "timestamp_ms": 1000,
+      "event_type": "OBSERVE"
+    },
+    {
+      "decision_point_id": "K02",
+      "timestamp_ms": 2000,
+      "event_type": "OBSERVE"
+    },
+    {
+      "decision_point_id": "K03",
+      "timestamp_ms": 3000,
+      "event_type": "REMOVE"
+    }
+  ],
+  "part_ids": []
+}

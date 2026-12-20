@@ -1,0 +1,7 @@
+hostname=o1-02
+date=2026-12-20T14:05:39+03:00
+--- once env ---
+ls: cannot access '/opt/t3-edgeai-env': No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'jsonschema'

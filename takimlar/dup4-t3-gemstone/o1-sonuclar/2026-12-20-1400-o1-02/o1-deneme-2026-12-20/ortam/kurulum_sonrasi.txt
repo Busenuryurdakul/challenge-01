@@ -1,0 +1,44 @@
+--- sonra ---
+ii  arm-tidl-j722s     11.0.0-2~ubuntu22.04 arm64        TI TIDL runtime libraries for J722S — shared libraries and headers.
+ii  t3-edgeai-firmware 11.0.1               arm64        Edge AI remote core firmware for J722S based T3 Gemstone boards
+ii  t3-gem-o1-edgeai   11.0-3~ubuntu22.04   arm64        T3 EdgeAI development package with necessary libraries, header files and tools
+ii  t3-onnxruntime     1.15.0-3~ubuntu22.04 arm64        ONNX Runtime development headers and shared library for ARM64 architecture.
+-rwxr-xr-x 1 root root 912 Nov 30 12:53 /opt/t3-edgeai-env
+Package                   Version
+------------------------- --------
+attrs                     26.1.0
+jsonschema                4.26.0
+jsonschema-specifications 2025.9.1
+referencing               0.37.0
+rpds-py                   0.30.0
+typing_extensions         4.16.0
+LICENSE
+README.md
+THIRD_PARTY_NOTICES.md
+apt.txt
+configs
+degerlendir.sh
+docs
+dup4-o1-takim.zip
+edge
+model
+o1-aktarim
+o1-aktarim-2026-12-20.zip
+o1-deneme-2026-12-20
+o1-uctan-uca
+o1-v20-aday
+o1_cevrimdisi_ic_20.py
+o1_deneme_20.sh
+o1_devam_20.sh
+o1_devam_test_20.py
+o1_kurulum_20.sh
+requirements.txt
+schemas
+src
+tam_test.py
+test-seti
+test-seti-301
+test-seti-301.zip
+tests
+ui
+v21-aday

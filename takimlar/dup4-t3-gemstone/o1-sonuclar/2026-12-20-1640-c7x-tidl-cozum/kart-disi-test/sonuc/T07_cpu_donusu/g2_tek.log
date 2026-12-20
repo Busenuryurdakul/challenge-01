@@ -1,0 +1,44 @@
+[adim 0.0s] oturum olusturuluyor tidl
+libtidl_onnxrt_EP loaded 0x5ba6223e8730 
+artifacts_folder                                = /tmp/kt/t07/o1-tidl-cozum/aday_b 
+debug_level                                     = 1 
+target_priority                                 = 0 
+max_pre_empt_delay                              = 340282346638528859811704183484516925440.000000 
+Final number of subgraphs created are : 0, - Offloaded Nodes - 0, Total Nodes - 320 
+[adim 0.1s] oturum hazir ['TIDLExecutionProvider', 'CPUExecutionProvider'] 0.12s
+[adim 0.2s] ilk cagri tamam 19.3 ms
+[adim 0.2s] 1 goruntu bitti
+{
+  "mod": "tidl",
+  "setler": {
+    "test-seti": {
+      "dogru": 4,
+      "fazla": 0,
+      "kacan": 0,
+      "ornek": 1,
+      "kutu_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "model_ort_ms": 13.1864,
+      "model_p50_ms": 13.1864,
+      "model_p95_ms": 13.1864,
+      "uctan_ort_ms": 19.9393,
+      "uctan_p95_ms": 19.9393,
+      "fps_model": 75.8357,
+      "fps_uctan": 50.1523
+    }
+  },
+  "vm_son": {
+    "VmHWM": 143462400,
+    "VmRSS": 143462400
+  },
+  "tidl_aktif": false,
+  "tidl_dogrulama": {
+    "beklenen_alt_graf": 0,
+    "gorulen_alt_graf": 0,
+    "calistirma": 4,
+    "alt_graf_cagri": {}
+  }
+}
+[adim 0.3s] bitti
+TIDL dogrulanmadi: CPU donusu var veya alt graf eksik

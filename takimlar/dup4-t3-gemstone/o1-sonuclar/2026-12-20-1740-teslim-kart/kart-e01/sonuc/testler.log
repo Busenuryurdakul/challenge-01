@@ -1,0 +1,264 @@
+test_app.py test_baglanti_algoritma_yazmaz gecti
+test_app.py test_giris_temsil_kaydi gecti
+test_assembly_evidence.py test_bos_bolge_missing_olur gecti
+test_assembly_evidence.py test_doluluk_ve_kutu_full_degildir gecti
+test_assembly_evidence.py test_e01_zinciri_karar_yardimcisina_baglanmaz gecti
+test_assembly_evidence.py test_full_ve_partial_ayri_kanit_ister gecti
+test_assembly_evidence.py test_negatif_kanitlar gecti
+test_dataset.py test_bagimsiz_oturum_ve_kronoloji gecti
+test_dataset.py test_eski_deneme_duruyor_ve_cevap_sizmiyor gecti
+test_dataset.py test_oturum_ayrimi_deterministik gecti
+test_dataset.py test_sinif_kilidi_ve_etiket gecti
+test_decision.py test_baglanti_semasi_ve_tekrar gecti
+test_decision.py test_dama_oturum_ve_zaman gecti
+test_decision.py test_dogru_montaj_valid_olmaz gecti
+test_decision.py test_eksik_parca_kaniti gecti
+test_decision.py test_kapatma_ihlali_ve_bos_kosul gecti
+test_decision.py test_kural_kimligi gecti
+test_decision.py test_mil_gorunmeyince_onceki_tam_kalir gecti
+test_decision.py test_olcu_karsilastiricilari gecti
+test_decision.py test_risk_kumesi gecti
+test_decision.py test_sinif_listesi gecti
+test_decision.py test_sira_ihlali_ve_bos_graf gecti
+test_decision.py test_tolerans_ihlali_ve_bos_olcu gecti
+test_decision_integration.py test_basarisiz_ve_basarili_plan_yok gecti
+test_decision_integration.py test_dogru_montaj_ve_uretim_kapisi gecti
+test_decision_integration.py test_e01_bos_kutu_kod_yazmaz gecti
+test_decision_integration.py test_e02_olculmemis_ve_bellek_kapisi gecti
+test_decision_integration.py test_e03_ve_e01_birlikte_kod_yazmaz gecti
+test_decision_integration.py test_e04_hedef_yok gecti
+test_decision_integration.py test_kapanis_ve_tekrar gecti
+test_decision_integration.py test_kapilar_kapali gecti
+test_decision_integration.py test_ortulu_ve_bilinmeyen gecti
+test_decision_integration.py test_yeniden_gozlem_plan_yok gecti
+test_e01_kanit.py test_bu_karede_bos_yuva_kaniti_yoksa_otomatik_denmez gecti
+test_e01_kanit.py test_ekran_kanit_kaynagini_yazar gecti
+test_e01_kanit.py test_otomatik_bos_yuva_insan_dogrulamali_degildir gecti
+test_e01_kanit.py test_temsili_kayit_ve_bos_karar gecti
+test_edge.py test_ayar_erisim_hatalari gecti
+test_edge.py test_bu_makine_cikarim_yazmaz kaldi
+test_edge.py test_cevrimdisi_cikarim_calismaz gecti
+test_edge.py test_dosya_izi_kart_sayilmaz gecti
+test_edge.py test_giris_beyani gecti
+test_edge.py test_kalibrasyon_sayisi_tasinmaz gecti
+test_edge.py test_kamera_acilmaz gecti
+test_edge.py test_model_yok_ve_meta_cikarim_degil gecti
+test_edge.py test_onnxruntime_yoksa_liste_yok gecti
+test_edge.py test_oturum_cagrisi_yok gecti
+test_edge.py test_tidl_adi_hizlandirma_degildir gecti
+test_edge.py test_yanlis_giris_cikarim_acmaz gecti
+test_evaluation.py test_arama_siniri_cozum_degildir gecti
+test_evaluation.py test_deneyler_ayni_noktada gecti
+test_evaluation.py test_gercek_cevap_sizintisi gecti
+test_evaluation.py test_islem_tasarrufu_ayni_durum gecti
+test_evaluation.py test_kurtarma_dosyalari_beklenen_okumaz gecti
+test_evaluation.py test_plan_found_fiziksel_degildir gecti
+test_evaluation.py test_resmi_sonuc_yazilmaz gecti
+test_evaluation.py test_sonuc_yok_paydada_kalir gecti
+test_evaluation.py test_verify_f1_disinda gecti
+test_evaluation_runner.py test_eksik_model_ve_veri gecti
+test_evaluation_runner.py test_karar_noktalari_ayri_ve_hafiza_korunur gecti
+test_evaluation_runner.py test_kare_daire_resmi_sonuc_yazmaz gecti
+test_evaluation_runner.py test_oturum_tahmin_payda_ve_sizinti gecti
+test_evaluation_runner.py test_recete_ve_uygulama_kapisi gecti
+test_evaluation_runner.py test_sonuc_bicimi_ve_basarisiz_calisma gecti
+test_gozlem_talebi.py test_ayni_mesaj_tekrar_sayilir gecti
+test_gozlem_talebi.py test_e01_talep_degildir gecti
+test_gozlem_talebi.py test_mesajlar_ayri_ve_kodsuz gecti
+test_gozlem_talebi.py test_parlama_mesaji gecti
+test_gozlem_talebi.py test_yeterli_kanitta_talep_yok gecti
+test_kamera_liste.py test_liste_tum_indeksleri_tarar gecti
+test_mantik.py test_ayni_kare_ikinci_kanit_degil gecti
+test_mantik.py test_fiziksel_bayrak_kapali gecti
+test_mantik.py test_mantik_kodlari_ayrilir gecti
+test_mcra.py test_arama_siniri_ayri gecti
+test_mcra.py test_bagimlilik_ihlali gecti
+test_mcra.py test_coklu_yol_en_kisa_ve_deterministik gecti
+test_mcra.py test_e03_gecis_yoksa_basari_yok gecti
+test_mcra.py test_e04_ve_belirsizlik_not_required_degil gecti
+test_mcra.py test_eksik_parca gecti
+test_mcra.py test_erisim_engeli_plani_yok gecti
+test_mcra.py test_gecersiz_hedef_reddedilir gecti
+test_mcra.py test_gecersiz_kapatma_ulasilamaz gecti
+test_mcra.py test_kismi_montaj gecti
+test_mcra.py test_ornek_karar_iki_adim gecti
+test_mcra.py test_unknown_diger_parcaya_yayilmaz gecti
+test_mcra.py test_unknown_guvenli gecti
+test_mcra.py test_unknown_inceleme_durumu_degistirmez gecti
+test_mcra.py test_uretim_recetesi_plan_kurmaz gecti
+test_mcra.py test_zaten_dogru gecti
+test_metrics.py test_a_ayni_evreni_kullanir gecti
+test_metrics.py test_bos_kume_payda_sifir gecti
+test_metrics.py test_eksik_karar_noktasi gecti
+test_metrics.py test_eksik_oturum gecti
+test_metrics.py test_eslesmeyen_karar_noktasi gecti
+test_metrics.py test_gecersiz_deney gecti
+test_metrics.py test_mukemmel_tahmin gecti
+test_metrics.py test_mukerrer_karar_noktasi gecti
+test_metrics.py test_yanlis_negatif gecti
+test_metrics.py test_yanlis_pozitif gecti
+test_o1_probe.py test_bu_makine_kart_degildir kaldi
+test_o1_probe.py test_dosya_izi_kart_sayilmaz gecti
+test_o1_probe.py test_eksik_overlay_gorunur gecti
+test_pipeline.py test_beklenen_sizinti gecti
+test_pipeline.py test_gecersiz_mesaj gecti
+test_pipeline.py test_gercek_mod_durur gecti
+test_pipeline.py test_oturum_ve_kronoloji gecti
+test_pipeline.py test_recovery_yokken_neden_kalir gecti
+test_pipeline.py test_temsil_akisi gecti
+test_plan_sirasi.py test_eksik_segman_kapak_belirsizse_plan_yok gecti
+test_plan_sirasi.py test_eksik_segman_kapak_yoksa_takilir gecti
+test_plan_sirasi.py test_kalan_senaryolar_ve_dogrulama gecti
+test_plan_sirasi.py test_sentetik_oturum_planlari kaldi
+test_plan_sirasi.py test_yanlis_sira_ust_parca_once_sokulur gecti
+test_positive_integration.py test_gozlem_hata_kodu_yok gecti
+test_positive_integration.py test_kapilar_kapali gecti
+test_positive_integration.py test_karar_basarili_ve_yeniden_dogrulama gecti
+test_positive_integration.py test_karar_basarisiz_ve_eksik gecti
+test_positive_integration.py test_karar_e01_e03_birlikte gecti
+test_positive_integration.py test_karar_e01_plan gecti
+test_positive_integration.py test_karar_e02_plan_dogrulanamaz gecti
+test_positive_integration.py test_karar_e03_olay_sirasi_sonrasi gecti
+test_positive_integration.py test_karar_e03_plan gecti
+test_positive_integration.py test_karar_e04_hedef_yok gecti
+test_pul_oturum.py test_demo_listesi_sabit_sonuc_tasimaz gecti
+test_pul_oturum.py test_kapak_olayi_yeniden_kontrolden_sonra_gelir gecti
+test_pul_oturum.py test_oturum_olcum_kart_basarisi_yazmaz gecti
+test_pul_oturum.py test_yakin_sinif_yuvayi_dolu_saymaz gecti
+test_pul_oturum.py test_yarimdan_az_ortusme_dolu_saymaz gecti
+test_pul_oturum.py test_yuva_merkezini_kaplayan_kutu_dolu_kalir gecti
+test_quality_guards.py test_bozuk_model_bilinen_hataya_donusur gecti
+test_quality_guards.py test_goreli_model_yolu_takim_kokundedir gecti
+test_quality_guards.py test_goreli_yol_kokun_disina_cikamaz gecti
+test_quality_guards.py test_mutlak_gecici_yol_cikarim_baslatmaz gecti
+test_quality_guards.py test_temsil_kaydi_uretim_olmaz gecti
+test_quality_guards.py test_yerel_sure_o1_sayilmaz gecti
+test_recover.py test_arama_siniri_kanit_degildir gecti
+test_recover.py test_belirsizlikte_not_required_yok gecti
+test_recover.py test_e03_recete_gecidi_ve_eksik_gecit gecti
+test_recover.py test_e04_dogrulanmis_sayilmaz gecti
+test_recover.py test_kapatma_gecidi_yeniden_denetlenir gecti
+test_recover.py test_ornek_karar_mesaji gecti
+test_recover.py test_uretim_kapisi_ve_gecersiz_karar gecti
+test_recovery_pipeline.py test_e01_zinciri_skor_degildir gecti
+test_recovery_pipeline.py test_ornek_karar_toleranssiz_basari_degildir gecti
+test_recovery_pipeline.py test_zaman_tolerans_kanit_hata_ve_recete gecti
+test_sabit_roi.py test_ayrim_yoksa_kutu_yoklugu_eksiklik_degildir gecti
+test_sabit_roi.py test_bos_referans_bos_yazar gecti
+test_sabit_roi.py test_buyuk_kutu_yuvayi_kaplar gecti
+test_sabit_roi.py test_govde_uyusmazsa_unknown gecti
+test_sabit_roi.py test_ilk_kare_e01_beklemez gecti
+test_sabit_roi.py test_kalibrasyon_ayrimi_ortusmede_yok gecti
+test_sabit_roi.py test_orb_yolu_ayri_kalir gecti
+test_sabit_roi.py test_yetersiz_yuva_kutuyu_full_yapmaz gecti
+test_sabit_roi.py test_yolo_celiskisi_eksik_yazmaz gecti
+test_segman_geometri.py test_eksik_segmanda_yanlis_dolu_yok kaldi
+test_segman_geometri.py test_geometri_karar_kodu_yazmaz kaldi
+test_segman_geometri.py test_ortu_gozlemi_eksik_yazmaz kaldi
+test_segman_geometri.py test_ortulu_yuva_bos_yazmaz kaldi
+test_segman_geometri.py test_yuva_bos_geometri_dogrulamazsa_unknown kaldi
+test_segman_pilot.py test_modul_v21_dosyasi_duruyor kaldi
+test_segman_pilot.py test_uretim_recetesi_degismedi gecti
+test_segman_pilot.py test_yardimci_siniflandirici_urun_modulunde_yok gecti
+test_segman_pilot.py test_yolo_kutu_bos_roi_unknown_kalir gecti
+test_sentetik_montaj.py test_sentetik_skor_resmi_degil gecti
+test_sentetik_montaj.py test_tespit_seti_kare_daire_kapisi gecti
+test_sentetik_montaj.py test_uretim_recetesi_olculmemis gecti
+test_state_graph.py test_bagimlilik_ve_sira_kenari_keser gecti
+test_state_graph.py test_bagli_parca_takiliyken_sokulmez gecti
+test_state_graph.py test_durum_degismez_ve_ayni_anahtar gecti
+test_state_graph.py test_erisim_engeli_ve_sokme gecti
+test_state_graph.py test_gecersiz_kapatma_kenari_yok gecti
+test_state_graph.py test_gorunurluk_montajdan_ayri gecti
+test_state_graph.py test_inspect_ve_access_kenar_uretmez gecti
+test_state_graph.py test_kenarlar_deterministik_sirada gecti
+test_state_graph.py test_sokup_takma_ayni_duruma_doner gecti
+test_state_graph.py test_tanimsiz_kimlik_kenar_olmaz gecti
+test_state_graph.py test_unknown_varsayilmaz gecti
+test_ui_live.py test_atomik_yazim gecti
+test_ui_live.py test_ekran_kaynagi gecti
+test_ui_live.py test_eski_ve_beklenen_gizli gecti
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53704)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53714)
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.10/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.10/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/usr/lib/python3.10/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.10/http/server.py", line 421, in handle_one_request
+    method()
+Traceback (most recent call last):
+  File "/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/src/ui_server.py", line 78, in do_GET
+    self.send_error(404)
+  File "/usr/lib/python3.10/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.10/http/server.py", line 488, in send_error
+    self.wfile.write(body)
+  File "/usr/lib/python3.10/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.10/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+  File "/usr/lib/python3.10/socketserver.py", line 747, in __init__
+    self.handle()
+ConnectionResetError: [Errno 104] Connection reset by peer
+  File "/usr/lib/python3.10/http/server.py", line 433, in handle
+    self.handle_one_request()
+----------------------------------------
+  File "/usr/lib/python3.10/http/server.py", line 421, in handle_one_request
+    method()
+  File "/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/src/ui_server.py", line 214, in do_GET
+    self.send_error(404)
+  File "/usr/lib/python3.10/http/server.py", line 488, in send_error
+    self.wfile.write(body)
+  File "/usr/lib/python3.10/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionResetError: [Errno 104] Connection reset by peer
+----------------------------------------
+test_ui_live.py test_otomatik_guncelleme_ve_kesinti gecti
+test_ui_live.py test_oturum_kronoloji_ve_kismi gecti
+test_ui_live.py test_temsil_ve_eksik_recovery gecti
+test_v19.py test_degerlendirme_bir_ornek gecti
+test_v19.py test_kutu_esleme gecti
+test_v19.py test_model_ozetleri kaldi
+test_v19.py test_o1_izi gecti
+test_v19.py test_windows_etiket_yolu kaldi
+test_verify.py test_basarili_duzeltme_skor_degildir gecti
+test_verify.py test_gecersiz_plan_ve_uretim_recetesi gecti
+test_verify.py test_hata_surer_ve_yeni_hata gecti
+test_verify.py test_kronoloji_kimlikten_ayri gecti
+test_verify.py test_oturum_ve_eski_nokta_ve_eski_gozlem gecti
+test_verify.py test_sira_kaniti_ve_e04 gecti
+test_verify.py test_tolerans_karsilastirici_ve_sira gecti
+test_verify.py test_unknown_ve_olcusuz_basari_yok gecti
+test_vision_adapter.py test_baglanti_ve_olay gecti
+test_vision_adapter.py test_bilinmeyen_kanit_kareyi_korur gecti
+test_vision_adapter.py test_model_kutu_kalibrasyon_sema gecti
+test_vision_adapter.py test_sema_ve_kutu gecti
+test_vision_adapter.py test_tekrar_ve_bosluk gecti
+test_vision_integration.py test_senaryo_hata_yazmaz kaldi
+test_vision_integration.py test_sinif_ve_kosullu_rulman gecti
+test_vision_integration.py test_test_egitim_kesisimi_yok kaldi
+test_yeni_kare.py test_ikinci_kare_yeni_karar_noktasi kaldi
+test_yeni_kare.py test_klasor_yuklemesi_hemen_degerlendirir kaldi
+test_yuva.py test_dogru_montaj_ortulu_ve_ayni_kare_e01_yazmaz gecti
+test_yuva.py test_dolu_bos_ortulu_kadraj_bulanik_referans gecti
+test_yuva.py test_gercek_goruntu_bos_yuva_yazmaz kaldi
+test_yuva.py test_ic_yaricap_ve_referans_uyusmazliginda_halka gecti
+test_yuva.py test_kutu_yoklugu_ve_dogrulanmamis_profil_e01_yazmaz gecti
+test_yuva.py test_referans_goruntu_bos_ve_ayni_kareyi_ayirir gecti
+test_yuva.py test_segman_iki_kare_mevcut_motor gecti
+test_yuva.py test_tek_kare_ayni_kare_iki_kare_ve_duzeltme gecti
+test_zincir.py test_ayni_kare_hala_tek gecti
+test_zincir.py test_celiski_unknown gecti
+test_zincir.py test_e04_erken_kapatma_plani gecti
+test_zincir.py test_ek_senaryolar_ve_uretim_sifir gecti
+test_zincir.py test_fiziksel_oynatma_bayraksiz gecti
+test_zincir.py test_recheck_yeni_kanit gecti
+test_zincir.py test_yeni_oturum_bellegi_siler gecti
+OZET {"gecti": 205, "kaldi": 16, "ice_aktarma_hatasi": 2}

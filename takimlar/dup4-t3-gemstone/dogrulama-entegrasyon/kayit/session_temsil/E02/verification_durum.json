@@ -1,0 +1,18 @@
+{
+  "mesaj": {
+    "schema_version": "1.3.0",
+    "session_id": "session_temsil",
+    "decision_point_id": "E02",
+    "plan_id": "plan-E02",
+    "new_observation_ids": [
+      "kare_E02R"
+    ],
+    "result": "SUCCESS",
+    "unresolved_errors": [],
+    "timestamp_ms": 3000
+  },
+  "neden": "basari",
+  "uygulandi": false,
+  "gercek_basari": false,
+  "temsil": true
+}

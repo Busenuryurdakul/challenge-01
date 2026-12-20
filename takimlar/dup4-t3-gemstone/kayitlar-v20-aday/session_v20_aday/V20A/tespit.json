@@ -1,0 +1,89 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_aday",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "S1",
+      "bbox": [
+        61,
+        257,
+        584,
+        398
+      ],
+      "confidence": 0.9633381366729736,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_aday-1-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_aday",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "B1",
+      "bbox": [
+        251,
+        249,
+        344,
+        388
+      ],
+      "confidence": 0.9604657292366028,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_aday-1-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_aday",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "W1",
+      "bbox": [
+        307,
+        269,
+        365,
+        381
+      ],
+      "confidence": 0.8140807151794434,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_aday-1-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_aday",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "C1",
+      "bbox": [
+        328,
+        286,
+        394,
+        369
+      ],
+      "confidence": 0.9114654064178467,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_aday-1-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_aday",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "K1",
+      "bbox": [
+        429,
+        43,
+        640,
+        235
+      ],
+      "confidence": 0.9702197313308716,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_aday-1-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

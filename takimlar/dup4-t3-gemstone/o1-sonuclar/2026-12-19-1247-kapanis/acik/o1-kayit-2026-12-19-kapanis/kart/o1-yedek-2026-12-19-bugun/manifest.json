@@ -1,0 +1,100 @@
+{
+  "dosya_sayisi": 19,
+  "dosyalar": [
+    {
+      "yol": "ortam/kimlik.txt",
+      "bayt": 2676,
+      "sha256": "ec63616b225e8be4e3412a5893dfa88b7f5e4e1b3b927fb2c7f33bb8e6ea2e63"
+    },
+    {
+      "yol": "ortam/python.json",
+      "bayt": 325,
+      "sha256": "d90b4d699e2de2c45a4d7e4586aa5806002a862ee904bd53eed510603e93d26d"
+    },
+    {
+      "yol": "sonuclar/aktarim/README.txt",
+      "bayt": 84,
+      "sha256": "558661e3724730b91f72b094f13e8d038c5d52033a2baa47e606abf3d75535b4"
+    },
+    {
+      "yol": "sonuclar/aktarim/cpu/cpu.csv",
+      "bayt": 287,
+      "sha256": "276a28ca6836a65e95f09838273435c19eb772898642e1ac8588644c3b216cde"
+    },
+    {
+      "yol": "sonuclar/aktarim/cpu/cpu.json",
+      "bayt": 780,
+      "sha256": "d853c69a062d39a29acf8f42996857274e9b43aeb726c62dd90e8ec5bb118cee"
+    },
+    {
+      "yol": "sonuclar/aktarim/cpu/cpu_kareler.csv",
+      "bayt": 1328,
+      "sha256": "bd82d17504cae2de7524128eac41ca0acffd78f09dd42a5788594aae23ebd243"
+    },
+    {
+      "yol": "sonuclar/aktarim/kart_kontrol.json",
+      "bayt": 1103,
+      "sha256": "df9d19cb9a07fe5def8d5265864a757413c41f3f460d9b7000a245b935846c6c"
+    },
+    {
+      "yol": "sonuclar/aktarim/o1_dogrulama/kart_kimlik.json",
+      "bayt": 2813,
+      "sha256": "dfbcd21b2610a32715e2bd60f18ae11bd946a719ff22ee651a63b35796d8c0c8"
+    },
+    {
+      "yol": "sonuclar/aktarim/paket_dogrulama.json",
+      "bayt": 1317,
+      "sha256": "1bce784f667f7fb338e32948d6d9a3a376760f3ac1537ce346c898acb28492ea"
+    },
+    {
+      "yol": "sonuclar/aktarim/tam_301/kart_301.csv",
+      "bayt": 257,
+      "sha256": "d3f5f7d62c6a3c14dfae401832345ca81fb4a91b37222fdb0e11aa49cee6938b"
+    },
+    {
+      "yol": "sonuclar/aktarim/tam_301/kart_301.json",
+      "bayt": 1514,
+      "sha256": "732bde9ecf3b91b3264fcf63c818f5171440a9a8fd2431fa9b7e415daae621ab"
+    },
+    {
+      "yol": "sonuclar/aktarim/tam_301/kart_301_hatali.json",
+      "bayt": 3627,
+      "sha256": "4ebbf2abbb7c2cd6254f607e0c03ef62497f091c5446fad531c2129a3ae1f6ac"
+    },
+    {
+      "yol": "sonuclar/aktarim/tam_301/kart_301_sinif.csv",
+      "bayt": 251,
+      "sha256": "741c6d2c3d7ae475104bd96a7399169c75766c1b98b8e6711885f25894f756c4"
+    },
+    {
+      "yol": "sonuclar/aktarim/tam_301/kart_301_tahminler.json",
+      "bayt": 169296,
+      "sha256": "82fb62fc445eb0f71419fbcfe7359554862405da7808c8aa9ef0b336ef8bbb33"
+    },
+    {
+      "yol": "sonuclar/aktarim/tidl/tidl_red.json",
+      "bayt": 422,
+      "sha256": "5ceee10b6b22f6951605aaaed9a15931b74101d0337b0fa4907429b6c8dfa14d"
+    },
+    {
+      "yol": "sonuclar/aktarim/tidl_derleme.json",
+      "bayt": 414,
+      "sha256": "6847d2cb429c7fd750d38d761a10cd75b15e9232135eb44b01de14846a552c6a"
+    },
+    {
+      "yol": "sonuclar/aktarim/tidl_dogrulama.json",
+      "bayt": 422,
+      "sha256": "5ceee10b6b22f6951605aaaed9a15931b74101d0337b0fa4907429b6c8dfa14d"
+    },
+    {
+      "yol": "sonuclar/dup4/cikti-o1/sonuc.durum.json",
+      "bayt": 78,
+      "sha256": "3f5d85a7503e6bc05d0df1ab44e0b7db49e77f98f72ca6b35e3534c710630311"
+    },
+    {
+      "yol": "sonuclar/dup4/kenar_kapilari.json",
+      "bayt": 1776,
+      "sha256": "37f81d0cc6e747b8c81b104a6c195a6f7cea6b56425a24ac7f797ff20e5a5faf"
+    }
+  ]
+}

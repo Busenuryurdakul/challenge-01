@@ -1,0 +1,80 @@
+{
+  "oturum": "2026-12-20-1610-tidl",
+  "kart": "o1-02",
+  "kart_acik_kaldi": true,
+  "yeniden_baslatma": false,
+  "ag_kesilmedi": true,
+  "commit_push_merge": false,
+  "yeni_egitim": false,
+  "urun_modeli": "v19 (degismedi)",
+  "v19_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "kart_tidl_baz": {
+    "model": "/opt/model_zoo/ONR-OD-8200-yolox-nano-lite-mmdet-coco-416x416 (TI hazir, takim modeli degil)",
+    "zaman": "2026-12-20T14:23+03:00",
+    "cekirdek": "C7x_1 (varsayilan)",
+    "offload": "283/283 dugum, 1 alt graf",
+    "tidl_p95_ms": 10.17,
+    "cpu_ms": 332,
+    "derleyen_araclar": "11_00_00_00",
+    "kanit": "kart/o1-tidl-2026-12-20/zoo_tidl.json"
+  },
+  "pc_derleme": {
+    "ortam": "Docker ubuntu:22.04, Python 3.10.12, onnxruntime_tidl 1.15.0, tidl_tools AM67A 11_00_06_00",
+    "tidl_tools_sha256": "24506b955d2059ebf6890d3b8be507dc0f3e427d2f54a99ead6eab762386e318",
+    "kalibrasyon": "o1-aktarim/kalibrasyon 24 goruntu; 40 ve 301 test setiyle kesisim 0",
+    "adimlar": [
+      {"deneme": 1, "sonuc": "BASARISIZ", "neden": "V19 ONNX dosyasinda value_info yok; 320/320 dugum 'Unknown input dimension' ile reddedildi", "kanit": "pc-derleme/derleme_1_sekilsiz.log"},
+      {"deneme": 2, "sonuc": "BASARISIZ", "neden": "sekil cikarimi sonrasi 314/320 dugum C7x; takim runtime.session derleme modunda saglayici kontrolunde durdu", "kanit": "pc-derleme/derleme_2_sekilli.log"},
+      {"deneme": 3, "sonuc": "BASARISIZ", "neden": "Docker varsayilan /dev/shm 64 MB; kalibrasyonda Bus error", "kanit": "pc-derleme/derleme_3_buserror.log"},
+      {"deneme": 4, "sonuc": "DURDURULDU", "neden": "YOLOv8 kod cozme dugumleri (DFL, kutu cozme, output0 birlestirme) TIDL alt grafina girdi; alt graf 1 kalibrasyonu 38 dk ilerlemedi. Ayrica 0-320 koordinat ile 0-1 skor ayni 8-bit tensorde nicemlenecekti", "kanit": "pc-derleme/derleme_3_kalibrasyon_takildi.log"},
+      {"deneme": 5, "sonuc": "DERLENDI", "ayrinti": "kod cozme ARM'da float (deny_list), 6 bas konvolusyonu 16-bit cikis; 293/320 dugum C7x, 2 alt graf; 464 s", "kanit": "pc-derleme/derleme_4_artifacts_v19_8bit_bas16.log, pc-derleme/artifacts_v19_8bit_bas16_rapor.json"}
+    ],
+    "sekilli_kopya": {
+      "sha256": "54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084",
+      "dugumler_ayni": true,
+      "agirliklar_ayni": true,
+      "cpu_cikti_max_abs_fark_24_goruntu": 0.0,
+      "kanit": "pc-derleme/sekil_raporu.json"
+    },
+    "pc_emulasyon": {
+      "sonuc": "CALISTI",
+      "cikti_sekil": [1, 9, 2100],
+      "not": "Yalniz yapisal kontrol, rastgele girdi; dogruluk olcumu degil",
+      "kanit": "pc-derleme/emulasyon_adim.json"
+    }
+  },
+  "kart_v19_tidl": {
+    "durum": "BASARISIZ",
+    "aktarim": "12/12 dosya SHA-256 OK",
+    "c7x_1": "15:28 tidl_dogrula.py ile varsayilan cekirdekte calisti; 25 dk futex beklemesi, sonlandirildi. Sonrasinda zoo modeli de C7x_1'de oturum kurarken takildi (adim/zoo_saglik.log)",
+    "c7x_2": "16:03 zoo modeli core_number=2 ile calisti (adim/zoo_c7x2.log). 16:04 V19 core_number=2: oturum kuruldu (2 alt graf, 293/320), ilk TIDL_subgraphRtInvoke cagrisinda takildi (adim/v19_c7x2.log)",
+    "ipc_echo_sonra": {"c7x_1": 0, "c7x_2": 0, "mcu2_0": 64},
+    "c7x_log": "acilistan sonra hata/istisna satiri yok (o1_remote_log_20.txt)",
+    "kok_neden_kaniti": "V19 artifact'lari C7x_2'de ilk cikarimda firmware'i kilitledi. C7x_1'in de ayni sekilde kilitlendigi zaman siralamasindan cikarim; dogrudan kanit yok",
+    "aday_nedenler": [
+      "Arac surumu: zoo 11_00_00_00 ile derlenmis ve calisiyor; V19 11_00_06_00 ile derlendi",
+      "16-bit cikis karisik hassasiyet (output_feature_16bit_names_list)",
+      "SPPF 5x5 MaxPool nedeniyle 2 alt graf ve araya giren ARM adimi"
+    ],
+    "tidl_aktif": false,
+    "o1_tidl_olcumu": false
+  },
+  "kart_durumu": {
+    "cpu_yolu": "SAGLAM: V19 CPU 1 goruntu 4 tespit 0.425 s (16:10)",
+    "c7x_hizlandirma": "KULLANILAMAZ: iki C7x IPC'ye yanit vermiyor; kurtarma icin remoteproc yeniden baslatma ya da kart yeniden acilisi gerekir",
+    "yapilmayan": "remoteproc stop/start ve reboot yapilmadi"
+  },
+  "hazir_aday_2": {
+    "ad": "artifacts_v19_8bit_t110000",
+    "araclar": "tidl_tools AM67A 11_00_00_00 (zoo ile ayni), sha256 64fb18bab551a09488794b0b1ab863c053bfc0c1769da237657b6d77b5986613",
+    "hassasiyet": "saf 8-bit, 16-bit cikis yok",
+    "offload": "293/320 dugum, 2 alt graf",
+    "durum": "PC'de derlendi; kartta denenmedi",
+    "kanit": "pc-derleme/derleme_5_artifacts_v19_8bit_t110000.log"
+  },
+  "test_edilemeyen": [
+    "V19 TIDL dogrulugu (40 ve 301) ve gecikme: C7x kilitli",
+    "11_00_00_00 araclariyla derlenen aday: kartta denenemedi"
+  ],
+  "agirlik_politikasi": "onnx ve bin dosyalari bu klasore konmadi; yalniz SHA-256 (kart/o1-tidl-2026-12-20/kart_agirlik_sha256.txt). Dosyalar C:/Users/MOSTER/tidl-derleme-2026-12-20 altinda, repo disinda."
+}

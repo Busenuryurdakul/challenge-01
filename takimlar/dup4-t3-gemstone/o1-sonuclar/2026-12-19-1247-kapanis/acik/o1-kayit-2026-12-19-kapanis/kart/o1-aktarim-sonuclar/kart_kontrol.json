@@ -1,0 +1,44 @@
+{
+  "kart": {
+    "sistem": "Linux",
+    "makine": "aarch64",
+    "python": "3.10.12",
+    "linux": true,
+    "aarch64": true,
+    "edgeai_env": true,
+    "o1_uzerinde": true,
+    "uid": 20043
+  },
+  "o1_probe": {
+    "o1_uzerinde": true,
+    "tidl_dogrulandi": false,
+    "metrik": null,
+    "izler": {
+      "env_dosyasi": true,
+      "edgeai_overlay": true,
+      "ubuntu_22_04": true,
+      "sdk_11_izi": true,
+      "makine_aarch64": true
+    },
+    "eksikler": [
+      "tidl_saglayici_calistirilmadi",
+      "kamera_kaydi_yok"
+    ],
+    "canli_kok": true
+  },
+  "uname_m": "aarch64",
+  "nproc": "4",
+  "free": "total        used        free      shared  buff/cache   available\nMem:           2.5Gi       476Mi        93Mi       8.0Mi       1.9Gi       1.9Gi\nSwap:             0B          0B          0B",
+  "onnxruntime": "1.15.0",
+  "saglayicilar": [
+    "TIDLExecutionProvider",
+    "TIDLCompilationProvider",
+    "CPUExecutionProvider"
+  ],
+  "tidl_listelendi": true,
+  "tidl_tools_path": null,
+  "tidl_aktif": false,
+  "o1_olcumu": false,
+  "metrik": null,
+  "neden": "cikarim_yapilmadi"
+}

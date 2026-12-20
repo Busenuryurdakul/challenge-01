@@ -1,0 +1,46 @@
+{
+  "o1_olcumu": false,
+  "tidl_aktif": false,
+  "bayraklar_true_yapilmadi": true,
+  "resmi_kurallar_degismedi": true,
+  "neden": {
+    "kart_izi": "o1-aktarim/olcum/ortak.py kart_izi() yalnizca Linux + aarch64 + /opt/t3-edgeai-env dosyasi varsa o1_uzerinde=true uretir",
+    "o1_probe": "edge/o1_probe.py env_dosyasi, overlay, Ubuntu 22.04 ve aarch64 ister; env_dosyasi ve sdk_11_izi bu oturumda yok",
+    "runtime": "src/vision/runtime.py yerel sure satirinda o1_olcumu her zaman false yazar",
+    "bu_oturum_betikleri": "cpu_perf.py ve tam_test.py TIDL kaniti olmadigi icin o1_olcumu=false birakti"
+  },
+  "kimlik_kaniti": {
+    "hostname": "o1-01",
+    "device_tree_model": "T3 Gemstone O1 Obsidian",
+    "compatible": "obsidian,am67a-t3-gem-o1 ti,j722s",
+    "cpu": "4x Cortex-A53",
+    "makine": "aarch64",
+    "cekirdek": "Linux o1-01 6.12.24-ti #1 SMP PREEMPT_RT",
+    "os": "Ubuntu 22.04.5 LTS",
+    "overlay": "k3-am67a-t3-gem-o1-edgeai-apps.dtbo",
+    "c7x_dsp": "remoteproc0 ve remoteproc1 running, firmware j722s-c71_0-fw / j722s-c71_1-fw"
+  },
+  "eksik_resmi_izler": {
+    "/opt": false,
+    "/opt/t3-edgeai-env": false,
+    "t3-gem-o1-edgeai_paketi": false,
+    "TIDL_TOOLS_PATH": null,
+    "TIDLExecutionProvider": false,
+    "TIDLCompilationProvider": false,
+    "libtidl": false,
+    "libtivision_apps.so": "kirik sembolik bag"
+  },
+  "cpu_olcumu": {
+    "yol": "CPUExecutionProvider",
+    "301_fps_tespit": 2.6507002027510813,
+    "301_gecikme_ort_ms": 377.2588084318741,
+    "301_f1": 0.9980732177263969,
+    "o1_olcumu": false
+  },
+  "tidl_olcumu": {
+    "yapildi": false,
+    "neden": "TIDLExecutionProvider listelenmedi; derleme ve TIDL cikarimi calistirilamadi",
+    "o1_olcumu": false,
+    "tidl_aktif": false
+  }
+}

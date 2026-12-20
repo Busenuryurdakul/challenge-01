@@ -1,0 +1,48 @@
+{
+  "libtivision": {
+    "/usr/lib/libtivision_apps.so": {
+      "exists": false,
+      "is_file": false,
+      "is_dir": false,
+      "is_symlink": true,
+      "hedef": null,
+      "boyut": null,
+      "icerik": null
+    },
+    "/lib/libtivision_apps.so": {
+      "exists": false,
+      "is_file": false,
+      "is_dir": false,
+      "is_symlink": true,
+      "hedef": null,
+      "boyut": null,
+      "icerik": null
+    }
+  },
+  "remoteproc": [
+    {
+      "ad": "remoteproc0",
+      "name": "7e000000.dsp",
+      "state": "running",
+      "firmware": "j722s-c71_0-fw"
+    },
+    {
+      "ad": "remoteproc1",
+      "name": "7e200000.dsp",
+      "state": "running",
+      "firmware": "j722s-c71_1-fw"
+    },
+    {
+      "ad": "remoteproc2",
+      "name": "79000000.r5f",
+      "state": "offline",
+      "firmware": "j722s-mcu-r5f0_0-fw"
+    },
+    {
+      "ad": "remoteproc3",
+      "name": "78400000.r5f",
+      "state": "running",
+      "firmware": "j722s-main-r5f0_0-fw"
+    }
+  ]
+}

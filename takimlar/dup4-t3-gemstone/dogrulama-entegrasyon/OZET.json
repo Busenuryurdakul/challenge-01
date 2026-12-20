@@ -1,0 +1,90 @@
+{
+  "temsil": true,
+  "fiziksel_basari": false,
+  "yolo": {
+    "satir_kutu": 4,
+    "gozlem_kutu": 4,
+    "visibility": [
+      "UNKNOWN"
+    ],
+    "assembly_state": [
+      "UNKNOWN"
+    ],
+    "risk": "UNVERIFIED",
+    "error_codes": [],
+    "kurtarma": "uretim_kapisi",
+    "parcalar": [
+      {
+        "part_id": "shaft_1",
+        "bbox": [
+          134,
+          235,
+          52,
+          58
+        ],
+        "confidence": 0.9754188060760498,
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "bearing_1",
+        "bbox": null,
+        "confidence": null,
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "washer_1",
+        "bbox": [
+          29,
+          240,
+          52,
+          51
+        ],
+        "confidence": 0.9895988702774048,
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "circlip_1",
+        "bbox": [
+          21,
+          17,
+          70,
+          72
+        ],
+        "confidence": 0.9645456075668335,
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "cover_1",
+        "bbox": [
+          220,
+          219,
+          92,
+          92
+        ],
+        "confidence": 0.9792807698249817,
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      }
+    ]
+  },
+  "temsil_e02": {
+    "producer": "decision_engine",
+    "error_codes": [
+      "E02"
+    ],
+    "plan": "PLAN_FOUND",
+    "uygulandi": false,
+    "verify": "SUCCESS",
+    "gercek_basari": false,
+    "dama": [
+      "E02"
+    ],
+    "adg_kenar": 4
+  },
+  "uretim_recete": "UNVERIFIED",
+  "ui_kayit": "C:\\Users\\MOSTER\\AppData\\Local\\Temp\\dup4-t79u-ui-kayit"
+}

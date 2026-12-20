@@ -1,0 +1,50 @@
+{
+  "decision_points": [
+    {
+      "decision_point_id": "T01",
+      "frame": "T01.jpg",
+      "timestamp_ms": 1000,
+      "event_type": "OBSERVE",
+      "visibility": {
+        "S1": "VISIBLE",
+        "B1": "VISIBLE",
+        "W1": "VISIBLE",
+        "C1": "VISIBLE",
+        "K1": "VISIBLE"
+      },
+      "occupancy": {
+        "W1": "EMPTY"
+      },
+      "occupancy_source": "human"
+    },
+    {
+      "decision_point_id": "T02",
+      "frame": "T02.jpg",
+      "timestamp_ms": 2000,
+      "event_type": "OBSERVE",
+      "visibility": {
+        "S1": "VISIBLE",
+        "B1": "VISIBLE",
+        "W1": "VISIBLE",
+        "C1": "VISIBLE",
+        "K1": "VISIBLE"
+      },
+      "occupancy": {
+        "W1": "EMPTY"
+      }
+    },
+    {
+      "decision_point_id": "T03",
+      "frame": "T03.jpg",
+      "timestamp_ms": 3000,
+      "event_type": "OBSERVE",
+      "visibility": {
+        "S1": "VISIBLE",
+        "B1": "VISIBLE",
+        "W1": "VISIBLE",
+        "C1": "VISIBLE",
+        "K1": "VISIBLE"
+      }
+    }
+  ]
+}

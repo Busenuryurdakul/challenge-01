@@ -1,0 +1,20 @@
+{
+  "kaynak": "/is/o1-aktarim/model/v19_best.onnx",
+  "kaynak_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "hedef": "/is/model_tidl/v19_best_sekilli.onnx",
+  "hedef_sha256": "54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084",
+  "kaynak_value_info": 0,
+  "hedef_value_info": 364,
+  "dugum_sayisi": [
+    353,
+    353
+  ],
+  "dugumler_ayni": true,
+  "agirliklar_ayni": true,
+  "opset": [
+    13
+  ],
+  "cpu_karsilastirma_goruntu": 24,
+  "cpu_cikti_max_abs_fark": 0.0,
+  "not": "Sadece sekil bilgisi eklendi. Urun modeli V19 degismedi."
+}
