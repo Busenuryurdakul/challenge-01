@@ -1,0 +1,77 @@
+2026-12-20T11:30:20+00:00
+=== sekil bilgisi ===
+{
+  "kaynak": "/is/o1-aktarim/model/v19_best.onnx",
+  "kaynak_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "hedef": "/is/model_tidl/v19_best_sekilli.onnx",
+  "hedef_sha256": "54d2a68d41eed7af8080242ef7d8dda8c04c4f3430c2e8033bad72ff6a6da084",
+  "kaynak_value_info": 0,
+  "hedef_value_info": 364,
+  "dugum_sayisi": [
+    353,
+    353
+  ],
+  "dugumler_ayni": true,
+  "agirliklar_ayni": true,
+  "opset": [
+    13
+  ],
+  "cpu_karsilastirma_goruntu": 24,
+  "cpu_cikti_max_abs_fark": 0.0,
+  "not": "Sadece sekil bilgisi eklendi. Urun modeli V19 degismedi."
+}
+=== V19 sekilli derleme 8 bit ===
+/is/tools/tidl_tools/tidl_graphVisualiser_runtimes.out: error while loading shared libraries: libcgraph.so.6: cannot open shared object file: No such file or directory
+[35;1m========================= [Model Compilation Started] =========================
+
+[0mModel compilation will perform the following stages:
+1. Parsing
+2. Graph Optimization
+3. Quantization & Calibration
+4. Memory Planning
+
+[35;1m============================== [Version Summary] ==============================
+
+[0m-------------------------------------------------------------------------------
+|          TIDL Tools Version          |              [32;1m11_00_06_00[0m             |
+-------------------------------------------------------------------------------
+|         C7x Firmware Version         |              [32;1m11_00_00_00[0m             |
+-------------------------------------------------------------------------------
+|            Runtime Version           |                [32;1m1.15.0[0m                |
+-------------------------------------------------------------------------------
+|          Model Opset Version         |                  [32;1m13[0m                  |
+-------------------------------------------------------------------------------
+
+[35;1m============================== [Parsing Started] ==============================
+
+[0m[33m[TIDL Import] [PARSER] WARNING: Network not identified as Object Detection network : (1) Ignore if network is not Object Detection network (2) If network is Object Detection network, please specify "model_type":"OD" as part of OSRT compilation options[0m
+
+------------------------- Subgraph Information Summary -------------------------
+-------------------------------------------------------------------------------
+|          Core           |      No. of Nodes       |   Number of Subgraphs   |
+-------------------------------------------------------------------------------
+| C7x                     |                     314 |                       4 |
+| CPU                     |                       6 |                       x |
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+|  Node   |       Node Name       |                                          Reason                                           |
+-------------------------------------------------------------------------------------------------------------------------------
+| MaxPool | /model.9/m/MaxPool    | Kernel size (5x5) with stride (1x1) not supported                                         |
+| MaxPool | /model.9/m_1/MaxPool  | Kernel size (5x5) with stride (1x1) not supported                                         |
+| MaxPool | /model.9/m_2/MaxPool  | Kernel size (5x5) with stride (1x1) not supported                                         |
+| Softmax | /model.23/dfl/Softmax | Only softmax along width and height axis is supported                                     |
+| Sub     | /model.23/Sub         | Constant tensor in Sub layer must be a number or 1D vector, only one dimension can be > 1 |
+| Sub     | /model.23/Sub_1       | Both inputs as variable are not supported in Sub                                          |
+-------------------------------------------------------------------------------------------------------------------------------
+[33m[TIDL Import]  WARNING: System command failed with return code : 32512. Skipping Runtimes GraphViz.[0m
+[35;1m============================= [Parsing Completed] =============================
+
+[0mTraceback (most recent call last):
+  File "/is/o1-aktarim/olcum/tidl_derle.py", line 94, in <module>
+    main()
+  File "/is/o1-aktarim/olcum/tidl_derle.py", line 62, in main
+    oturum = session(str(argumanlar.model), "compile", str(argumanlar.artifacts), len(goruntuler))
+  File "/is/o1-aktarim/src/vision/runtime.py", line 34, in session
+    if mode!='cpu' and ep not in s.get_providers():raise RuntimeError('TIDL provider failed')
+RuntimeError: TIDL provider failed
+/is/derle2.sh: line 20:   104 Segmentation fault      python3 olcum/tidl_derle.py --model $IS/model_tidl/v19_best_sekilli.onnx --kalibrasyon kalibrasyon --artifacts $IS/cikti/artifacts_v19 --cikti $IS/cikti/rapor_v19

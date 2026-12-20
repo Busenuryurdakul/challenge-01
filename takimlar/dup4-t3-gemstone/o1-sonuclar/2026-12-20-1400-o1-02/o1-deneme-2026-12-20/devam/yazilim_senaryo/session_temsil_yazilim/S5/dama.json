@@ -1,0 +1,15 @@
+{
+  "session_id": "session_temsil_yazilim",
+  "session_status": "CLOSED",
+  "processed": [
+    "S5"
+  ],
+  "history": [
+    {
+      "decision_point_id": "S5",
+      "timestamp_ms": 5000,
+      "event_type": "CLOSE"
+    }
+  ],
+  "part_ids": []
+}

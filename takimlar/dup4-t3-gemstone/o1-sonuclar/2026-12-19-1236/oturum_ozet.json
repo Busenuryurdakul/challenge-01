@@ -1,0 +1,67 @@
+{
+  "oturum": "2026-12-19-1236",
+  "onceki_sonuclar_korundu": true,
+  "hostname": "o1-05",
+  "model": "T3 Gemstone O1 Obsidian",
+  "makine": "aarch64",
+  "os": "Ubuntu 22.04.5 LTS",
+  "sdk": "11_00_00",
+  "paket": "t3-gem-o1-edgeai 11.0-3~ubuntu22.04",
+  "model_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "v20_sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+  "urun_modeli": "v19",
+  "esik": 0.5,
+  "iou": 0.5,
+  "cpu_40": {
+    "fps": 2.531806312080135,
+    "gecikme_ort_ms": 380.2911349499823,
+    "gecikme_p95_ms": 397.1259300001293,
+    "ram_bayt": 202018816,
+    "kutu_f1": 0.9839228295819936,
+    "dogru": 153,
+    "fazla": 3,
+    "kacan": 2,
+    "saglayici": "CPUExecutionProvider"
+  },
+  "cpu_301": {
+    "tp": 1295,
+    "fp": 3,
+    "fn": 2,
+    "f1": 0.9980732177263969,
+    "fps_tespit": 2.632063480800384,
+    "fps_uctan_uca": 2.57034347160304,
+    "gecikme_ort_ms": 379.9300462524977,
+    "gecikme_p95_ms": 382.6891099997738,
+    "ram_bayt": 203554816,
+    "saglayici": "CPUExecutionProvider"
+  },
+  "kapilar": {
+    "o1_uzerinde": true,
+    "model_yokken": "model_yok",
+    "model_varken_cikarim": "oturum_calistirilmadi",
+    "kamera": "kamera_acilmadi",
+    "karar": "karar_motoru_yok",
+    "hazir": false,
+    "uretim_kapisi_kapali": true,
+    "degerlendirme": "bagimsiz_test_yok",
+    "sonuc_json": false
+  },
+  "tidl": {
+    "saglayici_listelendi": true,
+    "tidl_tools_path": null,
+    "derleme": false,
+    "tidl_aktif": false,
+    "neden": "tidl_tools_path_yok"
+  },
+  "kamera": {
+    "video0": "wave5-dec",
+    "video1": "wave5-enc",
+    "yakalama_kamerasi": false
+  },
+  "yapilmayanlar": [
+    "kart yeniden baslatilmadi",
+    "ag kapatilarak cevrimdisi tekrar yapilmadi",
+    "fiziksel kamera baglanmadi",
+    "TIDL derleme araclari kartta yok"
+  ]
+}

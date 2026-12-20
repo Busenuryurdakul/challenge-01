@@ -1,0 +1,117 @@
+[adim 0.0s] oturum olusturuluyor tidl
+libtidl_onnxrt_EP loaded 0x5a320682ee70 
+Final number of subgraphs created are : 2, - Offloaded Nodes - 293, Total Nodes - 320 
+The soft limit is 10240
+The hard limit is 10240
+MEM: Init ... !!!
+MEM: Init ... Done !!!
+ 0.0s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+ 0.21s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+ 0.22s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+ 0.2578s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-1
+ 0.2600s:  VX_ZONE_INFO: [ownAddTargetKernelInternal:189] registered kernel vx_tutorial_graph.phase_rgb on target DSP_C7-2
+ 0.3744s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+ 0.3794s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+ 0.3860s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+ 0.3911s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+ 0.3951s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1 
+ 0.3987s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_2 
+ 0.4051s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_3 
+ 0.4119s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_4 
+ 0.4166s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_5 
+ 0.4213s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_6 
+ 0.4256s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_7 
+ 0.4304s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-1_PRI_8 
+ 0.4358s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2 
+ 0.4409s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_2 
+ 0.4468s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_3 
+ 0.4526s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_4 
+ 0.4583s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_5 
+ 0.4626s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_6 
+ 0.4673s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_7 
+ 0.4722s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DSP_C7-2_PRI_8 
+ 0.4788s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MCU2-0 
+ 0.4834s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_LDC1 
+ 0.4881s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC1 
+ 0.4924s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_MSC2 
+ 0.4967s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_VISS1 
+ 0.5028s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE1 
+ 0.5087s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE2 
+ 0.5132s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE3 
+ 0.5179s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CAPTURE4 
+ 0.5222s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY1 
+ 0.5264s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DISPLAY2 
+ 0.5311s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX 
+ 0.5353s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target CSITX2 
+ 0.5400s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_SDE 
+ 0.5460s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target DMPAC_DOF 
+ 0.5504s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target VPAC_FC 
+ 0.5557s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MCU1-0 
+ 0.5560s:  VX_ZONE_INFO: [tivxInit:152] Initialization Done !!!
+ 0.5562s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+[adim 0.1s] oturum hazir ['TIDLExecutionProvider', 'CPUExecutionProvider'] 0.12s
+[adim 1.5s] ilk cagri tamam 1337.1 ms
+[adim 86.3s] 50/341 goruntu
+[adim 177.6s] 100/341 goruntu
+[adim 248.5s] 150/341 goruntu
+[adim 318.5s] 200/341 goruntu
+[adim 388.0s] 250/341 goruntu
+[adim 457.6s] 300/341 goruntu
+[adim 519.5s] 341 goruntu bitti
+{
+  "mod": "tidl",
+  "setler": {
+    "test-seti": {
+      "dogru": 151,
+      "fazla": 0,
+      "kacan": 4,
+      "ornek": 40,
+      "kutu_f1": 0.9869,
+      "precision": 1.0,
+      "recall": 0.9742,
+      "model_ort_ms": 1663.3262,
+      "model_p50_ms": 1283.3956,
+      "model_p95_ms": 2604.9539,
+      "uctan_ort_ms": 1667.1441,
+      "uctan_p95_ms": 2612.8027,
+      "fps_model": 0.6012,
+      "fps_uctan": 0.5998
+    },
+    "kutu-test-seti": {
+      "dogru": 1291,
+      "fazla": 4,
+      "kacan": 6,
+      "ornek": 301,
+      "kutu_f1": 0.9961,
+      "precision": 0.9969,
+      "recall": 0.9954,
+      "model_ort_ms": 1486.2781,
+      "model_p50_ms": 1286.6438,
+      "model_p95_ms": 2596.129,
+      "uctan_ort_ms": 1489.1354,
+      "uctan_p95_ms": 2599.8573,
+      "fps_model": 0.6728,
+      "fps_uctan": 0.6715
+    }
+  },
+  "vm_son": {
+    "VmHWM": 203059200,
+    "VmRSS": 203059200
+  },
+  "tidl_aktif": true,
+  "tidl_dogrulama": {
+    "beklenen_alt_graf": 2,
+    "gorulen_alt_graf": 2,
+    "calistirma": 403,
+    "alt_graf_cagri": {
+      "TIDLExecutionProvider_TIDL_0_0_kernel_time": 403,
+      "TIDLExecutionProvider_TIDL_1_1_kernel_time": 403
+    }
+  }
+}
+[adim 520.9s] bitti
+MEM: Deinit ... !!!
+MEM: Alloc's: 64 alloc's of 42986600 bytes 
+MEM: Free's : 64 free's  of 42986600 bytes 
+MEM: Open's : 0 allocs  of 0 bytes 
+MEM: Deinit ... Done !!!

@@ -1,0 +1,7 @@
+{
+  "hostname": "o1-01",
+  "makine": "aarch64",
+  "model": "T3 Gemstone O1 Obsidian",
+  "edgeai_env": false,
+  "opt_var": false
+}

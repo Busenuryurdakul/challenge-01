@@ -1,0 +1,122 @@
+[
+    {
+        "test":  "test_app.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_assembly_evidence.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_assembly_recipe.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_assembly_scenarios.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_contracts.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_dataset.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_decision.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_decision_integration.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_edge.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_evaluation.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_evaluation_runner.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_final_integration.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_kanit_zincir.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_mcra.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_metrics.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_o1_probe.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_pipeline.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_positive_integration.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_quality_guards.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_recover.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_recovery_pipeline.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_roi_cozunurluk.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_state_graph.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_temsil_zincir.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_uctan_uca.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_ui_live.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_v19.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_verify.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_vision_adapter.py",
+        "kod":  0
+    },
+    {
+        "test":  "test_yuva_kaniti.py",
+        "kod":  0
+    }
+]

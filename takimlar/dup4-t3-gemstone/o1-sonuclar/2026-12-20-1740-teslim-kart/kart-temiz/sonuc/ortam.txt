@@ -1,0 +1,8 @@
+tarih=2026-12-20T17:46:05+03:00
+paket=teslim_temiz.tar.gz 6a6bfe74cc4d8029
+o1-05
+ 17:46:05 up 50 min,  0 users,  load average: 0.35, 0.20, 0.28
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/o1-aktarim/model/v19_best.onnx
+ort 1.15.0 cv2 4.5.4 numpy 1.26.4
+301
+ 17:49:12 up 53 min,  0 users,  load average: 2.28, 1.13, 0.63

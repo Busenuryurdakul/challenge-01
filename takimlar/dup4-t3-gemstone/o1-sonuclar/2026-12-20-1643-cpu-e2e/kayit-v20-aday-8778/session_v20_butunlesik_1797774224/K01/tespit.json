@@ -1,0 +1,89 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797774224",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "S1",
+      "bbox": [
+        64,
+        258,
+        577,
+        397
+      ],
+      "confidence": 0.9591020345687866,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774224-1-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774224",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "B1",
+      "bbox": [
+        250,
+        248,
+        343,
+        387
+      ],
+      "confidence": 0.9513123631477356,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774224-1-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774224",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "W1",
+      "bbox": [
+        307,
+        269,
+        364,
+        380
+      ],
+      "confidence": 0.8329490423202515,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774224-1-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774224",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "C1",
+      "bbox": [
+        327,
+        286,
+        393,
+        369
+      ],
+      "confidence": 0.9079339504241943,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774224-1-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797774224",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "K1",
+      "bbox": [
+        429,
+        43,
+        639,
+        235
+      ],
+      "confidence": 0.9654520750045776,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797774224-1-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

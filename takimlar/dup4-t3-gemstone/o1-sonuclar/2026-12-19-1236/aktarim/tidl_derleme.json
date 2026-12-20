@@ -1,0 +1,21 @@
+{
+  "kart": {
+    "sistem": "Linux",
+    "makine": "aarch64",
+    "python": "3.10.12",
+    "linux": true,
+    "aarch64": true,
+    "edgeai_env": true,
+    "o1_uzerinde": true,
+    "uid": 20043
+  },
+  "saglayicilar": [
+    "TIDLExecutionProvider",
+    "TIDLCompilationProvider",
+    "CPUExecutionProvider"
+  ],
+  "tidl_tools_path": null,
+  "o1_olcumu": false,
+  "derleme": false,
+  "neden": "tidl_tools_path_yok"
+}

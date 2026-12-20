@@ -1,0 +1,98 @@
+{
+  "hazir_sabit_false": true,
+  "hazir_yorum": "decision_engine.py olmadığı için üretim motoru hazır değildir.",
+  "decision_engine_py": [],
+  "bos_hazir": false,
+  "bos_recete": true,
+  "bos_karar_hatasi": "karar_motoru_yok",
+  "receteli_hazir": false,
+  "temsil_hazir": false,
+  "receteli_karar_uretildi": true,
+  "receteli_karar_hata": null,
+  "receteli_error_codes": [],
+  "receteli_risk": "UNVERIFIED",
+  "uretim_recete": {
+    "status": "UNVERIFIED",
+    "production_plan_allowed": false,
+    "role": "production",
+    "tolerance_mm": null
+  },
+  "uretim_hatti_nedenler": [
+    "recete_dogrulanmadi",
+    "kamera_yok",
+    "gorsel_modul_yok",
+    "karar_motoru_yok"
+  ],
+  "jsonschema_kullanici": "/home/busenuryurdakul/.local/lib/python3.10/site-packages/jsonschema",
+  "sys_path_bas": [
+    "/home/busenuryurdakul/dup4/src",
+    "/home/busenuryurdakul",
+    "/home/busenuryurdakul/dup4/src",
+    "/home/busenuryurdakul/.local/lib/python3.10/site-packages",
+    "/home/busenuryurdakul"
+  ],
+  "bagimlilik": {
+    "jsonschema": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/.local/lib/python3.10/site-packages/jsonschema/__init__.py"
+    },
+    "numpy": {
+      "ok": true,
+      "dosya": "/usr/local/lib/python3.10/dist-packages/numpy/__init__.py"
+    },
+    "cv2": {
+      "ok": true,
+      "dosya": "/usr/lib/python3/dist-packages/cv2.cpython-310-aarch64-linux-gnu.so"
+    },
+    "onnxruntime": {
+      "ok": true,
+      "dosya": "/usr/local/lib/python3.10/dist-packages/onnxruntime/__init__.py"
+    },
+    "decision.karar": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/decision/karar.py"
+    },
+    "decision.tespit": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/decision/tespit.py"
+    },
+    "decision.dama": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/decision/dama.py"
+    },
+    "decision.adg": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/decision/adg.py"
+    },
+    "recovery.recover": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/recovery/recover.py"
+    },
+    "recovery.verify": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/recovery/verify.py"
+    },
+    "vision.adapter": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/vision/adapter.py"
+    },
+    "vision.v19_gozlem": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/vision/v19_gozlem.py"
+    },
+    "core.zincir": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/core/zincir.py"
+    },
+    "core.contracts": {
+      "ok": true,
+      "dosya": "/home/busenuryurdakul/dup4/src/core/contracts.py"
+    }
+  },
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "kok_neden": {
+    "hazir_false": "KararBaglanti.hazir() sabit False doner; import hatasi degildir.",
+    "karar_motoru_yok": "Kart kapisi KararBaglanti() recetesiz kuruldu; karar() recete yokken karar_motoru_yok firlatir. Recete verilince mevcut decision.karar.karar_uret calisir.",
+    "uretim_hatti": "Hatti production yolunda karar_motoru None oldugu icin nedenlere karar_motoru_yok eklenir. Bu, decision.karar modulunun yoklugu degildir."
+  }
+}

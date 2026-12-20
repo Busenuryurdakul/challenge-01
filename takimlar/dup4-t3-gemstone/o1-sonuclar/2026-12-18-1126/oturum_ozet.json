@@ -1,0 +1,58 @@
+{
+  "oturum": "2026-12-18-1126",
+  "onceki_sonuclar_korundu": true,
+  "model_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "esik": 0.5,
+  "iou": 0.5,
+  "nms_iou": 0.45,
+  "runtime_threads": 2,
+  "o1_olcumu": false,
+  "tidl_aktif": false,
+  "cpu_karsilastirma_40": {
+    "ort_t1": {"fps": 1.5357, "ort_ms": 651.18, "p95_ms": 693.79, "cikarim_ms": 634.46},
+    "ort_t2": {"fps": 2.6315, "ort_ms": 380.01, "p95_ms": 393.60, "cikarim_ms": 361.96},
+    "ort_t4": {"fps": 3.9387, "ort_ms": 253.89, "p95_ms": 271.88, "cikarim_ms": 229.68},
+    "opencv_t1": {"fps": 1.2089, "ort_ms": 827.22, "p95_ms": 841.47, "cikarim_ms": 807.35},
+    "opencv_t2": {"fps": 2.1944, "ort_ms": 455.70, "p95_ms": 466.77, "cikarim_ms": 438.27},
+    "opencv_t4": {"fps": 3.7019, "ort_ms": 270.13, "p95_ms": 280.17, "cikarim_ms": 253.61}
+  },
+  "kart_301": {
+    "tp": 1295,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.99768875192604,
+    "recall": 0.9984579799537394,
+    "f1": 0.9980732177263969,
+    "fps_tespit": 2.6507002027510813,
+    "fps_uctan_uca": 2.6133016569829226,
+    "gecikme_ort_ms": 377.2588084318741,
+    "gecikme_p95_ms": 379.82744999953866,
+    "ram_bayt": 127119360,
+    "hatali": ["s59_v4_kare_0013.jpg", "s59_v8_kare_0055.jpg", "v1_kare_0004.jpg", "yesil.png"]
+  },
+  "pc_301": {
+    "tp": 1295,
+    "fp": 3,
+    "fn": 2,
+    "f1": 0.9980732177263969,
+    "fps_tespit": 77.6056216395637,
+    "gecikme_ort_ms": 12.885664451532406,
+    "gecikme_p95_ms": 14.10640001995489,
+    "ram_bayt": 143597568
+  },
+  "pc_ilk40": {
+    "f1": 1.0,
+    "tp": 176,
+    "fp": 0,
+    "fn": 0,
+    "ram_bayt_duzeltilmis": 117489664
+  },
+  "kalan_eksikler": [
+    "t3-gem-o1-edgeai ve /opt/t3-edgeai-env yok",
+    "TIDLExecutionProvider yok, TIDL derleme/cikarim yapilamadi",
+    "libtivision_apps.so kirik bag",
+    "resmi o1_olcumu bayragi false kaldi",
+    "kamera kaydi yok",
+    "uretim runtime hala 2 thread; 4 thread olcumu ayri kaydedildi"
+  ]
+}

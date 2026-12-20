@@ -1,0 +1,84 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797636734",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "S1",
+      "bbox": [
+        48,
+        277,
+        451,
+        401
+      ],
+      "confidence": 0.9373380541801453,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797636734-1-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797636734",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "B1",
+      "bbox": [
+        271,
+        270,
+        349,
+        375
+      ],
+      "confidence": 0.9328194856643677,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797636734-1-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797636734",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "W1",
+      "bbox": [
+        327,
+        277,
+        362,
+        354
+      ],
+      "confidence": 0.6903554201126099,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797636734-1-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797636734",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "C1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797636734-1-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797636734",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "K1",
+      "bbox": [
+        331,
+        115,
+        438,
+        227
+      ],
+      "confidence": 0.9241733551025391,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797636734-1-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

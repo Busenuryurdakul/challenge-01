@@ -1,0 +1,51 @@
+{
+  "session_id": "session_v20_butunlesik_1797637154",
+  "session_status": "CLOSED",
+  "processed": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06"
+  ],
+  "history": [
+    {
+      "decision_point_id": "K01",
+      "timestamp_ms": 1000,
+      "event_type": "OBSERVE"
+    },
+    {
+      "decision_point_id": "K02",
+      "timestamp_ms": 2000,
+      "event_type": "OBSERVE"
+    },
+    {
+      "decision_point_id": "K03",
+      "timestamp_ms": 3000,
+      "event_type": "REMOVE"
+    },
+    {
+      "decision_point_id": "K04",
+      "timestamp_ms": 4000,
+      "event_type": "INSTALL"
+    },
+    {
+      "decision_point_id": "K05",
+      "timestamp_ms": 5000,
+      "event_type": "RECHECK"
+    },
+    {
+      "decision_point_id": "K06",
+      "timestamp_ms": 6000,
+      "event_type": "CLOSE"
+    }
+  ],
+  "part_ids": [
+    "bearing_1",
+    "circlip_1",
+    "cover_1",
+    "shaft_1",
+    "washer_1"
+  ]
+}

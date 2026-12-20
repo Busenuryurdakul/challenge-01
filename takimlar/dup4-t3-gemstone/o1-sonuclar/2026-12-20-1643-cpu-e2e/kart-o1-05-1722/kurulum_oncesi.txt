@@ -1,0 +1,8 @@
+tarih=2026-12-20T17:14:02+03:00
+o1-05
+ 17:14:02 up 18 min,  0 users,  load average: 0.06, 0.11, 0.15
+dpkg-query: no packages found matching t3-gem-o1-edgeai
+ls: cannot access '/opt/t3-edgeai-env': No such file or directory
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'jsonschema'

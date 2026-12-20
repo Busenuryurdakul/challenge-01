@@ -1,0 +1,2 @@
+motor,threads,ornek_sayisi,fps_tespit,fps_uctan_uca,gecikme_ort_ms,gecikme_p95_ms,ram_bayt,on_isleme_ms,cikarim_ms,nms_ms,son_isleme_ms
+opencv_dnn_cpu,1,40,1.2088722551074735,1.1953264373538266,827.217264500041,841.4717469995594,139755520,8.796438350009339,807.3531231749485,3.0145946501306753,7.940216374936426

@@ -1,0 +1,69 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v20_butunlesik_1797788184",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "S1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797788184-1-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797788184",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "B1",
+      "bbox": [
+        227,
+        119,
+        303,
+        194
+      ],
+      "confidence": 0.9332680106163025,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797788184-1-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797788184",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "W1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797788184-1-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797788184",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "C1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797788184-1-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v20_butunlesik_1797788184",
+      "frame_id": "1",
+      "timestamp_ms": 1000,
+      "part_id": "K1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797788184-1-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

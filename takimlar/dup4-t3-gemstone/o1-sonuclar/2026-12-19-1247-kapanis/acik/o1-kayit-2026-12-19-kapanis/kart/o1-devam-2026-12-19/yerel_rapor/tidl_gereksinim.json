@@ -1,0 +1,44 @@
+{
+  "kart_sdk": "11_00_00",
+  "soc": "j722s",
+  "cihaz": "AM67A",
+  "firmware_paketi": "t3-edgeai-firmware 11.0.1",
+  "runtime": {
+    "arm-tidl-j722s": "11.0.0-2~ubuntu22.04",
+    "t3-onnxruntime": "1.15.0-3~ubuntu22.04",
+    "t3-gem-o1-edgeai": "11.0-3~ubuntu22.04"
+  },
+  "saglayicilar": [
+    "TIDLExecutionProvider",
+    "TIDLCompilationProvider",
+    "CPUExecutionProvider"
+  ],
+  "TIDL_TOOLS_PATH": null,
+  "tidl_model_import": false,
+  "tidl_tools_klasoru": false,
+  "derleme": false,
+  "tidl_aktif": false,
+  "neden": "tidl_tools_path_yok",
+  "uyumlu_arac": {
+    "depo": "TexasInstruments/edgeai-tidl-tools",
+    "sdk_ailesi": "11.00.xx.xx",
+    "varsayilan": "11_00_06_00",
+    "yama": "11_00_08_00",
+    "hedef_psdk": "J722S PSDK LINUX 11.00.00.08 / PSDK RTOS 11.00.00.06",
+    "kullanilmamasi_gereken": "master / 11.02 araclari; firmware ve kutuphane guncellemesi ister"
+  },
+  "derleme_yeri": "x86 PC",
+  "kart_uzerinde_derleme": false,
+  "dagitim": "Derlenen artifacts karta kopyalanir; cikarim TIDLExecutionProvider ile ayri oturumda yapilir.",
+  "yapilmayanlar": [
+    "TIDL_TOOLS_PATH kurulmadi",
+    "pip onnxruntime kurulmadi",
+    "firmware guncellenmedi",
+    "kart yeniden baslatilmadi",
+    "calisan CPU ortami degistirilmedi"
+  ],
+  "kanit": [
+    "tidl_ortam.txt",
+    "o1-sonuclar/2026-12-19-1240-yedek ortam/python.json"
+  ]
+}

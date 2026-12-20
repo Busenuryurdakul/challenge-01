@@ -1,0 +1,289 @@
+{
+  "sentetik": true,
+  "fiziksel_test": false,
+  "urun_modeli": false,
+  "v19_pt_sha256": "54365719df9cd14a13e45b69814a0748f3272067207f0dfa3837712be6821013",
+  "v19_onnx_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "aday_pt_bayt": 5433498,
+  "aday_pt_sha256": "74084221cd3f0ed2496fa77dae6ca01dce7a28e0f091a63720bf9ebd2d3b1ae9",
+  "onnx": {
+    "v19": {
+      "bayt": 10441808,
+      "sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      },
+      "runtime_session": true
+    },
+    "v20_pilot": {
+      "bayt": 10420402,
+      "sha256": "bef04ab81f77e7d4a55443de3b23fbf4952df99dfd3d878224f698182384be41",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      },
+      "runtime_session": true
+    },
+    "v20_aday": {
+      "bayt": 10420402,
+      "sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+      "girdi": {
+        "ad": "images",
+        "sekil": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "tip": "tensor(float)"
+      },
+      "cikti": {
+        "ad": "output0",
+        "sekil": [
+          1,
+          9,
+          2100
+        ],
+        "tip": "tensor(float)"
+      },
+      "runtime_session": true
+    }
+  },
+  "cpu": {
+    "v19": {
+      "kare": 120,
+      "ortalama_ms": 18.202027501441382,
+      "p95_ms": 23.70279998285696,
+      "cihaz": "cpu",
+      "ortam": "ayni yerel onnxruntime ve vision.runtime.detect",
+      "o1_olcumu": false,
+      "tidl": false
+    },
+    "v20_pilot": {
+      "kare": 120,
+      "ortalama_ms": 17.32287583266346,
+      "p95_ms": 23.09090000926517,
+      "cihaz": "cpu",
+      "ortam": "ayni yerel onnxruntime ve vision.runtime.detect",
+      "o1_olcumu": false,
+      "tidl": false
+    },
+    "v20_aday": {
+      "kare": 120,
+      "ortalama_ms": 20.079684997957276,
+      "p95_ms": 25.89529997203499,
+      "cihaz": "cpu",
+      "ortam": "ayni yerel onnxruntime ve vision.runtime.detect",
+      "o1_olcumu": false,
+      "tidl": false
+    }
+  },
+  "zincir": {
+    "urun_config_boyut": [
+      320,
+      320
+    ],
+    "urun_min_conf": 0.5,
+    "kutu_320": {
+      "kare": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\takimlar\\dup4-t3-gemstone\\kutu-test-seti\\goruntuler\\p00_s16_0.jpg",
+      "boyut": [
+        320,
+        320
+      ],
+      "schema_version": "1.3.0",
+      "parcalar": [
+        {
+          "part_id": "shaft_1",
+          "class_name": "shaft",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "bearing_1",
+          "class_name": "bearing",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "washer_1",
+          "class_name": "washer",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "circlip_1",
+          "class_name": "circlip",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "cover_1",
+          "class_name": "cover",
+          "bbox": null,
+          "confidence": null,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        }
+      ],
+      "kutu_sayisi": 0,
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "karar_risk": "UNVERIFIED",
+      "error_codes": [],
+      "assembly": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "hazir": false,
+      "recete": "UNVERIFIED",
+      "production_plan_allowed": false,
+      "kurtarma_neden": "uretim_kapisi",
+      "kurtarma_uygulandi": false,
+      "fiziksel_basari": false,
+      "adg_kenar": 0
+    },
+    "sentetik_urun_config": {
+      "uyumlu": false,
+      "neden": "ValueError: Recalibrate ROI resolution",
+      "not": "Urun vision.json boyutu 320. 600 kare 640. Config yazilmadi."
+    },
+    "sentetik_bellek_config": {
+      "kare": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01-vision-final\\takimlar\\dup4-t3-gemstone\\gelistirme\\v20\\veri\\images\\test\\dogru_montaj_o20_T01.jpg",
+      "boyut": [
+        640,
+        640
+      ],
+      "schema_version": "1.3.0",
+      "parcalar": [
+        {
+          "part_id": "shaft_1",
+          "class_name": "shaft",
+          "bbox": [
+            64,
+            258,
+            513,
+            139
+          ],
+          "confidence": 0.9589861035346985,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "bearing_1",
+          "class_name": "bearing",
+          "bbox": [
+            250,
+            248,
+            93,
+            139
+          ],
+          "confidence": 0.9516658782958984,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "washer_1",
+          "class_name": "washer",
+          "bbox": [
+            307,
+            269,
+            58,
+            111
+          ],
+          "confidence": 0.8290889263153076,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "circlip_1",
+          "class_name": "circlip",
+          "bbox": [
+            327,
+            286,
+            66,
+            83
+          ],
+          "confidence": 0.9081865549087524,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        },
+        {
+          "part_id": "cover_1",
+          "class_name": "cover",
+          "bbox": [
+            429,
+            43,
+            210,
+            192
+          ],
+          "confidence": 0.9657109379768372,
+          "visibility": "UNKNOWN",
+          "gap_mm": null
+        }
+      ],
+      "kutu_sayisi": 5,
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "karar_risk": "UNVERIFIED",
+      "error_codes": [],
+      "assembly": [
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      "hazir": false,
+      "recete": "UNVERIFIED",
+      "production_plan_allowed": false,
+      "kurtarma_neden": "uretim_kapisi",
+      "kurtarma_uygulandi": false,
+      "fiziksel_basari": false,
+      "adg_kenar": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+tarih=2026-12-20T17:21:48+03:00
+ii  arm-tidl-j722s     11.0.0-2~ubuntu22.04 arm64        TI TIDL runtime libraries for J722S — shared libraries and headers.
+ii  t3-edgeai-firmware 11.0.1               arm64        Edge AI remote core firmware for J722S based T3 Gemstone boards
+ii  t3-gem-o1-edgeai   11.0-3~ubuntu22.04   arm64        T3 EdgeAI development package with necessary libraries, header files and tools
+ii  t3-onnxruntime     1.15.0-3~ubuntu22.04 arm64        ONNX Runtime development headers and shared library for ARM64 architecture.
+-rwxr-xr-x 1 root root 912 Nov 30 12:53 /opt/t3-edgeai-env
+<string>:1: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+ort 1.15.0 ['TIDLExecutionProvider', 'TIDLCompilationProvider', 'CPUExecutionProvider'] cv2 4.5.4 numpy 1.26.4 jsonschema 4.26.0
+a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d  /home/busenuryurdakul/o1-aktarim/model/v19_best.onnx
+40

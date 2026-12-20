@@ -1,0 +1,15 @@
+{
+  "session_id": "session_001",
+  "session_status": "CLOSED",
+  "processed": [
+    "S6"
+  ],
+  "history": [
+    {
+      "decision_point_id": "S6",
+      "timestamp_ms": 6000,
+      "event_type": "CLOSE"
+    }
+  ],
+  "part_ids": []
+}

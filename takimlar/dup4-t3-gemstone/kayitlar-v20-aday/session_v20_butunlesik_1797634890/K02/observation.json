@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.3.0",
+  "session_id": "session_v20_butunlesik_1797634890",
+  "decision_point_id": "K02",
+  "frame_id": "2",
+  "timestamp_ms": 2000,
+  "source": "representative",
+  "event_type": "RECHECK",
+  "image": {
+    "width": 640,
+    "height": 640,
+    "path": "kayitlar-v20-aday/_kareler/session_v20_butunlesik_1797634890/K02/kare.jpg"
+  },
+  "parts": [
+    {
+      "part_id": "shaft_1",
+      "region_id": "shaft_seat",
+      "class_id": 0,
+      "class_name": "shaft",
+      "bbox": [
+        43,
+        257,
+        505,
+        123
+      ],
+      "confidence": 0.9455550909042358,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797634890-2-S1"
+    },
+    {
+      "part_id": "bearing_1",
+      "region_id": "bearing_seat",
+      "class_id": 1,
+      "class_name": "bearing",
+      "bbox": [
+        273,
+        257,
+        60,
+        121
+      ],
+      "confidence": 0.9843538999557495,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797634890-2-B1"
+    },
+    {
+      "part_id": "washer_1",
+      "region_id": "washer_seat",
+      "class_id": 2,
+      "class_name": "washer",
+      "bbox": [
+        323,
+        276,
+        29,
+        91
+      ],
+      "confidence": 0.9370957612991333,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797634890-2-W1"
+    },
+    {
+      "part_id": "circlip_1",
+      "region_id": "circlip_seat",
+      "class_id": 3,
+      "class_name": "circlip",
+      "bbox": [
+        334,
+        293,
+        53,
+        67
+      ],
+      "confidence": 0.9020639657974243,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797634890-2-C1"
+    },
+    {
+      "part_id": "cover_1",
+      "region_id": "cover_seat",
+      "class_id": 4,
+      "class_name": "cover",
+      "bbox": [
+        416,
+        88,
+        188,
+        132
+      ],
+      "confidence": 0.9420605301856995,
+      "visibility": "VISIBLE",
+      "gap_mm": null,
+      "evidence_id": "session_v20_butunlesik_1797634890-2-K1"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "mesaj": {
+    "schema_version": "1.3.0",
+    "session_id": "session_v20_butunlesik_1797774228",
+    "decision_point_id": "K02",
+    "plan_id": "plan-K02",
+    "status": "PLAN_FOUND",
+    "cost_model": "UNIFORM_BFS",
+    "addressed_error_codes": [
+      "E01",
+      "E03"
+    ],
+    "ordered_actions": [
+      {
+        "step": 1,
+        "action": "REMOVE",
+        "part_id": "cover_1",
+        "region_id": "cover_seat"
+      },
+      {
+        "step": 2,
+        "action": "INSTALL",
+        "part_id": "circlip_1",
+        "region_id": "circlip_seat"
+      },
+      {
+        "step": 3,
+        "action": "CLOSE",
+        "part_id": "cover_1",
+        "region_id": "cover_seat"
+      }
+    ],
+    "operation_count": 3,
+    "target_state": {
+      "bearing_1": "FULL",
+      "circlip_1": "FULL",
+      "cover_1": "FULL",
+      "shaft_1": "FULL",
+      "washer_1": "FULL"
+    }
+  },
+  "neden": "plan",
+  "arama_durumu": "PLAN_FOUND",
+  "uygulandi": false
+}

@@ -1,0 +1,1289 @@
+[
+  {
+    "senaryo": "dogru_montaj_doluluk_yok",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "VALID",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          61,
+          257,
+          523,
+          141
+        ],
+        "confidence": 0.9634466171264648
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          251,
+          249,
+          93,
+          139
+        ],
+        "confidence": 0.9608081579208374
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          307,
+          269,
+          58,
+          112
+        ],
+        "confidence": 0.8162479400634766
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          328,
+          286,
+          66,
+          83
+        ],
+        "confidence": 0.9117153882980347
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          429,
+          43,
+          211,
+          192
+        ],
+        "confidence": 0.9699802994728088
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.963,
+        "bbox": [
+          61,
+          257,
+          523,
+          141
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.961,
+        "bbox": [
+          251,
+          249,
+          93,
+          139
+        ]
+      },
+      {
+        "name": "washer",
+        "confidence": 0.816,
+        "bbox": [
+          307,
+          269,
+          58,
+          112
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.912,
+        "bbox": [
+          328,
+          286,
+          66,
+          83
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.97,
+        "bbox": [
+          429,
+          43,
+          211,
+          192
+        ]
+      }
+    ],
+    "kurtarma_status": "NOT_REQUIRED",
+    "kurtarma_neden": "hedef_zaten",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "hedef_zaten",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "dogru_montaj_operator_dolu",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "VALID",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          61,
+          257,
+          523,
+          141
+        ],
+        "confidence": 0.9634466171264648
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          251,
+          249,
+          93,
+          139
+        ],
+        "confidence": 0.9608081579208374
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          307,
+          269,
+          58,
+          112
+        ],
+        "confidence": 0.8162479400634766
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          328,
+          286,
+          66,
+          83
+        ],
+        "confidence": 0.9117153882980347
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          429,
+          43,
+          211,
+          192
+        ],
+        "confidence": 0.9699802994728088
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.963,
+        "bbox": [
+          61,
+          257,
+          523,
+          141
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.961,
+        "bbox": [
+          251,
+          249,
+          93,
+          139
+        ]
+      },
+      {
+        "name": "washer",
+        "confidence": 0.816,
+        "bbox": [
+          307,
+          269,
+          58,
+          112
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.912,
+        "bbox": [
+          328,
+          286,
+          66,
+          83
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.97,
+        "bbox": [
+          429,
+          43,
+          211,
+          192
+        ]
+      }
+    ],
+    "kurtarma_status": "NOT_REQUIRED",
+    "kurtarma_neden": "hedef_zaten",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "hedef_zaten",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "eksik_pul_doluluk_yok",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "UNVERIFIED",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ],
+        "confidence": 0.9013726711273193
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ],
+        "confidence": 0.9627858996391296
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "UNKNOWN",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ],
+        "confidence": 0.9585298299789429
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ],
+        "confidence": 0.9446343183517456
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.901,
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.963,
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.959,
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.945,
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ]
+      }
+    ],
+    "kurtarma_status": null,
+    "kurtarma_neden": "belirsiz",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "belirsiz",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "eksik_pul_operator_bos",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "FAULTY",
+    "error_codes": [
+      "E01",
+      "E03"
+    ],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "MISSING"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ],
+        "confidence": 0.9013726711273193
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ],
+        "confidence": 0.9627858996391296
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ],
+        "confidence": 0.9585298299789429
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ],
+        "confidence": 0.9446343183517456
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.901,
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.963,
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.959,
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.945,
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ]
+      }
+    ],
+    "kurtarma_status": "NO_VALID_PLAN",
+    "kurtarma_neden": "e03_kanit_yok",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "e03_kanit_yok",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "eksik_segman_doluluk_yok",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "UNVERIFIED",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "UNKNOWN",
+        "assembly_state": "UNKNOWN"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          61,
+          256,
+          521,
+          141
+        ],
+        "confidence": 0.9656442403793335
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          251,
+          249,
+          92,
+          139
+        ],
+        "confidence": 0.9626048803329468
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          306,
+          268,
+          62,
+          109
+        ],
+        "confidence": 0.941862940788269
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "UNKNOWN",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          428,
+          43,
+          212,
+          192
+        ],
+        "confidence": 0.9700264930725098
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.966,
+        "bbox": [
+          61,
+          256,
+          521,
+          141
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.963,
+        "bbox": [
+          251,
+          249,
+          92,
+          139
+        ]
+      },
+      {
+        "name": "washer",
+        "confidence": 0.942,
+        "bbox": [
+          306,
+          268,
+          62,
+          109
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.97,
+        "bbox": [
+          428,
+          43,
+          212,
+          192
+        ]
+      }
+    ],
+    "kurtarma_status": null,
+    "kurtarma_neden": "belirsiz",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "belirsiz",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "eksik_segman_operator_bos",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "FAULTY",
+    "error_codes": [
+      "E01",
+      "E03"
+    ],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "MISSING"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          61,
+          256,
+          521,
+          141
+        ],
+        "confidence": 0.9656442403793335
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          251,
+          249,
+          92,
+          139
+        ],
+        "confidence": 0.9626048803329468
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          306,
+          268,
+          62,
+          109
+        ],
+        "confidence": 0.941862940788269
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          428,
+          43,
+          212,
+          192
+        ],
+        "confidence": 0.9700264930725098
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.966,
+        "bbox": [
+          61,
+          256,
+          521,
+          141
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.963,
+        "bbox": [
+          251,
+          249,
+          92,
+          139
+        ]
+      },
+      {
+        "name": "washer",
+        "confidence": 0.942,
+        "bbox": [
+          306,
+          268,
+          62,
+          109
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.97,
+        "bbox": [
+          428,
+          43,
+          212,
+          192
+        ]
+      }
+    ],
+    "kurtarma_status": "PLAN_FOUND",
+    "kurtarma_neden": "plan",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "kanit_bekleniyor",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "duzeltme_once",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "FAULTY",
+    "error_codes": [
+      "E01",
+      "E03"
+    ],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "MISSING"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          45,
+          258,
+          502,
+          120
+        ],
+        "confidence": 0.9438885450363159
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          274,
+          257,
+          58,
+          120
+        ],
+        "confidence": 0.9672298431396484
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          334,
+          293,
+          53,
+          66
+        ],
+        "confidence": 0.8033344745635986
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          417,
+          89,
+          186,
+          130
+        ],
+        "confidence": 0.9464064836502075
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.944,
+        "bbox": [
+          45,
+          258,
+          502,
+          120
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.967,
+        "bbox": [
+          274,
+          257,
+          58,
+          120
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.803,
+        "bbox": [
+          334,
+          293,
+          53,
+          66
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.946,
+        "bbox": [
+          417,
+          89,
+          186,
+          130
+        ]
+      }
+    ],
+    "kurtarma_status": "NO_VALID_PLAN",
+    "kurtarma_neden": "e03_kanit_yok",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "e03_kanit_yok",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "duzeltme_sonra",
+    "hata": null,
+    "mod": "representative",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "VALID",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          43,
+          257,
+          505,
+          123
+        ],
+        "confidence": 0.9455550909042358
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          273,
+          257,
+          60,
+          121
+        ],
+        "confidence": 0.9843538999557495
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          323,
+          276,
+          29,
+          91
+        ],
+        "confidence": 0.9370957612991333
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          334,
+          293,
+          53,
+          67
+        ],
+        "confidence": 0.9020639657974243
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          416,
+          88,
+          188,
+          132
+        ],
+        "confidence": 0.9420605301856995
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.946,
+        "bbox": [
+          43,
+          257,
+          505,
+          123
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.984,
+        "bbox": [
+          273,
+          257,
+          60,
+          121
+        ]
+      },
+      {
+        "name": "washer",
+        "confidence": 0.937,
+        "bbox": [
+          323,
+          276,
+          29,
+          91
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.902,
+        "bbox": [
+          334,
+          293,
+          53,
+          67
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.942,
+        "bbox": [
+          416,
+          88,
+          188,
+          132
+        ]
+      }
+    ],
+    "kurtarma_status": "NOT_REQUIRED",
+    "kurtarma_neden": "hedef_zaten",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "hedef_zaten",
+    "dogrulama_kaynak": null
+  },
+  {
+    "senaryo": "uretim_eksik_pul",
+    "hata": null,
+    "mod": "production",
+    "cikarim_yapildi": true,
+    "fiziksel_basari": false,
+    "hazir": false,
+    "risk": "UNVERIFIED",
+    "error_codes": [],
+    "parts": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "MISSING"
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "assembly_state": "FULL"
+      }
+    ],
+    "gozlem": [
+      {
+        "part_id": "shaft_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ],
+        "confidence": 0.9013726711273193
+      },
+      {
+        "part_id": "bearing_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ],
+        "confidence": 0.9627858996391296
+      },
+      {
+        "part_id": "washer_1",
+        "visibility": "VISIBLE",
+        "bbox": null,
+        "confidence": null
+      },
+      {
+        "part_id": "circlip_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ],
+        "confidence": 0.9585298299789429
+      },
+      {
+        "part_id": "cover_1",
+        "visibility": "VISIBLE",
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ],
+        "confidence": 0.9446343183517456
+      }
+    ],
+    "tespit": [
+      {
+        "name": "shaft",
+        "confidence": 0.901,
+        "bbox": [
+          28,
+          243,
+          575,
+          159
+        ]
+      },
+      {
+        "name": "bearing",
+        "confidence": 0.963,
+        "bbox": [
+          288,
+          244,
+          107,
+          148
+        ]
+      },
+      {
+        "name": "circlip",
+        "confidence": 0.959,
+        "bbox": [
+          255,
+          284,
+          37,
+          91
+        ]
+      },
+      {
+        "name": "cover",
+        "confidence": 0.945,
+        "bbox": [
+          6,
+          4,
+          258,
+          279
+        ]
+      }
+    ],
+    "kurtarma_status": null,
+    "kurtarma_neden": "uretim_kapisi",
+    "adimlar": null,
+    "dogrulama_result": null,
+    "dogrulama_neden": "uretim_kapisi",
+    "dogrulama_kaynak": null
+  }
+]

@@ -1,0 +1,81 @@
+{
+  "sistem": {
+    "o1_iz": {
+      "o1_uzerinde": true,
+      "tidl_dogrulandi": false,
+      "metrik": null,
+      "izler": {
+        "env_dosyasi": true,
+        "edgeai_overlay": true,
+        "ubuntu_22_04": true,
+        "sdk_11_izi": true,
+        "makine_aarch64": true
+      },
+      "eksikler": [
+        "v13_onnx_yok",
+        "tidl_saglayici_calistirilmadi",
+        "kamera_kaydi_yok"
+      ],
+      "canli_kok": true
+    },
+    "giris_beyani": {
+      "genislik": 320,
+      "yukseklik": 320,
+      "beyan_320": true
+    },
+    "ortam": {
+      "onnxruntime": "VAR",
+      "surum": "1.15.0",
+      "saglayicilar": [
+        "TIDLExecutionProvider",
+        "TIDLCompilationProvider",
+        "CPUExecutionProvider"
+      ],
+      "tidl_listelendi": true,
+      "hizlandirma": "NOT_TESTED"
+    },
+    "kamera": {
+      "durum": "NOT_TESTED",
+      "arayuz": null,
+      "gstreamer_komutu": true,
+      "gstreamer_acildi": false,
+      "boru": null,
+      "kare": null
+    },
+    "model": {
+      "durum": "MODEL_YOK",
+      "girdiler": null,
+      "ciktilar": null,
+      "giris_320": null,
+      "cikarim_yapildi": false,
+      "neden": "model_yok"
+    },
+    "kalibrasyon": {
+      "durum": "NOT_TESTED",
+      "olculdu": false,
+      "matris": null,
+      "bozulma": null,
+      "piksel_mm": null,
+      "beyan_yoksayildi": false
+    },
+    "cikarim_yapildi": false,
+    "tidl_hizlandirma": "NOT_TESTED",
+    "metrik": null
+  },
+  "model": {
+    "durum": "MODEL_YOK",
+    "girdiler": null,
+    "ciktilar": null,
+    "giris_320": null,
+    "cikarim_yapildi": false,
+    "neden": "model_yok"
+  },
+  "kamera": {
+    "durum": "NOT_TESTED",
+    "arayuz": null,
+    "gstreamer_komutu": true,
+    "gstreamer_acildi": false,
+    "boru": null,
+    "kare": null
+  }
+}

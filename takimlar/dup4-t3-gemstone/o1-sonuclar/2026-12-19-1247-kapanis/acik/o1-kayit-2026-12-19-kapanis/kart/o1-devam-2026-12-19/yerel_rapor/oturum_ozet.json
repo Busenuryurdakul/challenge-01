@@ -1,0 +1,66 @@
+{
+  "oturum": "2026-12-19-1243",
+  "onceki_sonuclar_korundu": true,
+  "hostname": "o1-05",
+  "kart_acik_kaldi": true,
+  "yeniden_baslatma": false,
+  "ag_kesilmedi": true,
+  "commit_push_merge": false,
+  "yeni_egitim": false,
+  "urun_modeli": "v19",
+  "v19_sha256": "a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d",
+  "v21_sha256": "b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca",
+  "yedek": {
+    "tar_sha256": "f783b4c46207b3840dd42b469c9fd7b74c46ea4c0bddaea2cc51f7dd8e340198",
+    "dogrulandi": true
+  },
+  "karar": {
+    "hazir": false,
+    "hazir_neden": "KararBaglanti.hazir sabit False",
+    "karar_motoru_yok_neden": "KararBaglanti recetesiz kurulunca karar() recete yok hatasi verir; Hatti production karar_motoru None oldugu icin ayni kodu ekler",
+    "import_hatasi": false,
+    "recete_verilince_karar_uretildi": true,
+    "decision_engine_py": false
+  },
+  "zincir": {
+    "kaynak": "kayitli_gercek_goruntu",
+    "canli_kamera_testi": false,
+    "source": "representative",
+    "v19_kare": 6,
+    "v21_kare": 6,
+    "uretim_kurtarma": "uretim_kapisi",
+    "temsil_kurtarma": "belirsiz",
+    "fiziksel_basari": false
+  },
+  "e01_e04": {
+    "bagimsiz_oturum": false,
+    "neden": "bagimsiz_test_yok",
+    "mikro_f1": null,
+    "sonuc_json": false,
+    "yazilim_senaryosu_bagimsiz_degil": true
+  },
+  "v21_cpu_40": {
+    "kutu_f1": 0.7232704402515723,
+    "fps": 2.522075599729116,
+    "gecikme_ort_ms": 384.1872033999948,
+    "gecikme_p95_ms": 390.0387650000994,
+    "ram_bayt": 201416704,
+    "dogru": 115,
+    "fazla": 48,
+    "kacan": 40,
+    "saglayici": "CPUExecutionProvider",
+    "tidl_aktif": false
+  },
+  "tidl": {
+    "derleme": false,
+    "tidl_aktif": false,
+    "neden": "tidl_tools_path_yok"
+  },
+  "cevrimdisi": {
+    "durum": "PASS",
+    "yontem": "unshare --user --map-root-user --net",
+    "ssh_kesilmedi": true,
+    "host_ag_sonra": true
+  },
+  "kamera": "NOT_TESTED"
+}

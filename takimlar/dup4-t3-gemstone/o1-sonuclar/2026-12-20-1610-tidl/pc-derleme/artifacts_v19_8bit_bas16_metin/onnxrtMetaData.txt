@@ -1,0 +1,13 @@
+numGraphNodes=320
+0:subGraphName=subgraph_0
+0:numInputs=1
+0:numOutputs=3
+0:inputIdx=0
+0:inDataNames=images
+0:outDataNames=/model.4/cv2/act/Mul_output_0,/model.6/cv2/act/Mul_output_0,/model.9/cv1/act/Mul_output_0
+1:subGraphName=subgraph_1
+1:numInputs=6
+1:numOutputs=6
+1:inputIdx=0,1,2,3,24,34
+1:inDataNames=/model.9/cv1/act/Mul_output_0,/model.9/m/MaxPool_output_0,/model.9/m_1/MaxPool_output_0,/model.9/m_2/MaxPool_output_0,/model.6/cv2/act/Mul_output_0,/model.4/cv2/act/Mul_output_0
+1:outDataNames=/model.23/cv2.0/cv2.0.2/Conv_output_0,/model.23/cv3.0/cv3.0.2/Conv_output_0,/model.23/cv2.1/cv2.1.2/Conv_output_0,/model.23/cv3.1/cv3.1.2/Conv_output_0,/model.23/cv2.2/cv2.2.2/Conv_output_0,/model.23/cv3.2/cv3.2.2/Conv_output_0

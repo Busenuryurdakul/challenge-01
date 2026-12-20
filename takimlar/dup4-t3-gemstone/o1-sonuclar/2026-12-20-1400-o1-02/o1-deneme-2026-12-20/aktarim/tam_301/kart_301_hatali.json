@@ -1,0 +1,219 @@
+[
+  {
+    "goruntu": "s59_v4_kare_0013.jpg",
+    "fp": [
+      "bearing"
+    ],
+    "fn": [
+      "bearing"
+    ],
+    "tahmin": [
+      {
+        "name": "bearing",
+        "bbox": [
+          22,
+          336,
+          492,
+          652
+        ],
+        "center": [
+          257.0,
+          494.0
+        ],
+        "axis_deg": null,
+        "confidence": 0.8394547700881958
+      },
+      {
+        "name": "circlip",
+        "bbox": [
+          135,
+          151,
+          390,
+          332
+        ],
+        "center": [
+          262.5,
+          241.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.7684882879257202
+      }
+    ]
+  },
+  {
+    "goruntu": "s59_v8_kare_0055.jpg",
+    "fp": [],
+    "fn": [
+      "bearing"
+    ],
+    "tahmin": []
+  },
+  {
+    "goruntu": "v1_kare_0004.jpg",
+    "fp": [
+      "bearing"
+    ],
+    "fn": [],
+    "tahmin": [
+      {
+        "name": "bearing",
+        "bbox": [
+          960,
+          263,
+          1280,
+          623
+        ],
+        "center": [
+          1120.0,
+          443.0
+        ],
+        "axis_deg": null,
+        "confidence": 0.984190821647644
+      },
+      {
+        "name": "bearing",
+        "bbox": [
+          347,
+          361,
+          1021,
+          720
+        ],
+        "center": [
+          684.0,
+          540.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.8815633058547974
+      },
+      {
+        "name": "bearing",
+        "bbox": [
+          130,
+          526,
+          300,
+          685
+        ],
+        "center": [
+          215.0,
+          605.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.742296040058136
+      },
+      {
+        "name": "bearing",
+        "bbox": [
+          45,
+          0,
+          455,
+          201
+        ],
+        "center": [
+          250.0,
+          100.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.6673409938812256
+      }
+    ]
+  },
+  {
+    "goruntu": "yesil.png",
+    "fp": [
+      "shaft"
+    ],
+    "fn": [],
+    "tahmin": [
+      {
+        "name": "shaft",
+        "bbox": [
+          603,
+          162,
+          1041,
+          760
+        ],
+        "center": [
+          822.0,
+          461.0
+        ],
+        "axis_deg": 127.24,
+        "confidence": 0.8743070363998413
+      },
+      {
+        "name": "shaft",
+        "bbox": [
+          698,
+          70,
+          1221,
+          648
+        ],
+        "center": [
+          959.5,
+          359.0
+        ],
+        "axis_deg": 130.56,
+        "confidence": 0.6713066697120667
+      },
+      {
+        "name": "bearing",
+        "bbox": [
+          190,
+          31,
+          579,
+          462
+        ],
+        "center": [
+          384.5,
+          246.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.9604240655899048
+      },
+      {
+        "name": "washer",
+        "bbox": [
+          56,
+          486,
+          365,
+          724
+        ],
+        "center": [
+          210.5,
+          605.0
+        ],
+        "axis_deg": null,
+        "confidence": 0.9502264261245728
+      },
+      {
+        "name": "circlip",
+        "bbox": [
+          116,
+          779,
+          529,
+          1138
+        ],
+        "center": [
+          322.5,
+          958.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.8671144247055054
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          650,
+          721,
+          1182,
+          1194
+        ],
+        "center": [
+          916.0,
+          957.5
+        ],
+        "axis_deg": null,
+        "confidence": 0.9807019233703613
+      }
+    ]
+  }
+]

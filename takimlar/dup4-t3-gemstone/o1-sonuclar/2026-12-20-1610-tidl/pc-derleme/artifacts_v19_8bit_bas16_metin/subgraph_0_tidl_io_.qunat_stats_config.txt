@@ -1,0 +1,13 @@
+inFileFormat    = 1
+numFrames   = 24
+postProcType   = 0
+postProcDataId   = 0
+quantRangeUpdateFactor   = -1.000000
+inData   = /is/cikti/artifacts_v19_8bit_bas16/tempDir/subgraph_0_calib_raw_data.bin
+outData   = "/is/cikti/artifacts_v19_8bit_bas16/tempDir/subgraph_0_tidl_io__stats_tool_out.bin"
+netBinFile     = /is/cikti/artifacts_v19_8bit_bas16/tempDir/subgraph_0_tidl_net.bin
+ioConfigFile        = /is/cikti/artifacts_v19_8bit_bas16/tempDir/subgraph_0_tidl_io_1.bin
+writeTraceLevel        = 0
+debugTraceLevel        = 0
+traceDumpBaseName        = "/is/cikti/artifacts_v19_8bit_bas16/tempDir/subgraph_0_tidl_io_
+flowCtrl               = 35

@@ -1,0 +1,164 @@
+{
+  "kare": 600,
+  "oturum": 150,
+  "oturum_bolunmus": 0,
+  "boyut": {
+    "640x640": 600
+  },
+  "aile": {
+    "train": {
+      "dogru_montaj": 68,
+      "eksik_pul": 68,
+      "eksik_segman": 68,
+      "kismi_montaj": 68,
+      "erken_kapatma": 68,
+      "duzeltme": 68
+    },
+    "val": {
+      "dogru_montaj": 12,
+      "eksik_pul": 12,
+      "eksik_segman": 12,
+      "kismi_montaj": 12,
+      "erken_kapatma": 12,
+      "duzeltme": 12
+    },
+    "test": {
+      "dogru_montaj": 20,
+      "eksik_pul": 20,
+      "eksik_segman": 20,
+      "kismi_montaj": 20,
+      "erken_kapatma": 20,
+      "duzeltme": 20
+    }
+  },
+  "zaman": {
+    "train": {
+      "T01": 102,
+      "T02": 102,
+      "T03": 102,
+      "T04": 102
+    },
+    "val": {
+      "T01": 18,
+      "T02": 18,
+      "T03": 18,
+      "T04": 18
+    },
+    "test": {
+      "T01": 30,
+      "T02": 30,
+      "T03": 30,
+      "T04": 30
+    }
+  },
+  "kamera": {
+    "train": {
+      "4": 60,
+      "7": 48,
+      "2": 48,
+      "5": 52,
+      "0": 52,
+      "3": 48,
+      "6": 48,
+      "1": 52
+    },
+    "val": {
+      "7": 16,
+      "2": 16,
+      "5": 12,
+      "4": 4,
+      "0": 4,
+      "3": 8,
+      "6": 8,
+      "1": 4
+    },
+    "test": {
+      "0": 20,
+      "3": 16,
+      "6": 16,
+      "1": 20,
+      "4": 20,
+      "5": 12,
+      "7": 8,
+      "2": 8
+    }
+  },
+  "odak_mm": {
+    "train": {
+      "32": 60,
+      "38": 48,
+      "35": 48,
+      "40": 104,
+      "50": 48,
+      "48": 48,
+      "45": 52
+    },
+    "val": {
+      "38": 16,
+      "35": 16,
+      "40": 16,
+      "32": 4,
+      "50": 8,
+      "48": 8,
+      "45": 4
+    },
+    "test": {
+      "40": 32,
+      "50": 16,
+      "48": 16,
+      "45": 20,
+      "32": 20,
+      "38": 8,
+      "35": 8
+    }
+  },
+  "kutu": {
+    "train": {
+      "shaft": 408,
+      "bearing": 408,
+      "washer": 272,
+      "circlip": 340,
+      "cover": 372
+    },
+    "val": {
+      "shaft": 72,
+      "bearing": 72,
+      "washer": 48,
+      "circlip": 60,
+      "cover": 66
+    },
+    "test": {
+      "shaft": 120,
+      "bearing": 120,
+      "washer": 80,
+      "circlip": 100,
+      "cover": 110
+    }
+  },
+  "kare_sinif": {
+    "train": {
+      "shaft": 408,
+      "bearing": 408,
+      "washer": 272,
+      "circlip": 340,
+      "cover": 372
+    },
+    "val": {
+      "shaft": 72,
+      "bearing": 72,
+      "washer": 48,
+      "circlip": 60,
+      "cover": 66
+    },
+    "test": {
+      "shaft": 120,
+      "bearing": 120,
+      "washer": 80,
+      "circlip": 100,
+      "cover": 110
+    }
+  },
+  "beklenen_ama_gorunmeyen_kare": {},
+  "sentetik": true,
+  "fiziksel_test": false
+}

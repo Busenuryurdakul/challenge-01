@@ -1,0 +1,86 @@
+{
+  "kaynak": [
+    640,
+    640
+  ],
+  "model_giris": [
+    320,
+    320
+  ],
+  "config_size": [
+    320,
+    320
+  ],
+  "config_roi": [
+    0,
+    0,
+    320,
+    320
+  ],
+  "calibration": null,
+  "kutular": [
+    {
+      "part_id": "shaft_1",
+      "bbox": [
+        64,
+        258,
+        513,
+        139
+      ],
+      "confidence": 0.9589861035346985,
+      "visibility": "UNKNOWN",
+      "gap_mm": null
+    },
+    {
+      "part_id": "bearing_1",
+      "bbox": [
+        250,
+        248,
+        93,
+        139
+      ],
+      "confidence": 0.9516658782958984,
+      "visibility": "UNKNOWN",
+      "gap_mm": null
+    },
+    {
+      "part_id": "washer_1",
+      "bbox": [
+        307,
+        269,
+        58,
+        111
+      ],
+      "confidence": 0.8290889263153076,
+      "visibility": "UNKNOWN",
+      "gap_mm": null
+    },
+    {
+      "part_id": "circlip_1",
+      "bbox": [
+        327,
+        286,
+        66,
+        83
+      ],
+      "confidence": 0.9081865549087524,
+      "visibility": "UNKNOWN",
+      "gap_mm": null
+    },
+    {
+      "part_id": "cover_1",
+      "bbox": [
+        429,
+        43,
+        210,
+        192
+      ],
+      "confidence": 0.9657109379768372,
+      "visibility": "UNKNOWN",
+      "gap_mm": null
+    }
+  ],
+  "risk": "UNVERIFIED",
+  "recete": "UNVERIFIED",
+  "production_plan_allowed": false
+}

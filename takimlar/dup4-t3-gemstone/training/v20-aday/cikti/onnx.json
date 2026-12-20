@@ -1,0 +1,10 @@
+{
+  "dosya": "v20_aday_best.onnx",
+  "bayt": 10420402,
+  "sha256": "97137f40772eba10a0dff8def306157e2f6db0f6ef2bfb2404e3110e76d8d275",
+  "giris": [1, 3, 320, 320],
+  "cikis": [1, 9, 2100],
+  "pt_bayt": 5433498,
+  "pt_sha256": "74084221cd3f0ed2496fa77dae6ca01dce7a28e0f091a63720bf9ebd2d3b1ae9",
+  "urun_modeli": false
+}

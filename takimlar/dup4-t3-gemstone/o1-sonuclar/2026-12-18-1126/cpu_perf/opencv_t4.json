@@ -1,0 +1,43 @@
+{
+  "motor": "opencv_dnn_cpu",
+  "ornek_sayisi": 40,
+  "isinma": 3,
+  "isinma_ms": [
+    305.11353699967003,
+    264.8598199994012,
+    266.3655199994537
+  ],
+  "fps_tespit": 3.7018990765755535,
+  "fps_uctan_uca": 3.5826659890797803,
+  "gecikme_ort_ms": 270.13162145010483,
+  "gecikme_p95_ms": 280.1702759998079,
+  "uctan_uca_ort_ms": 279.0818732749358,
+  "uctan_uca_p95_ms": 303.90116200032935,
+  "sure_s": 11.164869993999673,
+  "ram_bayt": 145448960,
+  "asama_ort_ms": {
+    "on_isleme": 8.386863325017657,
+    "cikarim": 253.61290782493597,
+    "nms": 3.1605068499857225,
+    "son_isleme": 4.861531600045055
+  },
+  "fps_tutarlilik": {
+    "fps_tespit_1000_bolu_ort": 3.7018990765755535,
+    "fps_uctan_uca_n_bolu_sure": 3.5826659890797803,
+    "fark": 0.11923308749577322,
+    "neden": "imread ve dongu yuku uctan uca sureye girer, tespit suresine girmez"
+  },
+  "kopya": {
+    "prep_blob_kopya": true,
+    "imread_her_kare": true,
+    "model_yeniden_yukleme": false
+  },
+  "o1_olcumu": false,
+  "tidl_aktif": false,
+  "threads": 4,
+  "saglayicilar": [
+    "OpenCV-DNN-CPU"
+  ],
+  "oturum_kimlik": 281473231908352,
+  "model_yukleme_sayisi": 1
+}

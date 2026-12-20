@@ -1,0 +1,16 @@
+{
+  "v19": {
+    "kare": 22,
+    "ortalama_ms": 11.293636362428185,
+    "p95_ms": 12.710000009974465,
+    "cihaz": "cpu",
+    "ortam": "ayni yerel onnxruntime ve vision.runtime.detect"
+  },
+  "v20": {
+    "kare": 22,
+    "ortalama_ms": 11.876577270661734,
+    "p95_ms": 12.813399982405826,
+    "cihaz": "cpu",
+    "ortam": "ayni yerel onnxruntime ve vision.runtime.detect"
+  }
+}

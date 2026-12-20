@@ -1,0 +1,1568 @@
+{
+  "ozet": {
+    "gecti": 205,
+    "kaldi": 16,
+    "ice_aktarma_hatasi": 2
+  },
+  "sonuclar": [
+    {
+      "dosya": "test_app.py",
+      "test": "test_baglanti_algoritma_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_app.py",
+      "test": "test_giris_temsil_kaydi",
+      "durum": "gecti",
+      "sure_s": 0.147,
+      "hata": null
+    },
+    {
+      "dosya": "test_assembly_evidence.py",
+      "test": "test_bos_bolge_missing_olur",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_assembly_evidence.py",
+      "test": "test_doluluk_ve_kutu_full_degildir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_assembly_evidence.py",
+      "test": "test_e01_zinciri_karar_yardimcisina_baglanmaz",
+      "durum": "gecti",
+      "sure_s": 0.103,
+      "hata": null
+    },
+    {
+      "dosya": "test_assembly_evidence.py",
+      "test": "test_full_ve_partial_ayri_kanit_ister",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_assembly_evidence.py",
+      "test": "test_negatif_kanitlar",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_dataset.py",
+      "test": "test_bagimsiz_oturum_ve_kronoloji",
+      "durum": "gecti",
+      "sure_s": 0.012,
+      "hata": null
+    },
+    {
+      "dosya": "test_dataset.py",
+      "test": "test_eski_deneme_duruyor_ve_cevap_sizmiyor",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_dataset.py",
+      "test": "test_oturum_ayrimi_deterministik",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_dataset.py",
+      "test": "test_sinif_kilidi_ve_etiket",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_baglanti_semasi_ve_tekrar",
+      "durum": "gecti",
+      "sure_s": 0.081,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_dama_oturum_ve_zaman",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_dogru_montaj_valid_olmaz",
+      "durum": "gecti",
+      "sure_s": 0.042,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_eksik_parca_kaniti",
+      "durum": "gecti",
+      "sure_s": 0.161,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_kapatma_ihlali_ve_bos_kosul",
+      "durum": "gecti",
+      "sure_s": 0.159,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_kural_kimligi",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_mil_gorunmeyince_onceki_tam_kalir",
+      "durum": "gecti",
+      "sure_s": 0.291,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_olcu_karsilastiricilari",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_risk_kumesi",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_sinif_listesi",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_sira_ihlali_ve_bos_graf",
+      "durum": "gecti",
+      "sure_s": 0.145,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision.py",
+      "test": "test_tolerans_ihlali_ve_bos_olcu",
+      "durum": "gecti",
+      "sure_s": 0.162,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_basarisiz_ve_basarili_plan_yok",
+      "durum": "gecti",
+      "sure_s": 0.116,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_dogru_montaj_ve_uretim_kapisi",
+      "durum": "gecti",
+      "sure_s": 0.076,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_e01_bos_kutu_kod_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.06,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_e02_olculmemis_ve_bellek_kapisi",
+      "durum": "gecti",
+      "sure_s": 0.121,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_e03_ve_e01_birlikte_kod_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.059,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_e04_hedef_yok",
+      "durum": "gecti",
+      "sure_s": 0.062,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_kapanis_ve_tekrar",
+      "durum": "gecti",
+      "sure_s": 0.172,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_kapilar_kapali",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_ortulu_ve_bilinmeyen",
+      "durum": "gecti",
+      "sure_s": 0.116,
+      "hata": null
+    },
+    {
+      "dosya": "test_decision_integration.py",
+      "test": "test_yeniden_gozlem_plan_yok",
+      "durum": "gecti",
+      "sure_s": 0.101,
+      "hata": null
+    },
+    {
+      "dosya": "test_e01_kanit.py",
+      "test": "test_bu_karede_bos_yuva_kaniti_yoksa_otomatik_denmez",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_e01_kanit.py",
+      "test": "test_ekran_kanit_kaynagini_yazar",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_e01_kanit.py",
+      "test": "test_otomatik_bos_yuva_insan_dogrulamali_degildir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_e01_kanit.py",
+      "test": "test_temsili_kayit_ve_bos_karar",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_ayar_erisim_hatalari",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_bu_makine_cikarim_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 1.451,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_edge.py\", line 45, in test_bu_makine_cikarim_yazmaz\n    assert sonuc[\"o1_iz\"][\"o1_uzerinde\"] is False\nAssertionError\n"
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_cevrimdisi_cikarim_calismaz",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_dosya_izi_kart_sayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.754,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_giris_beyani",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_kalibrasyon_sayisi_tasinmaz",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_kamera_acilmaz",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_model_yok_ve_meta_cikarim_degil",
+      "durum": "gecti",
+      "sure_s": 0.758,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_onnxruntime_yoksa_liste_yok",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_oturum_cagrisi_yok",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_tidl_adi_hizlandirma_degildir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_edge.py",
+      "test": "test_yanlis_giris_cikarim_acmaz",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_arama_siniri_cozum_degildir",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_deneyler_ayni_noktada",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_gercek_cevap_sizintisi",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_islem_tasarrufu_ayni_durum",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_kurtarma_dosyalari_beklenen_okumaz",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_plan_found_fiziksel_degildir",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_resmi_sonuc_yazilmaz",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_sonuc_yok_paydada_kalir",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation.py",
+      "test": "test_verify_f1_disinda",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_eksik_model_ve_veri",
+      "durum": "gecti",
+      "sure_s": 0.015,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_karar_noktalari_ayri_ve_hafiza_korunur",
+      "durum": "gecti",
+      "sure_s": 0.084,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_kare_daire_resmi_sonuc_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_oturum_tahmin_payda_ve_sizinti",
+      "durum": "gecti",
+      "sure_s": 0.072,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_recete_ve_uygulama_kapisi",
+      "durum": "gecti",
+      "sure_s": 0.771,
+      "hata": null
+    },
+    {
+      "dosya": "test_evaluation_runner.py",
+      "test": "test_sonuc_bicimi_ve_basarisiz_calisma",
+      "durum": "gecti",
+      "sure_s": 0.028,
+      "hata": null
+    },
+    {
+      "dosya": "test_gozlem_talebi.py",
+      "test": "test_ayni_mesaj_tekrar_sayilir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_gozlem_talebi.py",
+      "test": "test_e01_talep_degildir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_gozlem_talebi.py",
+      "test": "test_mesajlar_ayri_ve_kodsuz",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_gozlem_talebi.py",
+      "test": "test_parlama_mesaji",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_gozlem_talebi.py",
+      "test": "test_yeterli_kanitta_talep_yok",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_inceleme_kayit.py",
+      "test": null,
+      "durum": "ice_aktarma_hatasi",
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 25, in main\n    tanim.loader.exec_module(modul)\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_inceleme_kayit.py\", line 14, in <module>\n    from oncelik_inceleme import liste_uret\nModuleNotFoundError: No module named 'oncelik_inceleme'\n"
+    },
+    {
+      "dosya": "test_kamera_liste.py",
+      "test": "test_liste_tum_indeksleri_tarar",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_mantik.py",
+      "test": "test_ayni_kare_ikinci_kanit_degil",
+      "durum": "gecti",
+      "sure_s": 0.08,
+      "hata": null
+    },
+    {
+      "dosya": "test_mantik.py",
+      "test": "test_fiziksel_bayrak_kapali",
+      "durum": "gecti",
+      "sure_s": 0.013,
+      "hata": null
+    },
+    {
+      "dosya": "test_mantik.py",
+      "test": "test_mantik_kodlari_ayrilir",
+      "durum": "gecti",
+      "sure_s": 2.601,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_arama_siniri_ayri",
+      "durum": "gecti",
+      "sure_s": 0.009,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_bagimlilik_ihlali",
+      "durum": "gecti",
+      "sure_s": 0.01,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_coklu_yol_en_kisa_ve_deterministik",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_e03_gecis_yoksa_basari_yok",
+      "durum": "gecti",
+      "sure_s": 0.012,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_e04_ve_belirsizlik_not_required_degil",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_eksik_parca",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_erisim_engeli_plani_yok",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_gecersiz_hedef_reddedilir",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_gecersiz_kapatma_ulasilamaz",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_kismi_montaj",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_ornek_karar_iki_adim",
+      "durum": "gecti",
+      "sure_s": 0.012,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_unknown_diger_parcaya_yayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_unknown_guvenli",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_unknown_inceleme_durumu_degistirmez",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_uretim_recetesi_plan_kurmaz",
+      "durum": "gecti",
+      "sure_s": 0.011,
+      "hata": null
+    },
+    {
+      "dosya": "test_mcra.py",
+      "test": "test_zaten_dogru",
+      "durum": "gecti",
+      "sure_s": 0.006,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_a_ayni_evreni_kullanir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_bos_kume_payda_sifir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_eksik_karar_noktasi",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_eksik_oturum",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_eslesmeyen_karar_noktasi",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_gecersiz_deney",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_mukemmel_tahmin",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_mukerrer_karar_noktasi",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_yanlis_negatif",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_metrics.py",
+      "test": "test_yanlis_pozitif",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_o1_probe.py",
+      "test": "test_bu_makine_kart_degildir",
+      "durum": "kaldi",
+      "sure_s": 0.003,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_o1_probe.py\", line 33, in test_bu_makine_kart_degildir\n    assert sonuc[\"o1_uzerinde\"] is False\nAssertionError\n"
+    },
+    {
+      "dosya": "test_o1_probe.py",
+      "test": "test_dosya_izi_kart_sayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.008,
+      "hata": null
+    },
+    {
+      "dosya": "test_o1_probe.py",
+      "test": "test_eksik_overlay_gorunur",
+      "durum": "gecti",
+      "sure_s": 0.009,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_beklenen_sizinti",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_gecersiz_mesaj",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_gercek_mod_durur",
+      "durum": "gecti",
+      "sure_s": 0.845,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_oturum_ve_kronoloji",
+      "durum": "gecti",
+      "sure_s": 0.088,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_recovery_yokken_neden_kalir",
+      "durum": "gecti",
+      "sure_s": 0.075,
+      "hata": null
+    },
+    {
+      "dosya": "test_pipeline.py",
+      "test": "test_temsil_akisi",
+      "durum": "gecti",
+      "sure_s": 0.087,
+      "hata": null
+    },
+    {
+      "dosya": "test_plan_sirasi.py",
+      "test": "test_eksik_segman_kapak_belirsizse_plan_yok",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_plan_sirasi.py",
+      "test": "test_eksik_segman_kapak_yoksa_takilir",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_plan_sirasi.py",
+      "test": "test_kalan_senaryolar_ve_dogrulama",
+      "durum": "gecti",
+      "sure_s": 0.783,
+      "hata": null
+    },
+    {
+      "dosya": "test_plan_sirasi.py",
+      "test": "test_sentetik_oturum_planlari",
+      "durum": "kaldi",
+      "sure_s": 0.007,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_plan_sirasi.py\", line 143, in test_sentetik_oturum_planlari\n    assert adim == sira\nAssertionError\n"
+    },
+    {
+      "dosya": "test_plan_sirasi.py",
+      "test": "test_yanlis_sira_ust_parca_once_sokulur",
+      "durum": "gecti",
+      "sure_s": 0.008,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_gozlem_hata_kodu_yok",
+      "durum": "gecti",
+      "sure_s": 0.171,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_kapilar_kapali",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_basarili_ve_yeniden_dogrulama",
+      "durum": "gecti",
+      "sure_s": 0.281,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_basarisiz_ve_eksik",
+      "durum": "gecti",
+      "sure_s": 0.189,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e01_e03_birlikte",
+      "durum": "gecti",
+      "sure_s": 0.029,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e01_plan",
+      "durum": "gecti",
+      "sure_s": 0.046,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e02_plan_dogrulanamaz",
+      "durum": "gecti",
+      "sure_s": 0.09,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e03_olay_sirasi_sonrasi",
+      "durum": "gecti",
+      "sure_s": 0.151,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e03_plan",
+      "durum": "gecti",
+      "sure_s": 0.029,
+      "hata": null
+    },
+    {
+      "dosya": "test_positive_integration.py",
+      "test": "test_karar_e04_hedef_yok",
+      "durum": "gecti",
+      "sure_s": 0.02,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_demo_listesi_sabit_sonuc_tasimaz",
+      "durum": "gecti",
+      "sure_s": 0.007,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_kapak_olayi_yeniden_kontrolden_sonra_gelir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_oturum_olcum_kart_basarisi_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.01,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_yakin_sinif_yuvayi_dolu_saymaz",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_yarimdan_az_ortusme_dolu_saymaz",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_pul_oturum.py",
+      "test": "test_yuva_merkezini_kaplayan_kutu_dolu_kalir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_bozuk_model_bilinen_hataya_donusur",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_goreli_model_yolu_takim_kokundedir",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_goreli_yol_kokun_disina_cikamaz",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_mutlak_gecici_yol_cikarim_baslatmaz",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_temsil_kaydi_uretim_olmaz",
+      "durum": "gecti",
+      "sure_s": 0.017,
+      "hata": null
+    },
+    {
+      "dosya": "test_quality_guards.py",
+      "test": "test_yerel_sure_o1_sayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_arama_siniri_kanit_degildir",
+      "durum": "gecti",
+      "sure_s": 0.024,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_belirsizlikte_not_required_yok",
+      "durum": "gecti",
+      "sure_s": 0.02,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_e03_recete_gecidi_ve_eksik_gecit",
+      "durum": "gecti",
+      "sure_s": 0.081,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_e04_dogrulanmis_sayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.02,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_kapatma_gecidi_yeniden_denetlenir",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_ornek_karar_mesaji",
+      "durum": "gecti",
+      "sure_s": 0.031,
+      "hata": null
+    },
+    {
+      "dosya": "test_recover.py",
+      "test": "test_uretim_kapisi_ve_gecersiz_karar",
+      "durum": "gecti",
+      "sure_s": 0.027,
+      "hata": null
+    },
+    {
+      "dosya": "test_recovery_pipeline.py",
+      "test": "test_e01_zinciri_skor_degildir",
+      "durum": "gecti",
+      "sure_s": 0.1,
+      "hata": null
+    },
+    {
+      "dosya": "test_recovery_pipeline.py",
+      "test": "test_ornek_karar_toleranssiz_basari_degildir",
+      "durum": "gecti",
+      "sure_s": 0.099,
+      "hata": null
+    },
+    {
+      "dosya": "test_recovery_pipeline.py",
+      "test": "test_zaman_tolerans_kanit_hata_ve_recete",
+      "durum": "gecti",
+      "sure_s": 0.392,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_ayrim_yoksa_kutu_yoklugu_eksiklik_degildir",
+      "durum": "gecti",
+      "sure_s": 0.079,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_bos_referans_bos_yazar",
+      "durum": "gecti",
+      "sure_s": 0.062,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_buyuk_kutu_yuvayi_kaplar",
+      "durum": "gecti",
+      "sure_s": 0.051,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_govde_uyusmazsa_unknown",
+      "durum": "gecti",
+      "sure_s": 0.003,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_ilk_kare_e01_beklemez",
+      "durum": "gecti",
+      "sure_s": 0.084,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_kalibrasyon_ayrimi_ortusmede_yok",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_orb_yolu_ayri_kalir",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_yetersiz_yuva_kutuyu_full_yapmaz",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_sabit_roi.py",
+      "test": "test_yolo_celiskisi_eksik_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.06,
+      "hata": null
+    },
+    {
+      "dosya": "test_segman_geometri.py",
+      "test": "test_eksik_segmanda_yanlis_dolu_yok",
+      "durum": "kaldi",
+      "sure_s": 0.001,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 47, in test_eksik_segmanda_yanlis_dolu_yok\n    goruntu, kutular = _kare(oturum, ad)\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 25, in _kare\n    raise unittest.SkipTest(\"v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\")\nunittest.case.SkipTest: v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\n"
+    },
+    {
+      "dosya": "test_segman_geometri.py",
+      "test": "test_geometri_karar_kodu_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 0.001,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 53, in test_geometri_karar_kodu_yazmaz\n    goruntu, kutular = _kare(\"ortulu_yuva\", \"T18.jpg\")\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 25, in _kare\n    raise unittest.SkipTest(\"v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\")\nunittest.case.SkipTest: v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\n"
+    },
+    {
+      "dosya": "test_segman_geometri.py",
+      "test": "test_ortu_gozlemi_eksik_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 0.0,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 71, in test_ortu_gozlemi_eksik_yazmaz\n    goruntu, kutular = _kare(\"ortulu_yuva\", \"T18.jpg\")\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 25, in _kare\n    raise unittest.SkipTest(\"v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\")\nunittest.case.SkipTest: v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\n"
+    },
+    {
+      "dosya": "test_segman_geometri.py",
+      "test": "test_ortulu_yuva_bos_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 0.0,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 36, in test_ortulu_yuva_bos_yazmaz\n    goruntu, kutular = _kare(\"ortulu_yuva\", ad)\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 25, in _kare\n    raise unittest.SkipTest(\"v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\")\nunittest.case.SkipTest: v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\n"
+    },
+    {
+      "dosya": "test_segman_geometri.py",
+      "test": "test_yuva_bos_geometri_dogrulamazsa_unknown",
+      "durum": "kaldi",
+      "sure_s": 0.0,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 63, in test_yuva_bos_geometri_dogrulamazsa_unknown\n    goruntu, kutular = _kare(\"dogru_montaj\", \"T01.jpg\")\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_geometri.py\", line 25, in _kare\n    raise unittest.SkipTest(\"v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\")\nunittest.case.SkipTest: v24 uzun oturum kareleri yerel arsivdedir, depoya girmez\n"
+    },
+    {
+      "dosya": "test_segman_pilot.py",
+      "test": "test_modul_v21_dosyasi_duruyor",
+      "durum": "kaldi",
+      "sure_s": 0.003,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_segman_pilot.py\", line 43, in test_modul_v21_dosyasi_duruyor\n    assert modul.model_hazir is True\nAssertionError\n"
+    },
+    {
+      "dosya": "test_segman_pilot.py",
+      "test": "test_uretim_recetesi_degismedi",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_segman_pilot.py",
+      "test": "test_yardimci_siniflandirici_urun_modulunde_yok",
+      "durum": "gecti",
+      "sure_s": 0.001,
+      "hata": null
+    },
+    {
+      "dosya": "test_segman_pilot.py",
+      "test": "test_yolo_kutu_bos_roi_unknown_kalir",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_sentetik_montaj.py",
+      "test": "test_sentetik_skor_resmi_degil",
+      "durum": "gecti",
+      "sure_s": 2.114,
+      "hata": null
+    },
+    {
+      "dosya": "test_sentetik_montaj.py",
+      "test": "test_tespit_seti_kare_daire_kapisi",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_sentetik_montaj.py",
+      "test": "test_uretim_recetesi_olculmemis",
+      "durum": "gecti",
+      "sure_s": 0.041,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_bagimlilik_ve_sira_kenari_keser",
+      "durum": "gecti",
+      "sure_s": 0.005,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_bagli_parca_takiliyken_sokulmez",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_durum_degismez_ve_ayni_anahtar",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_erisim_engeli_ve_sokme",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_gecersiz_kapatma_kenari_yok",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_gorunurluk_montajdan_ayri",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_inspect_ve_access_kenar_uretmez",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_kenarlar_deterministik_sirada",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_sokup_takma_ayni_duruma_doner",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_tanimsiz_kimlik_kenar_olmaz",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_state_graph.py",
+      "test": "test_unknown_varsayilmaz",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_atomik_yazim",
+      "durum": "gecti",
+      "sure_s": 0.006,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_ekran_kaynagi",
+      "durum": "gecti",
+      "sure_s": 0.004,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_eski_ve_beklenen_gizli",
+      "durum": "gecti",
+      "sure_s": 0.095,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_otomatik_guncelleme_ve_kesinti",
+      "durum": "gecti",
+      "sure_s": 0.667,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_oturum_kronoloji_ve_kismi",
+      "durum": "gecti",
+      "sure_s": 0.107,
+      "hata": null
+    },
+    {
+      "dosya": "test_ui_live.py",
+      "test": "test_temsil_ve_eksik_recovery",
+      "durum": "gecti",
+      "sure_s": 0.177,
+      "hata": null
+    },
+    {
+      "dosya": "test_v19.py",
+      "test": "test_degerlendirme_bir_ornek",
+      "durum": "gecti",
+      "sure_s": 1.511,
+      "hata": null
+    },
+    {
+      "dosya": "test_v19.py",
+      "test": "test_kutu_esleme",
+      "durum": "gecti",
+      "sure_s": 0.0,
+      "hata": null
+    },
+    {
+      "dosya": "test_v19.py",
+      "test": "test_model_ozetleri",
+      "durum": "kaldi",
+      "sure_s": 0.057,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_v19.py\", line 29, in test_model_ozetleri\n    assert yol.is_file()\nAssertionError\n"
+    },
+    {
+      "dosya": "test_v19.py",
+      "test": "test_o1_izi",
+      "durum": "gecti",
+      "sure_s": 0.017,
+      "hata": null
+    },
+    {
+      "dosya": "test_v19.py",
+      "test": "test_windows_etiket_yolu",
+      "durum": "kaldi",
+      "sure_s": 0.005,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_v19.py\", line 34, in test_windows_etiket_yolu\n    from kutu import etiket_yolu, gt\nModuleNotFoundError: No module named 'kutu'\n"
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_basarili_duzeltme_skor_degildir",
+      "durum": "gecti",
+      "sure_s": 0.062,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_gecersiz_plan_ve_uretim_recetesi",
+      "durum": "gecti",
+      "sure_s": 0.011,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_hata_surer_ve_yeni_hata",
+      "durum": "gecti",
+      "sure_s": 0.123,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_kronoloji_kimlikten_ayri",
+      "durum": "gecti",
+      "sure_s": 0.164,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_oturum_ve_eski_nokta_ve_eski_gozlem",
+      "durum": "gecti",
+      "sure_s": 0.089,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_sira_kaniti_ve_e04",
+      "durum": "gecti",
+      "sure_s": 0.186,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_tolerans_karsilastirici_ve_sira",
+      "durum": "gecti",
+      "sure_s": 0.318,
+      "hata": null
+    },
+    {
+      "dosya": "test_verify.py",
+      "test": "test_unknown_ve_olcusuz_basari_yok",
+      "durum": "gecti",
+      "sure_s": 0.12,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_adapter.py",
+      "test": "test_baglanti_ve_olay",
+      "durum": "gecti",
+      "sure_s": 0.02,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_adapter.py",
+      "test": "test_bilinmeyen_kanit_kareyi_korur",
+      "durum": "gecti",
+      "sure_s": 0.056,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_adapter.py",
+      "test": "test_model_kutu_kalibrasyon_sema",
+      "durum": "gecti",
+      "sure_s": 0.153,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_adapter.py",
+      "test": "test_sema_ve_kutu",
+      "durum": "gecti",
+      "sure_s": 0.02,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_adapter.py",
+      "test": "test_tekrar_ve_bosluk",
+      "durum": "gecti",
+      "sure_s": 0.038,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_integration.py",
+      "test": "test_senaryo_hata_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 5.052,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_vision_integration.py\", line 48, in test_senaryo_hata_yazmaz\n    assert tidl_durumu()[\"durum\"] == \"NOT_TESTED\"\nAssertionError\n"
+    },
+    {
+      "dosya": "test_vision_integration.py",
+      "test": "test_sinif_ve_kosullu_rulman",
+      "durum": "gecti",
+      "sure_s": 4.187,
+      "hata": null
+    },
+    {
+      "dosya": "test_vision_integration.py",
+      "test": "test_test_egitim_kesisimi_yok",
+      "durum": "kaldi",
+      "sure_s": 0.001,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_vision_integration.py\", line 58, in test_test_egitim_kesisimi_yok\n    assert sum(1 for yol in (KOK / \"training\" / \"v19\" / \"veri\" / \"images\" / \"train\").glob(\"*\") if yol.suffix.lower() in {\".jpg\", \".jpeg\", \".png\"}) == 2026\nAssertionError\n"
+    },
+    {
+      "dosya": "test_yeni_kare.py",
+      "test": "test_ikinci_kare_yeni_karar_noktasi",
+      "durum": "kaldi",
+      "sure_s": 0.008,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_yeni_kare.py\", line 37, in test_ikinci_kare_yeni_karar_noktasi\n    bir = oynatici.yukle_dosya(ilk.name, _veri(ilk))\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_yeni_kare.py\", line 17, in _veri\n    return base64.b64encode(Path(yol).read_bytes()).decode(\"ascii\")\n  File \"/usr/lib/python3.10/pathlib.py\", line 1126, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/usr/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/gelistirme/v21/sabit-roi/gelistirme/k03_eksik_pul_T01.jpg'\n"
+    },
+    {
+      "dosya": "test_yeni_kare.py",
+      "test": "test_klasor_yuklemesi_hemen_degerlendirir",
+      "durum": "kaldi",
+      "sure_s": 0.001,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_yeni_kare.py\", line 22, in test_klasor_yuklemesi_hemen_degerlendirir\n    assert yol.is_file()\nAssertionError\n"
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_dogru_montaj_ortulu_ve_ayni_kare_e01_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.443,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_dolu_bos_ortulu_kadraj_bulanik_referans",
+      "durum": "gecti",
+      "sure_s": 0.098,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_gercek_goruntu_bos_yuva_yazmaz",
+      "durum": "kaldi",
+      "sure_s": 0.004,
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 35, in main\n    fonksiyon()\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_yuva.py\", line 185, in test_gercek_goruntu_bos_yuva_yazmaz\n    \"image\": {\"width\": goruntu.shape[1], \"height\": goruntu.shape[0], \"path\": str(yol)},\nAttributeError: 'NoneType' object has no attribute 'shape'\n"
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_ic_yaricap_ve_referans_uyusmazliginda_halka",
+      "durum": "gecti",
+      "sure_s": 0.043,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_kutu_yoklugu_ve_dogrulanmamis_profil_e01_yazmaz",
+      "durum": "gecti",
+      "sure_s": 0.32,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_referans_goruntu_bos_ve_ayni_kareyi_ayirir",
+      "durum": "gecti",
+      "sure_s": 0.304,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_segman_iki_kare_mevcut_motor",
+      "durum": "gecti",
+      "sure_s": 0.159,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva.py",
+      "test": "test_tek_kare_ayni_kare_iki_kare_ve_duzeltme",
+      "durum": "gecti",
+      "sure_s": 0.73,
+      "hata": null
+    },
+    {
+      "dosya": "test_yuva_otomatik.py",
+      "test": null,
+      "durum": "ice_aktarma_hatasi",
+      "hata": "Traceback (most recent call last):\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/kart_testler.py\", line 25, in main\n    tanim.loader.exec_module(modul)\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/home/busenuryurdakul/o1-teslim-e01-2026-12-20-1745/repo/takimlar/dup4-t3-gemstone/tests/test_yuva_otomatik.py\", line 11, in <module>\n    import yuva_otomatik\nModuleNotFoundError: No module named 'yuva_otomatik'\n"
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_ayni_kare_hala_tek",
+      "durum": "gecti",
+      "sure_s": 0.002,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_celiski_unknown",
+      "durum": "gecti",
+      "sure_s": 0.086,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_e04_erken_kapatma_plani",
+      "durum": "gecti",
+      "sure_s": 0.127,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_ek_senaryolar_ve_uretim_sifir",
+      "durum": "gecti",
+      "sure_s": 4.016,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_fiziksel_oynatma_bayraksiz",
+      "durum": "gecti",
+      "sure_s": 0.01,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_recheck_yeni_kanit",
+      "durum": "gecti",
+      "sure_s": 0.166,
+      "hata": null
+    },
+    {
+      "dosya": "test_zincir.py",
+      "test": "test_yeni_oturum_bellegi_siler",
+      "durum": "gecti",
+      "sure_s": 0.082,
+      "hata": null
+    }
+  ]
+}

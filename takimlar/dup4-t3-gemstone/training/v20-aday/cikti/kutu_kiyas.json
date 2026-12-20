@@ -1,0 +1,156 @@
+{
+  "kare": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\takimlar\\dup4-t3-gemstone\\kutu-test-seti\\goruntuler\\p00_s16_0.jpg",
+  "boyut": [
+    320,
+    320
+  ],
+  "esik": 0.5,
+  "modeller": {
+    "v19": [
+      {
+        "name": "shaft",
+        "bbox": [
+          134,
+          235,
+          186,
+          293
+        ],
+        "confidence": 0.9754188060760498
+      },
+      {
+        "name": "washer",
+        "bbox": [
+          29,
+          240,
+          81,
+          291
+        ],
+        "confidence": 0.9895988702774048
+      },
+      {
+        "name": "circlip",
+        "bbox": [
+          21,
+          17,
+          91,
+          89
+        ],
+        "confidence": 0.9645456075668335
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          220,
+          219,
+          312,
+          311
+        ],
+        "confidence": 0.9792807698249817
+      }
+    ],
+    "v20_pilot": [
+      {
+        "name": "shaft",
+        "bbox": [
+          133,
+          236,
+          185,
+          292
+        ],
+        "confidence": 0.9636408686637878
+      },
+      {
+        "name": "shaft",
+        "bbox": [
+          23,
+          19,
+          91,
+          85
+        ],
+        "confidence": 0.9458123445510864
+      },
+      {
+        "name": "washer",
+        "bbox": [
+          29,
+          239,
+          83,
+          291
+        ],
+        "confidence": 0.9654120206832886
+      },
+      {
+        "name": "washer",
+        "bbox": [
+          220,
+          221,
+          311,
+          311
+        ],
+        "confidence": 0.5643067359924316
+      },
+      {
+        "name": "circlip",
+        "bbox": [
+          24,
+          19,
+          85,
+          87
+        ],
+        "confidence": 0.8837339282035828
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          219,
+          220,
+          310,
+          313
+        ],
+        "confidence": 0.6287177801132202
+      }
+    ],
+    "v20_aday": [
+      {
+        "name": "cover",
+        "bbox": [
+          220,
+          220,
+          310,
+          309
+        ],
+        "confidence": 0.9175195693969727
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          29,
+          240,
+          81,
+          291
+        ],
+        "confidence": 0.9150526523590088
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          22,
+          17,
+          91,
+          87
+        ],
+        "confidence": 0.8719644546508789
+      },
+      {
+        "name": "cover",
+        "bbox": [
+          135,
+          235,
+          184,
+          293
+        ],
+        "confidence": 0.8298503756523132
+      }
+    ]
+  }
+}

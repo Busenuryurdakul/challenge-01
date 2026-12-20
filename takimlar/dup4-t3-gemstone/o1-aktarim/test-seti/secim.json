@@ -1,0 +1,405 @@
+{
+  "kaynak": "test-seti",
+  "adet": 40,
+  "sinif_kutulari": {
+    "shaft": 28,
+    "washer": 29,
+    "circlip": 32,
+    "cover": 32,
+    "bearing": 34
+  },
+  "ornekler": [
+    {
+      "goruntu": "p00_s16_0.jpg",
+      "etiket": "p00_s16_0.txt",
+      "siniflar": [
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p00_s16_5.jpg",
+      "etiket": "p00_s16_5.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p00_s17_2.jpg",
+      "etiket": "p00_s17_2.txt",
+      "siniflar": [
+        "bearing",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p00_s18_4.jpg",
+      "etiket": "p00_s18_4.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p00_s19_8.jpg",
+      "etiket": "p00_s19_8.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p09_h00.png",
+      "etiket": "p09_h00.txt",
+      "siniflar": [
+        "circlip"
+      ]
+    },
+    {
+      "goruntu": "p09_h03.png",
+      "etiket": "p09_h03.txt",
+      "siniflar": [
+        "circlip"
+      ]
+    },
+    {
+      "goruntu": "p09_h07.png",
+      "etiket": "p09_h07.txt",
+      "siniflar": [
+        "circlip"
+      ]
+    },
+    {
+      "goruntu": "p09_h12.png",
+      "etiket": "p09_h12.txt",
+      "siniflar": [
+        "cover"
+      ]
+    },
+    {
+      "goruntu": "p09_h15.png",
+      "etiket": "p09_h15.txt",
+      "siniflar": [
+        "cover"
+      ]
+    },
+    {
+      "goruntu": "p10_s16_1.jpg",
+      "etiket": "p10_s16_1.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p10_s17_6.jpg",
+      "etiket": "p10_s17_6.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p10_s18_3.jpg",
+      "etiket": "p10_s18_3.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft"
+      ]
+    },
+    {
+      "goruntu": "p10_s19_9.jpg",
+      "etiket": "p10_s19_9.txt",
+      "siniflar": [
+        "bearing",
+        "cover",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p11_s16_0.jpg",
+      "etiket": "p11_s16_0.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p11_s17_4.jpg",
+      "etiket": "p11_s17_4.txt",
+      "siniflar": [
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p11_s18_7.jpg",
+      "etiket": "p11_s18_7.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p11_s19_2.jpg",
+      "etiket": "p11_s19_2.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p12_s16_8.jpg",
+      "etiket": "p12_s16_8.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft"
+      ]
+    },
+    {
+      "goruntu": "p12_s17_1.jpg",
+      "etiket": "p12_s17_1.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p12_s18_5.jpg",
+      "etiket": "p12_s18_5.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p12_s19_0.jpg",
+      "etiket": "p12_s19_0.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p13_s16_3.jpg",
+      "etiket": "p13_s16_3.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p13_s17_9.jpg",
+      "etiket": "p13_s17_9.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p13_s18_2.jpg",
+      "etiket": "p13_s18_2.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p13_s19_6.jpg",
+      "etiket": "p13_s19_6.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p14_s16_4.jpg",
+      "etiket": "p14_s16_4.txt",
+      "siniflar": [
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p14_s17_0.jpg",
+      "etiket": "p14_s17_0.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p14_s18_8.jpg",
+      "etiket": "p14_s18_8.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p14_s19_1.jpg",
+      "etiket": "p14_s19_1.txt",
+      "siniflar": [
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p15_s16_7.jpg",
+      "etiket": "p15_s16_7.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p15_s17_3.jpg",
+      "etiket": "p15_s17_3.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p15_s18_6.jpg",
+      "etiket": "p15_s18_6.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p15_s19_5.jpg",
+      "etiket": "p15_s19_5.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "s59_v4_kare_0013.jpg",
+      "etiket": "s59_v4_kare_0013.txt",
+      "siniflar": [
+        "bearing",
+        "circlip"
+      ]
+    },
+    {
+      "goruntu": "s59_v8_kare_0055.jpg",
+      "etiket": "s59_v8_kare_0055.txt",
+      "siniflar": [
+        "bearing"
+      ]
+    },
+    {
+      "goruntu": "v1_kare_0003.jpg",
+      "etiket": "v1_kare_0003.txt",
+      "siniflar": [
+        "bearing"
+      ]
+    },
+    {
+      "goruntu": "v1_kare_0004.jpg",
+      "etiket": "v1_kare_0004.txt",
+      "siniflar": [
+        "bearing"
+      ]
+    },
+    {
+      "goruntu": "yesil.png",
+      "etiket": "yesil.txt",
+      "siniflar": [
+        "bearing",
+        "circlip",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    },
+    {
+      "goruntu": "p00_s16_9.jpg",
+      "etiket": "p00_s16_9.txt",
+      "siniflar": [
+        "bearing",
+        "cover",
+        "shaft",
+        "washer"
+      ]
+    }
+  ]
+}

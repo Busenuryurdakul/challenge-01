@@ -1,0 +1,14 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "numpy": "1.26.4",
+  "cv2": "4.5.4",
+  "onnxruntime": "1.15.0",
+  "providers": [
+    "TIDLExecutionProvider",
+    "TIDLCompilationProvider",
+    "CPUExecutionProvider"
+  ],
+  "TIDL_TOOLS_PATH": null,
+  "EDGEAI_SDK_VERSION": "11_00_00",
+  "SOC": "j722s"
+}

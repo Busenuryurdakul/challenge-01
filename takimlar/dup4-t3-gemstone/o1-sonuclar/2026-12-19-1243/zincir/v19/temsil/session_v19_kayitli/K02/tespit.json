@@ -1,0 +1,69 @@
+{
+  "satirlar": [
+    {
+      "session_id": "session_v19_kayitli",
+      "frame_id": "K02",
+      "timestamp_ms": 2000,
+      "part_id": "S1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v19_kayitli-K02-S1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v19_kayitli",
+      "frame_id": "K02",
+      "timestamp_ms": 2000,
+      "part_id": "B1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v19_kayitli-K02-B1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v19_kayitli",
+      "frame_id": "K02",
+      "timestamp_ms": 2000,
+      "part_id": "W1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v19_kayitli-K02-W1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v19_kayitli",
+      "frame_id": "K02",
+      "timestamp_ms": 2000,
+      "part_id": "C1",
+      "bbox": [
+        37,
+        34,
+        277,
+        283
+      ],
+      "confidence": 0.606950581073761,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v19_kayitli-K02-C1",
+      "event_type": "OBSERVE"
+    },
+    {
+      "session_id": "session_v19_kayitli",
+      "frame_id": "K02",
+      "timestamp_ms": 2000,
+      "part_id": "K1",
+      "bbox": null,
+      "confidence": 0.0,
+      "visibility": "UNKNOWN",
+      "gap_mm": null,
+      "evidence_id": "session_v19_kayitli-K02-K1",
+      "event_type": "OBSERVE"
+    }
+  ]
+}

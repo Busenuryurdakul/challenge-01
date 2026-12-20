@@ -1,0 +1,75 @@
+{
+  "etiket": "pc_ilk40",
+  "model": "C:\\Users\\MOSTER\\Documents\\GitHub\\challenge-01\\takimlar\\dup4-t3-gemstone\\model\\v19_best.onnx",
+  "esik": 0.5,
+  "iou": 0.5,
+  "ornek_sayisi": 40,
+  "isinma": 3,
+  "isinma_ms": [
+    32.159099995624274,
+    23.97249999921769,
+    21.585899987258017
+  ],
+  "tp": 176,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "sinif": {
+    "shaft": {
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "bearing": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "washer": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "circlip": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cover": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "fps_tespit": 49.128388690272644,
+  "fps_uctan_uca": 45.487725648641714,
+  "gecikme_ort_ms": 20.354830000724178,
+  "gecikme_p95_ms": 21.320600004401058,
+  "sure_s": 0.8793581000063568,
+  "ram_bayt": 0,
+  "hatali_goruntu_sayisi": 0,
+  "model_yeniden_yuklenmedi": true,
+  "saglayicilar": [
+    "CPUExecutionProvider"
+  ],
+  "o1_olcumu": false,
+  "tidl_aktif": false,
+  "yol": "cpu"
+}

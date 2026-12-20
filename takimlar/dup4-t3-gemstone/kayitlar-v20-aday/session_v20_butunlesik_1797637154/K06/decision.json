@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.3.0",
+  "session_id": "session_v20_butunlesik_1797637154",
+  "decision_point_id": "K06",
+  "frame_id": "6",
+  "timestamp_ms": 6000,
+  "producer": "decision_engine",
+  "experiment": null,
+  "parts": [
+    {
+      "part_id": "shaft_1",
+      "class_id": 0,
+      "class_name": "shaft",
+      "assembly_state": "FULL",
+      "visibility": "VISIBLE",
+      "evidence_ids": [
+        "session_v20_butunlesik_1797637154-6-S1"
+      ],
+      "region_id": "shaft_seat"
+    },
+    {
+      "part_id": "bearing_1",
+      "class_id": 1,
+      "class_name": "bearing",
+      "assembly_state": "FULL",
+      "visibility": "VISIBLE",
+      "evidence_ids": [
+        "session_v20_butunlesik_1797637154-6-B1"
+      ],
+      "region_id": "bearing_seat"
+    },
+    {
+      "part_id": "washer_1",
+      "class_id": 2,
+      "class_name": "washer",
+      "assembly_state": "FULL",
+      "visibility": "VISIBLE",
+      "evidence_ids": [
+        "session_v20_butunlesik_1797637154-6-W1"
+      ],
+      "region_id": "washer_seat"
+    },
+    {
+      "part_id": "circlip_1",
+      "class_id": 3,
+      "class_name": "circlip",
+      "assembly_state": "FULL",
+      "visibility": "VISIBLE",
+      "evidence_ids": [
+        "session_v20_butunlesik_1797637154-6-C1"
+      ],
+      "region_id": "circlip_seat"
+    },
+    {
+      "part_id": "cover_1",
+      "class_id": 4,
+      "class_name": "cover",
+      "assembly_state": "FULL",
+      "visibility": "VISIBLE",
+      "evidence_ids": [
+        "session_v20_butunlesik_1797637154-6-K1"
+      ],
+      "region_id": "cover_seat"
+    }
+  ],
+  "error_codes": [],
+  "findings": [],
+  "risk": "VALID",
+  "blocked_actions": []
+}

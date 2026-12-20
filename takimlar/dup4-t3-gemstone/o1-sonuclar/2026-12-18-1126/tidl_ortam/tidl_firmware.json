@@ -1,0 +1,138 @@
+{
+  "kurulum_yapilmadi": true,
+  "firmware_vision_apps_eaik": [
+    {
+      "ad": "vx_app_rtos_linux_c7x_1.out",
+      "dizin": false,
+      "boyut": 11804840
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_1.out.signed",
+      "dizin": false,
+      "boyut": 11806521
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_2.out",
+      "dizin": false,
+      "boyut": 11804840
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_2.out.signed",
+      "dizin": false,
+      "boyut": 11806521
+    },
+    {
+      "ad": "vx_app_rtos_linux_mcu2_0.out",
+      "dizin": false,
+      "boyut": 625536
+    },
+    {
+      "ad": "vx_app_rtos_linux_mcu2_0.out.signed",
+      "dizin": false,
+      "boyut": 627216
+    }
+  ],
+  "firmware_lib": [
+    {
+      "ad": "vx_app_rtos_linux_c7x_1.out",
+      "dizin": false,
+      "boyut": 11804840
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_1.out.signed",
+      "dizin": false,
+      "boyut": 11806521
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_2.out",
+      "dizin": false,
+      "boyut": 11804840
+    },
+    {
+      "ad": "vx_app_rtos_linux_c7x_2.out.signed",
+      "dizin": false,
+      "boyut": 11806521
+    },
+    {
+      "ad": "vx_app_rtos_linux_mcu2_0.out",
+      "dizin": false,
+      "boyut": 625536
+    },
+    {
+      "ad": "vx_app_rtos_linux_mcu2_0.out.signed",
+      "dizin": false,
+      "boyut": 627216
+    }
+  ],
+  "libtivision_apps": null,
+  "usr_lib_vision": [
+    {
+      "yol": "/usr/lib/libtivision_apps.so",
+      "boyut": null
+    },
+    {
+      "yol": "/lib/libtivision_apps.so",
+      "boyut": null
+    }
+  ],
+  "ldconfig_tidl": {
+    "kod": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "lsmod": {
+    "kod": 0,
+    "stdout": "rpmsg_ctrl             12288  0\nrpmsg_char             20480  1 rpmsg_ctrl\nvirtio_rpmsg_bus       24576  0\nrpmsg_ns               16384  1 virtio_rpmsg_bus\nrpmsg_core             24576  4 virtio_rpmsg_bus,rpmsg_char,rpmsg_ctrl,rpmsg_ns\nti_k3_r5_remoteproc    49152  0\nti_k3_dsp_remoteproc    16384  0\nti_k3_common           32768  1 ti_k3_dsp_remoteproc\n",
+    "stderr": ""
+  },
+  "remoteproc": [
+    {
+      "ad": "remoteproc0",
+      "dizin": true,
+      "boyut": null
+    },
+    {
+      "ad": "remoteproc1",
+      "dizin": true,
+      "boyut": null
+    },
+    {
+      "ad": "remoteproc2",
+      "dizin": true,
+      "boyut": null
+    },
+    {
+      "ad": "remoteproc3",
+      "dizin": true,
+      "boyut": null
+    }
+  ],
+  "python_moduller": {
+    "tidl": {
+      "var": false,
+      "hata": "No module named 'tidl'"
+    },
+    "tvm": {
+      "var": false,
+      "hata": "No module named 'tvm'"
+    },
+    "onnxruntime": {
+      "var": true,
+      "dosya": "/home/busenuryurdakul/dup4_lib/onnxruntime/__init__.py",
+      "surum": "1.23.2"
+    },
+    "cv2": {
+      "var": true,
+      "dosya": "/home/busenuryurdakul/dup4_lib/cv2/__init__.py",
+      "surum": "4.10.0"
+    },
+    "edgeai": {
+      "var": false,
+      "hata": "No module named 'edgeai'"
+    },
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  }
+}

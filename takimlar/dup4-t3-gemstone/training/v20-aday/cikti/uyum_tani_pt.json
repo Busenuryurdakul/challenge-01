@@ -1,0 +1,340 @@
+{
+  "kutu_boyut": [
+    320,
+    320
+  ],
+  "sentetik_boyut": [
+    640,
+    640
+  ],
+  "ornek110_boyut": [
+    640,
+    640
+  ],
+  "letterbox_kutu": {
+    "kaynak": [
+      320,
+      320
+    ],
+    "model_giris": [
+      320,
+      320
+    ],
+    "blob": [
+      1,
+      3,
+      320,
+      320
+    ],
+    "pad": [
+      0,
+      0
+    ],
+    "olcek": [
+      1.0,
+      1.0
+    ],
+    "geri_ornek": {
+      "model_nokta": [
+        10,
+        10
+      ],
+      "kaynak_nokta": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "letterbox_sentetik": {
+    "kaynak": [
+      640,
+      640
+    ],
+    "model_giris": [
+      320,
+      320
+    ],
+    "blob": [
+      1,
+      3,
+      320,
+      320
+    ],
+    "pad": [
+      0,
+      0
+    ],
+    "olcek": [
+      0.5,
+      0.5
+    ],
+    "geri_ornek": {
+      "model_nokta": [
+        10,
+        10
+      ],
+      "kaynak_nokta": [
+        20.0,
+        20.0
+      ]
+    }
+  },
+  "kareler": {
+    "kutu": {
+      "v19_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "washer",
+            "bbox": [
+              29.37,
+              239.65,
+              81.47,
+              291.29
+            ],
+            "confidence": 0.9895988702774048
+          },
+          {
+            "name": "cover",
+            "bbox": [
+              219.89,
+              218.97,
+              311.61,
+              311.23
+            ],
+            "confidence": 0.9792806506156921
+          },
+          {
+            "name": "shaft",
+            "bbox": [
+              133.83,
+              235.42,
+              186.45,
+              293.42
+            ],
+            "confidence": 0.9754188656806946
+          },
+          {
+            "name": "circlip",
+            "bbox": [
+              20.5,
+              17.5,
+              90.62,
+              88.83
+            ],
+            "confidence": 0.964545726776123
+          }
+        ]
+      },
+      "aday_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "cover",
+            "bbox": [
+              219.74,
+              219.57,
+              309.7,
+              308.81
+            ],
+            "confidence": 0.9175192713737488
+          },
+          {
+            "name": "cover",
+            "bbox": [
+              29.18,
+              239.6,
+              81.33,
+              290.95
+            ],
+            "confidence": 0.9150524735450745
+          },
+          {
+            "name": "cover",
+            "bbox": [
+              21.58,
+              17.43,
+              91.29,
+              86.87
+            ],
+            "confidence": 0.871964156627655
+          },
+          {
+            "name": "cover",
+            "bbox": [
+              135.4,
+              234.84,
+              184.44,
+              292.5
+            ],
+            "confidence": 0.8298503756523132
+          }
+        ]
+      }
+    },
+    "sentetik640": {
+      "v19_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "shaft",
+            "bbox": [
+              305.07,
+              221.59,
+              585.02,
+              423.82
+            ],
+            "confidence": 0.8077335953712463
+          },
+          {
+            "name": "circlip",
+            "bbox": [
+              420.84,
+              40.65,
+              639.94,
+              233.84
+            ],
+            "confidence": 0.7778069376945496
+          }
+        ]
+      },
+      "aday_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "cover",
+            "bbox": [
+              428.94,
+              42.54,
+              638.9,
+              235.36
+            ],
+            "confidence": 0.9657108783721924
+          },
+          {
+            "name": "shaft",
+            "bbox": [
+              64.03,
+              258.06,
+              577.42,
+              397.06
+            ],
+            "confidence": 0.9589859843254089
+          },
+          {
+            "name": "bearing",
+            "bbox": [
+              250.3,
+              248.31,
+              343.42,
+              386.92
+            ],
+            "confidence": 0.9516658186912537
+          },
+          {
+            "name": "circlip",
+            "bbox": [
+              326.79,
+              286.16,
+              393.34,
+              368.97
+            ],
+            "confidence": 0.9081866145133972
+          },
+          {
+            "name": "washer",
+            "bbox": [
+              306.75,
+              269.39,
+              364.51,
+              380.01
+            ],
+            "confidence": 0.829088568687439
+          }
+        ]
+      }
+    },
+    "ornek110": {
+      "v19_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "bearing",
+            "bbox": [
+              229.22,
+              97.6,
+              484.8,
+              428.56
+            ],
+            "confidence": 0.5884832143783569
+          }
+        ]
+      },
+      "aday_pt": {
+        "names": [
+          "shaft",
+          "bearing",
+          "washer",
+          "circlip",
+          "cover"
+        ],
+        "kutular": [
+          {
+            "name": "bearing",
+            "bbox": [
+              267.96,
+              126.25,
+              472.49,
+              409.55
+            ],
+            "confidence": 0.7589386701583862
+          }
+        ]
+      }
+    }
+  },
+  "v19_pt_names": [
+    "shaft",
+    "bearing",
+    "washer",
+    "circlip",
+    "cover"
+  ],
+  "aday_pt_names": [
+    "shaft",
+    "bearing",
+    "washer",
+    "circlip",
+    "cover"
+  ]
+}

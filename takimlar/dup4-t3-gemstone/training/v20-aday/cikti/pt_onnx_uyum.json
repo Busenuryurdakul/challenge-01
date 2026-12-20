@@ -1,0 +1,95 @@
+{
+  "names": [
+    "shaft",
+    "bearing",
+    "washer",
+    "circlip",
+    "cover"
+  ],
+  "kareler": {
+    "kutu": {
+      "pt": 4,
+      "onnx": 4,
+      "eslesen": 4,
+      "cift": [
+        {
+          "name": "cover",
+          "iou": 0.9868962369369747,
+          "pt_conf": 0.9175192713737488,
+          "onnx_conf": 0.9175
+        },
+        {
+          "name": "cover",
+          "iou": 0.9816058484570128,
+          "pt_conf": 0.9150524735450745,
+          "onnx_conf": 0.9151
+        },
+        {
+          "name": "cover",
+          "iou": 0.9819707421880038,
+          "pt_conf": 0.871964156627655,
+          "onnx_conf": 0.872
+        },
+        {
+          "name": "cover",
+          "iou": 0.9719313603922382,
+          "pt_conf": 0.8298503756523132,
+          "onnx_conf": 0.8299
+        }
+      ],
+      "uyumlu": true
+    },
+    "sentetik640": {
+      "pt": 5,
+      "onnx": 5,
+      "eslesen": 5,
+      "cift": [
+        {
+          "name": "cover",
+          "iou": 0.9949542820131096,
+          "pt_conf": 0.9657108783721924,
+          "onnx_conf": 0.9657
+        },
+        {
+          "name": "shaft",
+          "iou": 0.9982735196217706,
+          "pt_conf": 0.9589859843254089,
+          "onnx_conf": 0.959
+        },
+        {
+          "name": "bearing",
+          "iou": 0.9895025574085721,
+          "pt_conf": 0.9516658186912537,
+          "onnx_conf": 0.9517
+        },
+        {
+          "name": "circlip",
+          "iou": 0.9894608126384455,
+          "pt_conf": 0.9081866145133972,
+          "onnx_conf": 0.9082
+        },
+        {
+          "name": "washer",
+          "iou": 0.983691606861184,
+          "pt_conf": 0.829088568687439,
+          "onnx_conf": 0.8291
+        }
+      ],
+      "uyumlu": true
+    },
+    "ornek110": {
+      "pt": 1,
+      "onnx": 1,
+      "eslesen": 1,
+      "cift": [
+        {
+          "name": "bearing",
+          "iou": 0.9949794639653264,
+          "pt_conf": 0.7589386701583862,
+          "onnx_conf": 0.7589
+        }
+      ],
+      "uyumlu": true
+    }
+  }
+}

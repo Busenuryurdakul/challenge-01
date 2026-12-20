@@ -1,0 +1,1 @@
+{"saglayicilar": ["CPUExecutionProvider"], "D": [["E01", "E03"], [], []], "e01": [{"session_id": "oturum_temsil", "decision_point_id": "T01", "part_id": "washer_1", "yuva": "W1", "kanit": "insan_dogrulamali_bos_yuva"}], "doluluk": [["T01", true], ["T02", false]]}

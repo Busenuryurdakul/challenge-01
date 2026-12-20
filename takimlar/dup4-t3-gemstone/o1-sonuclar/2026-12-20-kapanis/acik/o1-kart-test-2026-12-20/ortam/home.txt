@@ -1,0 +1,25 @@
+total 39440
+drwxr-x--- 1 busenuryurdakul busenuryurdakul      434 Dec 20 09:39 .
+drwxr-xr-x 1 root            root                  46 Dec 20 09:11 ..
+-rw------- 1 busenuryurdakul busenuryurdakul      310 Dec 20 09:11 .ICEauthority
+-rw-r--r-- 1 busenuryurdakul busenuryurdakul      220 Jan  6  2022 .bash_logout
+-rw-r--r-- 1 busenuryurdakul busenuryurdakul     3771 Jan  6  2022 .bashrc
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul      162 Dec 20 09:41 .cache
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul       88 Dec 20 09:11 .config
+drwx------ 1 busenuryurdakul busenuryurdakul       22 Dec 20 09:11 .dbus
+drwx------ 1 busenuryurdakul busenuryurdakul      158 Dec 20 09:11 .gnupg
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul       22 Dec 20 09:41 .local
+-rw-r--r-- 1 busenuryurdakul busenuryurdakul      807 Jan  6  2022 .profile
+-rw-r--r-- 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:28 .sudo_as_admin_successful
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Desktop
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Documents
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Downloads
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Music
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Pictures
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Public
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul        0 Dec 20 09:11 Templates
+drwxr-xr-x 1 busenuryurdakul busenuryurdakul       20 Nov 18 13:03 Videos
+drwxrwxr-x 1 busenuryurdakul busenuryurdakul       26 Dec 20 09:38 challenge-01
+-rw-rw-r-- 1 busenuryurdakul busenuryurdakul 40366080 Dec 20 09:38 dup4-kart.tar
+drwxrwxr-x 1 busenuryurdakul busenuryurdakul      150 Dec 20 09:44 o1-kart-test-2026-12-20
+-rw-rw-r-- 1 busenuryurdakul busenuryurdakul     1863 Dec 20 09:39 o1_kart_test.sh

@@ -1,0 +1,1278 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.000000] Linux version 6.12.24-ti (oe-user@oe-host) (aarch64-gemstone-linux-musl-gcc (GCC) 13.3.0, GNU ld (GNU Binutils) 2.42.0.20240723) #1 SMP PREEMPT_RT Thu Sep  3 13:04:29 UTC 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: T3 Gemstone O1 Obsidian
+[    0.000000] earlycon: ns16550a0 at MMIO32 0x0000000002800000 (options '')
+[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000008c8000000, size 896 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000008c8000000..0x00000008ffffffff (917504 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x000000009e800000..0x000000009fffffff (24576 KiB) nomap non-reusable optee@9e800000
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x000000008007ffff (512 KiB) nomap non-reusable tfa@80000000
+[    0.000000] OF: reserved mem: initialized node vision_apps_shared-memories, compatible id dma-heap-carveout
+[    0.000000] OF: reserved mem: 0x00000008a0000000..0x00000008bfffffff (524288 KiB) map non-reusable vision_apps_shared-memories
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000880000000, size 512 MiB
+[    0.000000] OF: reserved mem: initialized node c7x-ddr-heaps-hi@880000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000880000000..0x000000089fffffff (524288 KiB) nomap non-reusable c7x-ddr-heaps-hi@880000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000b5000000, size 40 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-core-heap-memory-lo@b5000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000b5000000..0x00000000b77fffff (40960 KiB) nomap non-reusable vision-apps-core-heap-memory-lo@b5000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000b1100000, size 63 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-c71_1-memory@b1100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000b1100000..0x00000000b4ffffff (64512 KiB) nomap non-reusable vision-apps-c71_1-memory@b1100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000b1000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-c71_1-dma-memory@b1000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000b1000000..0x00000000b10fffff (1024 KiB) nomap non-reusable vision-apps-c71_1-dma-memory@b1000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000ad100000, size 63 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-c71_0-memory@ad100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000ad100000..0x00000000b0ffffff (64512 KiB) nomap non-reusable vision-apps-c71_0-memory@ad100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000ad000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-c71-dma-memory@ad000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000ad000000..0x00000000ad0fffff (1024 KiB) nomap non-reusable vision-apps-c71-dma-memory@ad000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a7000000, size 96 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-dma-memory@a7000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a7000000..0x00000000acffffff (98304 KiB) nomap non-reusable vision-apps-dma-memory@a7000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a5000000, size 32 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-rtos-ipc-memory-region@a5000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a5000000..0x00000000a6ffffff (32768 KiB) nomap non-reusable vision-apps-rtos-ipc-memory-region@a5000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a2100000, size 31 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-r5f-memory@a2100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a2100000..0x00000000a3ffffff (31744 KiB) nomap non-reusable vision-apps-r5f-memory@a2100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a2000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-r5f-dma-memory@a2000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a2000000..0x00000000a20fffff (1024 KiB) nomap non-reusable vision-apps-r5f-dma-memory@a2000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a1100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-r5f-memory@a1100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a1100000..0x00000000a1ffffff (15360 KiB) nomap non-reusable vision-apps-r5f-memory@a1100000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a1000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node vision-apps-r5f-dma-memory@a1000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a1000000..0x00000000a10fffff (1024 KiB) nomap non-reusable vision-apps-r5f-dma-memory@a1000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a0000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-dma-memory@a0000000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a0000000..0x00000000a00fffff (1024 KiB) nomap non-reusable r5f-dma-memory@a0000000
+[    0.000000] Reserved memory: created DMA memory pool at 0x00000000a0100000, size 15 MiB
+[    0.000000] OF: reserved mem: initialized node r5f-memory@a0100000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000a0100000..0x00000000a0ffffff (15360 KiB) nomap non-reusable r5f-memory@a0100000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x00000008ffffffff]
+[    0.000000]   Device   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008007ffff]
+[    0.000000]   node   0: [mem 0x0000000080080000-0x000000009e7fffff]
+[    0.000000]   node   0: [mem 0x000000009e800000-0x00000000a3ffffff]
+[    0.000000]   node   0: [mem 0x00000000a4000000-0x00000000a4ffffff]
+[    0.000000]   node   0: [mem 0x00000000a5000000-0x00000000b77fffff]
+[    0.000000]   node   0: [mem 0x00000000b7800000-0x00000000ffffffff]
+[    0.000000]   node   0: [mem 0x0000000880000000-0x000000089fffffff]
+[    0.000000]   node   0: [mem 0x00000008a0000000-0x00000008ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000008ffffffff]
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: Trusted OS migration not required
+[    0.000000] psci: SMC Calling Convention v1.5
+[    0.000000] percpu: Embedded 33 pages/cpu s95152 r8192 d31824 u135168
+[    0.000000] pcpu-alloc: s95152 r8192 d31824 u135168 alloc=33*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyS2,115200n8 earlycon=ns16550a,mmio32,0x02800000 root=/dev/mmcblk0p2 rw rootfstype=btrfs bootpart=/dev/mmcblk0p1 firstboot=0 init_fatal_sh=1
+[    0.000000] Unknown kernel command line parameters "bootpart=/dev/mmcblk0p1 firstboot=0 init_fatal_sh=1", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1048576
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 4.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fbfff000-0x00000000fffff000] (64MB)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000] ftrace: allocating 62745 entries in 246 pages
+[    0.000000] ftrace: allocated 246 pages with 6 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=4.
+[    0.000000] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000] rcu: 	RCU_SOFTIRQ processing moved to rcuc kthreads.
+[    0.000000] 	No expedited grace period (rcu_normal_after_boot).
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 256 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000001880000
+[    0.000000] ITS [mem 0x01820000-0x0182ffff]
+[    0.000000] GIC: enabling workaround for ITS: Socionext Synquacer pre-ITS
+[    0.000000] ITS@0x0000000001820000: Devices Table too large, reduce ids 20->19
+[    0.000000] ITS@0x0000000001820000: allocated 524288 Devices @8c0800000 (flat, esz 8, psz 64K, shr 0)
+[    0.000000] ITS: using cache flushing for cmd queue
+[    0.000000] GICv3: using LPI property table @0x00000008c0230000
+[    0.000000] GIC: using cache flushing for LPI property table
+[    0.000000] GICv3: CPU0: using allocated LPI pending table @0x00000008c0240000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 200.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0x3ffffffffffffff max_cycles: 0x2e2049d3e8, max_idle_ns: 440795210634 ns
+[    0.000000] sched_clock: 58 bits at 200MHz, resolution 5ns, wraps every 4398046511102ns
+[    0.000730] Console: colour dummy device 80x25
+[    0.000803] Calibrating delay loop (skipped), value calculated using timer frequency.. 400.00 BogoMIPS (lpj=800000)
+[    0.000815] pid_max: default: 32768 minimum: 301
+[    0.004093] LSM: initializing lsm=capability,landlock,yama,apparmor,tomoyo,bpf,ima,evm
+[    0.005087] landlock: Up and running.
+[    0.005090] Yama: becoming mindful.
+[    0.005374] AppArmor: AppArmor initialized
+[    0.005446] TOMOYO Linux initialized
+[    0.005982] LSM support for eBPF active
+[    0.007147] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.007163] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.020183] rcu: Hierarchical SRCU implementation.
+[    0.020196] rcu: 	Max phase no-delay instances is 1000.
+[    0.116239] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.139555] EFI services will not be available.
+[    0.271838] smp: Bringing up secondary CPUs ...
+[    0.687497] Detected VIPT I-cache on CPU1
+[    0.687581] GICv3: CPU1: found redistributor 1 region 0:0x00000000018a0000
+[    0.687598] GICv3: CPU1: using allocated LPI pending table @0x00000008c0250000
+[    0.687651] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    1.111497] Detected VIPT I-cache on CPU2
+[    1.111573] GICv3: CPU2: found redistributor 2 region 0:0x00000000018c0000
+[    1.111588] GICv3: CPU2: using allocated LPI pending table @0x00000008c0260000
+[    1.111630] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    1.157611] Detected VIPT I-cache on CPU3
+[    1.157687] GICv3: CPU3: found redistributor 3 region 0:0x00000000018e0000
+[    1.157703] GICv3: CPU3: using allocated LPI pending table @0x00000008c0270000
+[    1.157743] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    1.157877] smp: Brought up 1 node, 4 CPUs
+[    1.157885] SMP: Total of 4 processors activated.
+[    1.157889] CPU: All CPU(s) started at EL2
+[    1.157893] CPU features: detected: 32-bit EL0 Support
+[    1.201491] CPU features: detected: CRC32 instructions
+[    1.201537] alternatives: applying system-wide alternatives
+[    1.202594] Memory: 1638880K/4194304K available (19328K kernel code, 2916K rwdata, 8636K rodata, 8448K init, 722K bss, 1629180K reserved, 917504K cma-reserved)
+[    1.204023] devtmpfs: initialized
+[    1.230295] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    1.230332] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    1.255534] 22704 pages in range for non-PLT usage
+[    1.255554] 514224 pages in range for PLT usage
+[    1.256754] pinctrl core: initialized pinctrl subsystem
+[    1.257508] DMI not present or invalid.
+[    1.260804] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.262465] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    1.262629] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.262775] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.263809] audit: initializing netlink subsys (disabled)
+[    1.264087] audit: type=2000 audit(1.260:1): state=initialized audit_enabled=0 res=1
+[    1.264991] thermal_sys: Registered thermal governor 'fair_share'
+[    1.264998] thermal_sys: Registered thermal governor 'bang_bang'
+[    1.265002] thermal_sys: Registered thermal governor 'step_wise'
+[    1.265006] thermal_sys: Registered thermal governor 'user_space'
+[    1.265009] thermal_sys: Registered thermal governor 'power_allocator'
+[    1.265353] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    1.265492] ASID allocator initialised with 65536 entries
+[    1.276597] /bus@f0000/interrupt-controller@1800000: Fixed dependency cycle(s) with /bus@f0000/interrupt-controller@1800000
+[    1.276858] /bus@f0000/i2c@20010000/bridge-hdmi@3b: Fixed dependency cycle(s) with /bus@f0000/dss@30220000
+[    1.277102] /bus@f0000/dss@30220000: Fixed dependency cycle(s) with /bus@f0000/i2c@20010000/bridge-hdmi@3b
+[    1.287408] /bus@f0000/i2c@20010000/bridge-hdmi@3b: Fixed dependency cycle(s) with /bus@f0000/dss@30220000
+[    1.293331] /bus@f0000/i2c@20010000/bridge-hdmi@3b: Fixed dependency cycle(s) with /bus@f0000/dss@30220000
+[    1.293463] /bus@f0000/dss@30220000: Fixed dependency cycle(s) with /bus@f0000/i2c@20010000/bridge-hdmi@3b
+[    1.298595] /bus@f0000/i2c@20010000/bridge-hdmi@3b: Fixed dependency cycle(s) with /connector-hdmi
+[    1.298716] /connector-hdmi: Fixed dependency cycle(s) with /bus@f0000/i2c@20010000/bridge-hdmi@3b
+[    1.308169] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.308183] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.308189] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    1.308192] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    1.308197] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.308200] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.308205] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    1.308208] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    1.317304] raid6: skipped pq benchmark and selected neonx8
+[    1.317319] raid6: using neon recovery algorithm
+[    1.504766] k3-chipinfo 43000014.chipid: Family:J722S rev:SR1.0 JTAGID[0x0bba002f] Detected
+[    1.506480] iommu: Default domain type: Translated
+[    1.506564] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.509251] SCSI subsystem initialized
+[    1.509557] libata version 3.00 loaded.
+[    1.509845] usbcore: registered new interface driver usbfs
+[    1.509884] usbcore: registered new interface driver hub
+[    1.509926] usbcore: registered new device driver usb
+[    1.510832] pps_core: LinuxPPS API ver. 1 registered
+[    1.510839] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.510856] PTP clock support registered
+[    1.511037] scmi_core: SCMI protocol bus registered
+[    1.513310] NetLabel: Initializing
+[    1.513323] NetLabel:  domain hash size = 128
+[    1.513326] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.513423] NetLabel:  unlabeled traffic allowed by default
+[    1.513992] vgaarb: loaded
+[    1.514655] clocksource: Switched to clocksource arch_sys_counter
+[    2.406044] VFS: Disk quotas dquot_6.6.0
+[    2.406189] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    2.407566] AppArmor: AppArmor Filesystem Enabled
+[    2.419223] Carveout Heap: Exported 512 MiB at 0x00000008a0000000
+[    2.420089] NET: Registered PF_INET protocol family
+[    2.420317] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.423702] tcp_listen_portaddr_hash hash table entries: 1024 (order: 3, 40960 bytes, linear)
+[    2.423784] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.423826] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    2.424359] TCP bind hash table entries: 16384 (order: 8, 1310720 bytes, linear)
+[    2.425229] TCP: Hash tables configured (established 16384 bind 16384)
+[    2.425833] MPTCP token hash table entries: 2048 (order: 4, 114688 bytes, linear)
+[    2.426084] UDP hash table entries: 1024 (order: 4, 98304 bytes, linear)
+[    2.426183] UDP-Lite hash table entries: 1024 (order: 4, 98304 bytes, linear)
+[    2.426865] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.427759] RPC: Registered named UNIX socket transport module.
+[    2.427771] RPC: Registered udp transport module.
+[    2.427775] RPC: Registered tcp transport module.
+[    2.427778] RPC: Registered tcp-with-tls transport module.
+[    2.427781] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.427792] NET: Registered PF_XDP protocol family
+[    2.427814] PCI: CLS 0 bytes, default 64
+[    2.428157] Trying to unpack rootfs image as initramfs...
+[    2.433754] Initialise system trusted keyrings
+[    2.434172] workingset: timestamp_bits=46 max_order=20 bucket_order=0
+[    2.434253] zbud: loaded
+[    2.443968] NFS: Registering the id_resolver key type
+[    2.444017] Key type id_resolver registered
+[    2.444021] Key type id_legacy registered
+[    2.444097] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.444103] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.444430] fuse: init (API version 7.41)
+[    2.500875] NET: Registered PF_ALG protocol family
+[    2.500910] xor: measuring software checksum speed
+[    2.502218]    8regs           :  2515 MB/sec
+[    2.503592]    32regs          :  2458 MB/sec
+[    2.504958]    arm64_neon      :  2422 MB/sec
+[    2.504962] xor: using function: 8regs (2515 MB/sec)
+[    2.504978] Key type asymmetric registered
+[    2.504983] Asymmetric key parser 'x509' registered
+[    2.504988] Asymmetric key parser 'pkcs8' registered
+[    2.505325] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    2.505665] io scheduler mq-deadline registered
+[    2.511865] pinctrl-single 4084000.pinctrl: 34 pins, size 136
+[    2.513234] pinctrl-single f4000.pinctrl: 171 pins, size 684
+[    2.523757] Serial: 8250/16550 driver, 10 ports, IRQ sharing enabled
+[    2.535512] SPI driver tps6594 has no spi_device_id for ti,tps6594-q1
+[    2.535528] SPI driver tps6594 has no spi_device_id for ti,tps6593-q1
+[    2.535532] SPI driver tps6594 has no spi_device_id for ti,lp8764-q1
+[    2.535535] SPI driver tps6594 has no spi_device_id for ti,tps65224-q1
+[    2.536533] megasas: 07.727.03.00-rc1
+[    2.545866] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    2.545882] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    2.545934] sky2: driver version 1.30
+[    2.547702] VFIO - User Level meta-driver version: 0.3
+[    2.552103] i2c_dev: i2c /dev entries driver
+[    2.552434] Driver for 1-wire Dallas network protocol.
+[    2.554209] sdhci: Secure Digital Host Controller Interface driver
+[    2.554221] sdhci: Copyright(c) Pierre Ossman
+[    2.554572] sdhci-pltfm: SDHCI platform and OF driver helper
+[    2.556034] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    2.567119] hw perfevents: enabled with armv8_cortex_a53 PMU driver, 7 (0,8000003f) counters available
+[    2.568141] watchdog: NMI not fully supported
+[    2.568149] watchdog: Hard watchdog permanently disabled
+[    2.568665] optee: probing for conduit method.
+[    2.568700] optee: revision 4.7 (a9690ae39995af36)
+[    2.569186] optee: dynamic shared memory is enabled
+[    2.569677] optee: initialized driver
+[    2.571700] NET: Registered PF_INET6 protocol family
+[    2.626993] Freeing initrd memory: 4108K
+[    2.635949] Segment Routing with IPv6
+[    2.636045] In-situ OAM (IOAM) with IPv6
+[    2.636139] mip6: Mobile IPv6
+[    2.636166] NET: Registered PF_PACKET protocol family
+[    2.636445] Key type dns_resolver registered
+[    2.636454] mpls_gso: MPLS GSO support
+[    2.656330] registered taskstats version 1
+[    2.659486] Loading compiled-in X.509 certificates
+[    2.679616] page_owner is disabled
+[    2.680293] Key type .fscrypt registered
+[    2.680303] Key type fscrypt-provisioning registered
+[    2.685522] Btrfs loaded, zoned=yes, fsverity=yes
+[    2.685754] Key type encrypted registered
+[    2.685765] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.685802] ima: No TPM chip found, activating TPM-bypass!
+[    2.685839] ima: Allocated hash algorithm: sha256
+[    2.685885] ima: No architecture policies found
+[    2.685996] evm: Initialising EVM extended attributes:
+[    2.685999] evm: security.selinux
+[    2.686003] evm: security.SMACK64 (disabled)
+[    2.686006] evm: security.SMACK64EXEC (disabled)
+[    2.686009] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.686012] evm: security.SMACK64MMAP (disabled)
+[    2.686015] evm: security.apparmor
+[    2.686018] evm: security.ima
+[    2.686020] evm: security.capability
+[    2.686023] evm: HMAC attrs: 0x1
+[    2.694035] ti-sci 44043000.system-controller: ABI: 4.0 (firmware rev 0x000b '11.2.8--v11.02.08 (Fancy Rat)')
+[    2.790817] omap_i2c 4900000.i2c: bus 1 rev0.12 at 400 kHz
+[    2.811984] input: tps65219-pwrbutton as /devices/platform/bus@f0000/bus@f0000:bus@b00000/2b200000.i2c/i2c-2/2-0030/tps65219-pwrbutton.2.auto/input/input0
+[    2.818831] rtc-ds1307 2-0068: registered as rtc0
+[    2.820891] rtc-ds1307 2-0068: setting system clock to 2026-12-20T09:55:16 UTC (1797760516)
+[    2.821014] omap_i2c 2b200000.i2c: bus 2 rev0.12 at 100 kHz
+[    2.823493] omap_i2c 20000000.i2c: bus 3 rev0.12 at 100 kHz
+[    2.825041] /bus@f0000/dss@30220000: Fixed dependency cycle(s) with /bus@f0000/i2c@20010000/bridge-hdmi@3b
+[    2.825468] /bus@f0000/i2c@20010000/bridge-hdmi@3b: Fixed dependency cycle(s) with /bus@f0000/dss@30220000
+[    2.825960] omap_i2c 20010000.i2c: bus 4 rev0.12 at 100 kHz
+[    2.828235] omap_i2c 20020000.i2c: bus 5 rev0.12 at 400 kHz
+[    2.828577] ti-sci-intr 4210000.interrupt-controller: Interrupt Router 5 domain created
+[    2.828829] ti-sci-intr bus@f0000:interrupt-controller@a00000: Interrupt Router 3 domain created
+[    2.829259] ti-sci-inta 48000000.interrupt-controller: Interrupt Aggregator domain 28 created
+[    2.829673] ti-sci-inta 4e400000.interrupt-controller: Interrupt Aggregator domain 200 created
+[    2.841984] ti-udma 485c0100.dma-controller: Number of rings: 82
+[    2.846168] ti-udma 485c0100.dma-controller: Channels: 44 (bchan: 16, tchan: 12, rchan: 16)
+[    2.850961] ti-udma 485c0000.dma-controller: Number of rings: 150
+[    2.858925] ti-udma 485c0000.dma-controller: Channels: 35 (tchan: 20, rchan: 15)
+[    2.862835] ti-udma 4e230000.dma-controller: Number of rings: 40
+[    2.867365] ti-udma 4e230000.dma-controller: Channels: 40 (bchan: 0, tchan: 8, rchan: 32)
+[    2.872788] printk: legacy console [ttyS2] disabled
+[    3.085305] 2800000.serial: ttyS2 at MMIO 0x2800000 (irq = 363, base_baud = 3000000) is a 8250
+[    3.094215] printk: legacy console [ttyS2] enabled
+[    3.094222] printk: legacy bootconsole [ns16550a0] disabled
+[    3.121299] 2810000.serial: ttyS3 at MMIO 0x2810000 (irq = 364, base_baud = 3000000) is a 8250
+[    3.123715] 2860000.serial: ttyS6 at MMIO 0x2860000 (irq = 365, base_baud = 3000000) is a 8250
+[    3.124135] serial serial0: tty port ttyS6 registered
+[    3.166689] davinci_mdio 8000f00.mdio: davinci mdio revision 17.7, bus freq 1000000
+[    3.172673] davinci_mdio 8000f00.mdio: phy[0]: device 8000f00.mdio:00, driver TI DP83867
+[    3.172735] am65-cpsw-nuss 8000000.ethernet: initializing am65 cpsw nuss version 0x6BA01903, cpsw version 0x6BA81903 Ports: 3 quirks:00000006
+[    3.173447] am65-cpsw-nuss 8000000.ethernet: initialized cpsw ale version 1.5
+[    3.173460] am65-cpsw-nuss 8000000.ethernet: ALE Table size 512, Policers 32
+[    3.174515] am65-cpsw-nuss 8000000.ethernet: CPTS ver 0x4e8a010d, freq:500000000, add_val:1 pps:0
+[    3.233428] am65-cpsw-nuss 8000000.ethernet: set new flow-id-base 19
+[    3.246765] rtc-ti-k3 2b1f0000.rtc: registered as rtc1
+[    3.250798] mmc0: CQHCI version 5.10
+[    3.289928] i2c i2c-4: Added multiplexed i2c bus 6
+[    3.296794] mmc0: SDHCI controller on fa10000.mmc [fa10000.mmc] using ADMA 64-bit
+[    3.297536] j721e-pcie f102000.pcie: host bridge /bus@f0000/pcie@f102000 ranges:
+[    3.297588] j721e-pcie f102000.pcie:       IO 0x0600001000..0x0600100fff -> 0x0000001000
+[    3.297613] j721e-pcie f102000.pcie:      MEM 0x0600101000..0x06ffffffff -> 0x0000101000
+[    3.297633] j721e-pcie f102000.pcie:   IB MEM 0x0000000000..0xffffffffffff -> 0x0000000000
+[    3.416533] mmc0: Command Queue Engine enabled
+[    3.416563] mmc0: new HS200 MMC card at address 0001
+[    3.417934] mmcblk0: mmc0:0001 88A19B 28.9 GiB
+[    3.420377]  mmcblk0: p1 p2
+[    3.421325] mmcblk0boot0: mmc0:0001 88A19B 4.00 MiB
+[    3.423413] mmcblk0boot1: mmc0:0001 88A19B 4.00 MiB
+[    3.425247] mmcblk0rpmb: mmc0:0001 88A19B 4.00 MiB, chardev (236:0)
+[    4.403845] j721e-pcie f102000.pcie: PCI host bridge to bus 0000:00
+[    4.403871] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    4.403883] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff] (bus address [0x1000-0x100fff])
+[    4.403892] pci_bus 0000:00: root bus resource [mem 0x600101000-0x6ffffffff] (bus address [0x00101000-0xffffffff])
+[    4.403932] pci 0000:00:00.0: [104c:b010] type 01 class 0x060400 PCIe Root Port
+[    4.403954] pci 0000:00:00.0: PCI bridge to [bus 00]
+[    4.403964] pci 0000:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    4.403971] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    4.403981] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    4.404052] pci 0000:00:00.0: supports D1
+[    4.404057] pci 0000:00:00.0: PME# supported from D0 D1 D3hot
+[    4.404091] pci 0000:00:00.0: PTM enabled (root), 4ns granularity
+[    4.408054] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    4.408374] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    4.408405] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    4.408420] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+[    4.408427] pci_bus 0000:00: resource 5 [mem 0x600101000-0x6ffffffff]
+[    4.408602] pcieport 0000:00:00.0: of_irq_parse_pci: failed with rc=-22
+[    4.409379] pcieport 0000:00:00.0: PME: Signaling with IRQ 581
+[    4.409896] pcieport 0000:00:00.0: AER: enabled with IRQ 581
+[    4.414382] tidss 30220000.dss: [drm] Registered 1 planes with drm panic
+[    4.414400] [drm] Initialized tidss 1.0.0 for 30220000.dss on minor 0
+[    4.415037] tidss 30220000.dss: [drm] Cannot find any crtc or sizes
+[    4.415841] tidss 30220000.dss: [drm] Cannot find any crtc or sizes
+[    4.419614] xhci-hcd xhci-hcd.5.auto: xHCI Host Controller
+[    4.419649] xhci-hcd xhci-hcd.5.auto: new USB bus registered, assigned bus number 1
+[    4.420023] xhci-hcd xhci-hcd.5.auto: hcc params 0x200073c9 hci version 0x100 quirks 0x0000002000008010
+[    4.420248] xhci-hcd xhci-hcd.5.auto: irq 583, io mem 0x31210000
+[    4.420529] xhci-hcd xhci-hcd.5.auto: xHCI Host Controller
+[    4.420545] xhci-hcd xhci-hcd.5.auto: new USB bus registered, assigned bus number 2
+[    4.420561] xhci-hcd xhci-hcd.5.auto: Host supports USB 3.0 SuperSpeed
+[    4.420789] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    4.420798] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.420804] usb usb1: Product: xHCI Host Controller
+[    4.420809] usb usb1: Manufacturer: Linux 6.12.24-ti xhci-hcd
+[    4.420814] usb usb1: SerialNumber: xhci-hcd.5.auto
+[    4.421700] hub 1-0:1.0: USB hub found
+[    4.421774] hub 1-0:1.0: 1 port detected
+[    4.423393] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    4.423540] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    4.423549] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    4.423556] usb usb2: Product: xHCI Host Controller
+[    4.423561] usb usb2: Manufacturer: Linux 6.12.24-ti xhci-hcd
+[    4.423566] usb usb2: SerialNumber: xhci-hcd.5.auto
+[    4.424285] hub 2-0:1.0: USB hub found
+[    4.424322] hub 2-0:1.0: 1 port detected
+[    4.426952] sdhci-am654 fa00000.mmc: Got CD GPIO
+[    4.428000] mmc1: CQHCI version 5.10
+[    4.428162] clk: Disabling unused clocks
+[    4.428211] mmc2: CQHCI version 5.10
+[    4.437370] PM: genpd: Disabling unused power domains
+[    4.479150] mmc1: SDHCI controller on fa00000.mmc [fa00000.mmc] using ADMA 64-bit
+[    4.484405] mmc2: SDHCI controller on fa20000.mmc [fa20000.mmc] using ADMA 64-bit
+[    4.490088] sdhci-am654 fa20000.mmc: card claims to support voltages below defined range
+[    4.520183] mmc2: new ultra high speed SDR104 SDIO card at address 0001
+[    4.694678] usb 1-1: new full-speed USB device number 2 using xhci-hcd
+[    4.759454] Freeing unused kernel memory: 8448K
+[    4.815034] Checked W+X mappings: passed, no W+X pages found
+[    4.815070] Run /init as init process
+[    4.815075]   with arguments:
+[    4.815081]     /init
+[    4.815084]   with environment:
+[    4.815087]     HOME=/
+[    4.815090]     TERM=linux
+[    4.815093]     bootpart=/dev/mmcblk0p1
+[    4.815097]     firstboot=0
+[    4.815100]     init_fatal_sh=1
+[    4.839566] usb 1-1: not running at top speed; connect to a high speed hub
+[    4.839961] usb 1-1: New USB device found, idVendor=0451, idProduct=8142, bcdDevice= 1.00
+[    4.839975] usb 1-1: New USB device strings: Mfr=0, Product=0, SerialNumber=1
+[    4.839982] usb 1-1: SerialNumber: 44020849A780
+[    4.841564] hub 1-1:1.0: USB hub found
+[    4.841701] hub 1-1:1.0: 4 ports detected
+[    4.958837] usb 2-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    4.975195] usb 2-1: New USB device found, idVendor=0451, idProduct=8140, bcdDevice= 1.00
+[    4.975220] usb 2-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[    4.976625] hub 2-1:1.0: USB hub found
+[    4.976758] hub 2-1:1.0: 4 ports detected
+[    5.087456] BTRFS: device label root devid 1 transid 9594 /dev/mmcblk0p2 (179:2) scanned by mount (320)
+[    5.088555] BTRFS info (device mmcblk0p2): first mount of filesystem c339d915-c5d0-4782-ab2f-33a9a906bb13
+[    5.088621] BTRFS info (device mmcblk0p2): using crc32c (crc32c-generic) checksum algorithm
+[    5.088638] BTRFS info (device mmcblk0p2): using free-space-tree
+[    5.166406] t3root: reset requested: replacing @t3/active
+[    5.307142] BTRFS info (device mmcblk0p2): last unmount of filesystem c339d915-c5d0-4782-ab2f-33a9a906bb13
+[    5.332413] t3root: fresh root: @t3/active cloned from @t3/golden
+[    5.367565] BTRFS: device label root devid 1 transid 9596 /dev/mmcblk0p2 (179:2) scanned by mount (386)
+[    5.368616] BTRFS info (device mmcblk0p2): first mount of filesystem c339d915-c5d0-4782-ab2f-33a9a906bb13
+[    5.368682] BTRFS info (device mmcblk0p2): using crc32c (crc32c-generic) checksum algorithm
+[    5.368704] BTRFS info (device mmcblk0p2): using free-space-tree
+[    5.519206] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[    5.796597] systemd[1]: systemd 249.11-0ubuntu3.23 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY -P11KIT -QRENCODE +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    5.797526] systemd[1]: Detected architecture arm64.
+[    5.844213] systemd[1]: Hostname set to <o1-02>.
+[    7.498683] random: crng init done
+[    7.516241] systemd[1]: /etc/systemd/system/t3-boot-restore.service:3: Invalid URL, ignoring: (t3-gem-remote/docs/BOARD_SETUP.md)
+[    7.517846] systemd[1]: /etc/systemd/system/t3-agent.service:3: Invalid URL, ignoring: (t3-gem-remote/docs/BOARD_SETUP.md)
+[    7.571687] systemd[1]: Queued start job for default target Graphical Interface.
+[    7.593518] systemd[1]: Created slice Slice /system/modprobe.
+[    7.612988] systemd[1]: Created slice Slice /system/serial-getty.
+[    7.632777] systemd[1]: Created slice Slice /system/systemd-fsck.
+[    7.652430] systemd[1]: Created slice User and Session Slice.
+[    7.671301] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    7.691261] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    7.711021] systemd[1]: Reached target Local Encrypted Volumes.
+[    7.731068] systemd[1]: Reached target Path Units.
+[    7.741555] systemd[1]: Reached target Slice Units.
+[    7.752175] systemd[1]: Reached target Swaps.
+[    7.761763] systemd[1]: Reached target Local Verity Protected Volumes.
+[    7.779695] systemd[1]: Listening on fsck to fsckd communication Socket.
+[    7.799319] systemd[1]: Listening on initctl Compatibility Named Pipe.
+[    7.820051] systemd[1]: Listening on Journal Audit Socket.
+[    7.839618] systemd[1]: Listening on Journal Socket (/dev/log).
+[    7.859691] systemd[1]: Listening on Journal Socket.
+[    7.874497] systemd[1]: Listening on udev Control Socket.
+[    7.891516] systemd[1]: Listening on udev Kernel Socket.
+[    7.947107] systemd[1]: Mounting Huge Pages File System...
+[    7.963844] systemd[1]: Mounting POSIX Message Queue File System...
+[    7.988670] systemd[1]: Mounting Kernel Debug File System...
+[    8.005331] systemd[1]: Mounting Kernel Trace File System...
+[    8.025865] systemd[1]: Starting Journal Service...
+[    8.042779] systemd[1]: Starting Set the console keyboard layout...
+[    8.070007] systemd[1]: Starting Create List of Static Device Nodes...
+[    8.093570] systemd[1]: Starting Load Kernel Module configfs...
+[    8.115525] systemd[1]: Starting Load Kernel Module drm...
+[    8.132524] systemd[1]: Starting Load Kernel Module fuse...
+[    8.149675] systemd[1]: Starting nftables...
+[    8.158845] systemd[1]: Condition check resulted in File System Check on Root Device being skipped.
+[    8.167447] systemd[1]: Starting Load Kernel Modules...
+[    8.195469] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    8.224813] systemd[1]: Starting Coldplug All udev Devices...
+[    8.245715] systemd[1]: Started Journal Service.
+[    8.630892] systemd-journald[445]: Received client request to flush runtime journal.
+[    8.785964] systemd-journald[445]: File /var/log/journal/9eab661c5df244c083ca01c4fe274e70/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[    9.396298] CAN device driver interface
+[    9.424631] omap-mailbox 29000000.mailbox: omap mailbox rev 0x66fca100
+[    9.428721] omap-mailbox 29010000.mailbox: omap mailbox rev 0x66fca100
+[    9.429309] omap-mailbox 29020000.mailbox: omap mailbox rev 0x66fca100
+[    9.429805] omap-mailbox 29030000.mailbox: omap mailbox rev 0x66fca100
+[    9.457916] mc: Linux media interface: v0.10
+[    9.493288] k3-dsp-rproc 7e000000.dsp: assigned reserved memory node vision-apps-c71-dma-memory@ad000000
+[    9.494339] k3-dsp-rproc 7e000000.dsp: configured DSP for remoteproc mode
+[    9.494782] remoteproc remoteproc0: 7e000000.dsp is available
+[    9.496687] k3-dsp-rproc 7e200000.dsp: assigned reserved memory node vision-apps-c71_1-dma-memory@b1000000
+[    9.505795] k3-dsp-rproc 7e200000.dsp: configured DSP for remoteproc mode
+[    9.506183] remoteproc remoteproc1: 7e200000.dsp is available
+[    9.550343] videodev: Linux video capture interface: v2.00
+[    9.594852] remoteproc remoteproc0: powering up 7e000000.dsp
+[    9.616614] remoteproc remoteproc0: Booting fw image j722s-c71_0-fw, size 11804840
+[    9.632404] rproc-virtio rproc-virtio.6.auto: assigned reserved memory node vision-apps-c71-dma-memory@ad000000
+[    9.632672] rproc-virtio rproc-virtio.6.auto: registered virtio0 (type 7)
+[    9.632688] remoteproc remoteproc0: remote processor 7e000000.dsp is now up
+[    9.633670] remoteproc remoteproc1: powering up 7e200000.dsp
+[    9.661858] remoteproc remoteproc1: Booting fw image j722s-c71_1-fw, size 11804840
+[    9.688007] rproc-virtio rproc-virtio.7.auto: assigned reserved memory node vision-apps-c71_1-dma-memory@b1000000
+[    9.688247] rproc-virtio rproc-virtio.7.auto: registered virtio1 (type 7)
+[    9.688261] remoteproc remoteproc1: remote processor 7e200000.dsp is now up
+[    9.691057] platform 79000000.r5f: configured R5F for remoteproc mode
+[    9.692580] platform 79000000.r5f: assigned reserved memory node vision-apps-r5f-dma-memory@a1000000
+[    9.700756] remoteproc remoteproc2: 79000000.r5f is available
+[    9.707014] remoteproc remoteproc2: powering up 79000000.r5f
+[    9.707610] remoteproc remoteproc2: Booting fw image j722s-mcu-r5f0_0-fw, size 289168
+[    9.714866] platform 78400000.r5f: configured R5F for remoteproc mode
+[    9.715375] platform 78400000.r5f: assigned reserved memory node vision-apps-r5f-dma-memory@a2000000
+[    9.716283] remoteproc remoteproc3: 78400000.r5f is available
+[    9.724435] remoteproc remoteproc3: powering up 78400000.r5f
+[    9.725848] remoteproc remoteproc3: Booting fw image j722s-main-r5f0_0-fw, size 625536
+[    9.731121] rproc-virtio rproc-virtio.8.auto: assigned reserved memory node vision-apps-r5f-dma-memory@a2000000
+[    9.742787] rproc-virtio rproc-virtio.8.auto: registered virtio2 (type 7)
+[    9.742812] remoteproc remoteproc3: remote processor 78400000.r5f is now up
+[    9.767276] Bluetooth: Core ver 2.22
+[    9.767450] NET: Registered PF_BLUETOOTH protocol family
+[    9.767455] Bluetooth: HCI device and connection manager initialized
+[    9.767478] Bluetooth: HCI socket layer initialized
+[    9.767489] Bluetooth: L2CAP socket layer initialized
+[    9.767510] Bluetooth: SCO socket layer initialized
+[    9.781426] at24 2-0051: 65536 byte 24c512 EEPROM, writable, 1 bytes/write
+[    9.843222] vdec 30210000.video-codec: Added wave5 driver with caps: 'ENCODE' 'DECODE'
+[    9.843244] vdec 30210000.video-codec: Product Code:      0x521c
+[    9.843251] vdec 30210000.video-codec: Firmware Revision: 344874
+[    9.851226] Bluetooth: HCI UART driver ver 2.3
+[    9.851251] Bluetooth: HCI UART protocol H4 registered
+[    9.851384] Bluetooth: HCI UART protocol LL registered
+[    9.851392] Bluetooth: HCI UART protocol ATH3K registered
+[    9.853698] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[    9.854056] Bluetooth: HCI UART protocol Intel registered
+[    9.854595] Bluetooth: HCI UART protocol Broadcom registered
+[    9.854806] Bluetooth: HCI UART protocol QCA registered
+[    9.854816] Bluetooth: HCI UART protocol AG6XX registered
+[    9.854996] Bluetooth: HCI UART protocol Marvell registered
+[    9.872570] m_can_platform 20701000.can: m_can device registered (irq=593, version=32)
+[   10.120581] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   10.127444] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   10.128387] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   10.134904] pvrsrvkm: loading out-of-tree module taints kernel.
+[   10.166429] PVR_K:  499: Read BVNC 36.53.104.796 from HW device registers
+[   10.167256] PVR_K:  499: RGX Device registered BVNC 36.53.104.796 with 1 core in the system
+[   10.169902] [drm] Initialized pvr 25.2.6850647 for fd80000.gpu on minor 1
+[   10.495778] virtio_rpmsg_bus virtio0: rpmsg host is online
+[   10.496937] virtio_rpmsg_bus virtio0: creating channel rpmsg_chrdev addr 0xd
+[   10.501311] virtio_rpmsg_bus virtio1: rpmsg host is online
+[   10.502438] virtio_rpmsg_bus virtio2: rpmsg host is online
+[   10.502470] virtio_rpmsg_bus virtio1: creating channel rpmsg_chrdev addr 0xd
+[   10.503087] virtio_rpmsg_bus virtio2: creating channel rpmsg_chrdev addr 0xd
+[   10.503457] virtio_rpmsg_bus virtio0: creating channel rpmsg_chrdev addr 0x15
+[   10.503874] virtio_rpmsg_bus virtio2: creating channel rpmsg_chrdev addr 0x15
+[   10.504920] virtio_rpmsg_bus virtio1: creating channel rpmsg_chrdev addr 0x15
+[   10.507084] virtio_rpmsg_bus virtio0: creating channel ti.ipc4.ping-pong addr 0xe
+[   10.507509] virtio_rpmsg_bus virtio1: creating channel ti.ipc4.ping-pong addr 0xe
+[   10.515704] virtio_rpmsg_bus virtio2: creating channel ti.ipc4.ping-pong addr 0xe
+[   10.515977] virtio_rpmsg_bus virtio0: msg received with no recipient
+[   10.516191] virtio_rpmsg_bus virtio2: msg received with no recipient
+[   10.516438] virtio_rpmsg_bus virtio1: msg received with no recipient
+[   10.602105] Bluetooth: hci0: RTL: examining hci_ver=0a hci_rev=000c lmp_ver=0a lmp_subver=8822
+[   10.606378] Bluetooth: hci0: RTL: rom_version status=0 version=3
+[   10.606407] Bluetooth: hci0: RTL: loading rtl_bt/rtl8822cs_fw.bin
+[   10.608547] Bluetooth: hci0: RTL: loading rtl_bt/rtl8822cs_config.bin
+[   10.633611] Bluetooth: hci0: RTL: cfg_sz 33, total sz 37829
+[   10.827064] rtw_8822cs mmc2:0001:1: WOW Firmware version 9.9.4, H2C version 15
+[   10.829632] rtw_8822cs mmc2:0001:1: Firmware version 9.9.15, H2C version 15
+[   11.098967] Bluetooth: hci0: RTL: fw version 0x25d77c20
+[   11.611242] Mass Storage Function, version: 2009/09/11
+[   11.611434] LUN: removable file: (no medium)
+[   11.835266] Bluetooth: MGMT ver 1.23
+[   12.682119] am65-cpsw-nuss 8000000.ethernet eth0: PHY [8000f00.mdio:00] driver [TI DP83867] (irq=POLL)
+[   12.682147] am65-cpsw-nuss 8000000.ethernet eth0: configuring for phy/rgmii-rxid link mode
+[   14.722050] am65-cpsw-nuss 8000000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+[   16.654260] configfs-gadget.g_multi gadget.0: HOST MAC 02:12:34:56:78:9a
+[   16.654285] configfs-gadget.g_multi gadget.0: MAC 06:ab:cd:ef:12:34
+[11154.696768] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696789] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696807] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696812] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696825] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696830] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696841] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696845] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696856] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696861] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696871] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696876] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696886] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696890] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696901] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696905] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.696916] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.696920] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698884] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698901] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698919] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698924] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698938] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698943] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698954] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698959] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698969] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698974] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698984] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.698989] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.698999] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699004] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699014] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699019] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699029] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699034] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699044] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699049] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699059] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699063] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699074] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699078] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699089] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699093] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699103] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699108] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699118] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699123] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.699133] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.699138] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701025] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701041] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701056] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701061] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701074] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701078] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701092] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701097] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701107] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701112] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701122] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701127] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701137] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701142] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701153] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701157] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701168] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701172] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701183] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701187] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701197] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701202] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701212] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701217] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701228] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701232] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701242] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701247] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701258] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701262] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11154.701273] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11154.701277] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11174.704249] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11174.704271] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920431] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920454] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920477] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920482] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920494] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920498] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920509] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920513] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920524] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920529] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920529] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920537] platform 78400000.r5f: failed to send mailbox message, status = -105
+[11194.920539] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920544] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920554] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920557] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920559] platform 78400000.r5f: failed to send mailbox message, status = -105
+[11194.920562] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920572] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920577] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920589] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920594] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920606] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920611] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920623] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920628] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920640] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920645] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920658] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920662] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920675] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920679] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920692] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920697] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.920709] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.920714] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926282] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926300] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926319] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926324] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926336] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926340] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926353] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926358] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926370] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926375] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926386] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926390] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926401] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926406] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926416] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926420] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926431] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926435] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926446] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926450] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926461] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926465] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926476] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926480] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926491] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926495] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926506] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926510] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926521] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926525] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.926536] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.926540] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928387] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928402] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928418] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928423] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928437] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928442] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928454] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928459] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928469] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928474] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928484] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928489] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928500] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928504] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928514] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928519] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928529] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928534] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928544] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928549] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928559] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928564] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928574] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928579] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928589] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928594] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928605] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928609] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928620] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928624] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.928634] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.928639] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930603] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930621] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930638] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930643] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930656] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930661] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930673] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930678] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930690] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930695] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930706] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930710] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930721] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930725] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930735] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930740] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930750] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930755] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930765] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930770] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930780] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930785] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930795] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930799] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930810] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930814] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930824] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930829] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930840] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930844] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11194.930855] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11194.930859] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11214.933464] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11214.933484] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249841] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249864] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249886] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249891] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249903] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249907] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249918] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249923] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249934] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249938] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249949] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249953] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249966] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249971] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249982] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.249987] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.249997] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250002] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250014] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250019] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250032] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250037] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250049] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250054] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250066] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250071] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250083] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250088] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250100] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250105] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250116] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250121] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250294] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250300] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250312] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250317] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250328] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250333] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250345] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250350] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250362] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250366] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250379] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250384] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250396] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250400] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250413] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250418] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250430] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250435] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250447] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250452] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250464] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250469] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250481] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250486] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250498] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250503] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250515] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250520] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250532] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250536] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250549] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250553] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250600] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250605] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250616] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250620] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250631] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250635] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250645] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250650] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250660] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250664] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250674] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250679] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250689] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250694] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250704] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250709] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.250808] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250813] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250826] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250830] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250842] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250847] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250859] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250864] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250876] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250880] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250893] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250897] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250909] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250914] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250926] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250931] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250943] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250948] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250959] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250963] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250974] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250979] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.250989] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.250994] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251004] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251009] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251019] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251024] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251034] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251039] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251049] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251054] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251065] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251069] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251081] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251086] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251096] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251101] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251113] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251118] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251130] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251134] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251146] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251151] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251162] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251167] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251177] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251182] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251192] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251196] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251206] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251211] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251221] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251225] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251236] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251240] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251250] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251255] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251265] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251269] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251280] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251284] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251294] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251299] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251404] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251410] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251423] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251427] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251440] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251444] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251456] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251461] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251472] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251477] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251489] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251494] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251506] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251511] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251522] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251526] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251538] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251543] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251555] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251560] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251572] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251576] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251588] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251593] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251605] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251610] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251622] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251627] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251639] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251643] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251654] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251658] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[11625.251669] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251673] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251684] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251688] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251699] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251703] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251713] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251718] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251728] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251733] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251743] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251747] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251757] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251762] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251772] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251777] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251787] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251791] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251801] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251806] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251816] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251821] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251831] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251836] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251846] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251851] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251861] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251865] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251875] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251880] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11625.251890] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11625.251895] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[11645.253891] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[11645.253912] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450876] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450900] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450922] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450927] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450938] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450943] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450954] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450958] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450969] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450974] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.450988] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.450992] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451005] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451010] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451021] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451025] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451038] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451042] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451056] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451060] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451073] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451077] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451090] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451095] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451108] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451112] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451125] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451129] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451142] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451147] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451159] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451163] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.451180] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451186] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451199] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451204] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451216] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451221] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451233] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451238] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451249] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451254] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451266] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451270] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451282] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451286] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451296] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451301] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451311] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451315] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451325] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451330] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451340] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451345] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451355] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451359] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451369] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451374] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451384] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.451388] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.451399] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455471] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455533] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455539] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455659] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455665] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455677] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455682] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455693] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455697] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455708] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455713] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455723] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455728] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455738] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455742] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455753] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455757] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455768] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455772] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455783] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455787] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455798] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455802] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455813] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455817] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455828] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455832] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455842] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455847] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455857] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455862] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455872] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455877] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455887] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455892] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.455903] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455908] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455918] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455922] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455933] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455938] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455948] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455953] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455968] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455972] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.455982] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.455987] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456001] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456006] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456016] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456021] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456033] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456038] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456048] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456053] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456066] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456071] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456083] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456088] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456100] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456104] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456116] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456121] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456133] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456138] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456150] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456155] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456257] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456262] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456274] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456278] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456290] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456295] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456306] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456311] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456322] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456326] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456338] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456342] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456353] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456358] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456369] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456373] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456385] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456389] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456401] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456405] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456416] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456421] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456432] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456437] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456448] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456452] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456463] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456468] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456479] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456483] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456495] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456499] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456510] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456514] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456526] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456531] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456541] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456546] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456559] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456563] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456575] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456580] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456592] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456596] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456612] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456617] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456629] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456634] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456647] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456651] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456664] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456668] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456682] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456686] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456699] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456703] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456716] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456721] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456734] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456739] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456753] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456757] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456770] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456775] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12810.456874] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456879] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456890] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456894] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456905] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456910] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456921] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456925] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456937] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456941] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456952] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456957] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456968] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456973] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.456984] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.456989] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.457001] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457005] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.457016] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457021] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.457032] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457037] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12810.457048] omap-mailbox 29020000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12810.457052] k3-dsp-rproc 7e000000.dsp: failed to send mailbox message, status = -105
+[12825.659138] rpmsg_ctrl virtio0.rpmsg_ctrl.0.0: timeout waiting for a tx buffer
+[12825.659425] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659439] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659461] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659465] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659480] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659484] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659498] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659502] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659515] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659520] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659533] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659537] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659551] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659556] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659569] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659573] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659586] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659591] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659604] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659609] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659621] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659625] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659636] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659641] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659654] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659659] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659672] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659677] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659690] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659695] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12825.659707] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12825.659712] k3-dsp-rproc 7e200000.dsp: failed to send mailbox message, status = -105
+[12853.672841] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12853.672863] k3-dsp-rproc 7e200000.dsp: PM mbox_send_message failed: -105
+[12853.672872] remoteproc remoteproc1: can't stop rproc: -105
+[12864.781366] omap-mailbox 29030000.mailbox: Try increasing MBOX_TX_QUEUE_LEN
+[12864.781387] platform 78400000.r5f: failed to send mailbox message, status = -105
+[12879.929997] rpmsg_ctrl virtio0.rpmsg_ctrl.0.0: timeout waiting for a tx buffer
+[12953.912441] rpmsg_ctrl virtio0.rpmsg_ctrl.0.0: timeout waiting for a tx buffer

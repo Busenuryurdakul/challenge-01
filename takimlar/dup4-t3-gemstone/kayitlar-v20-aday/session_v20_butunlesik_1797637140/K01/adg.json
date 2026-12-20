@@ -1,0 +1,27 @@
+{
+  "kenarlar": [
+    {
+      "once": "shaft_1",
+      "sonra": "bearing_1"
+    },
+    {
+      "once": "bearing_1",
+      "sonra": "washer_1"
+    },
+    {
+      "once": "washer_1",
+      "sonra": "circlip_1"
+    },
+    {
+      "once": "circlip_1",
+      "sonra": "cover_1"
+    }
+  ],
+  "beklenen_parcalar": [
+    "shaft_1",
+    "bearing_1",
+    "washer_1",
+    "circlip_1",
+    "cover_1"
+  ]
+}

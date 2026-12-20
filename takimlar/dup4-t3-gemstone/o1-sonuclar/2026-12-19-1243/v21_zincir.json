@@ -1,0 +1,285 @@
+{
+  "model": "/home/busenuryurdakul/v21-aday/v21_best.onnx",
+  "model_sha256": "b7e9901313a286e540539eb8ac3c16bbdcb5f52245c40d3f5cf38cb034d527ca",
+  "kaynak": "kayitli_gercek_goruntu",
+  "canli_kamera_testi": false,
+  "source_alani": "representative",
+  "kareler": [
+    {
+      "goruntu": "p00_s16_0.jpg",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "goruntu": "p09_h00.png",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "goruntu": "v1_kare_0003.jpg",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "goruntu": "s59_v4_kare_0013.jpg",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "goruntu": "yesil.png",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "goruntu": "p10_s16_1.jpg",
+      "kaynak": "representative",
+      "canli_kamera": false,
+      "tespit_sayisi": 5,
+      "tespit_siniflari": [
+        "B1",
+        "C1",
+        "K1",
+        "S1",
+        "W1"
+      ],
+      "gorunurluk": [
+        "UNKNOWN"
+      ],
+      "uretim": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "uretim_kapisi",
+        "dogrulama": "uretim_kapisi",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      },
+      "temsil": {
+        "error_codes": [],
+        "risk": "UNVERIFIED",
+        "kurtarma": "belirsiz",
+        "dogrulama": "belirsiz",
+        "hazir": false,
+        "fiziksel_basari": false,
+        "assembly_state": [
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ]
+      }
+    }
+  ]
+}

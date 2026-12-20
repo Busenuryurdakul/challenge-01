@@ -1,0 +1,91 @@
+{
+  "names": [
+    "shaft",
+    "bearing",
+    "washer",
+    "circlip",
+    "cover"
+  ],
+  "kareler": {
+    "kutu": {
+      "pt": 4,
+      "onnx": 4,
+      "eslesen": 4,
+      "uyumlu": true,
+      "cift": [
+        {
+          "name": "washer",
+          "iou": 0.9724054402318135
+        },
+        {
+          "name": "cover",
+          "iou": 0.9792329474992789
+        },
+        {
+          "name": "cover",
+          "iou": 0.9909377222358199
+        },
+        {
+          "name": "cover",
+          "iou": 0.9887956291366262
+        }
+      ]
+    },
+    "sentetik640": {
+      "pt": 5,
+      "onnx": 5,
+      "eslesen": 5,
+      "uyumlu": true,
+      "cift": [
+        {
+          "name": "cover",
+          "iou": 0.9960907104791045
+        },
+        {
+          "name": "bearing",
+          "iou": 0.9931566067553596
+        },
+        {
+          "name": "shaft",
+          "iou": 0.9974945808211724
+        },
+        {
+          "name": "circlip",
+          "iou": 0.9816135507506325
+        },
+        {
+          "name": "washer",
+          "iou": 0.9909255188780945
+        }
+      ]
+    },
+    "ornek110": {
+      "pt": 5,
+      "onnx": 5,
+      "eslesen": 5,
+      "uyumlu": true,
+      "cift": [
+        {
+          "name": "shaft",
+          "iou": 0.992317132716691
+        },
+        {
+          "name": "bearing",
+          "iou": 0.9959211536222465
+        },
+        {
+          "name": "washer",
+          "iou": 0.9966810409040643
+        },
+        {
+          "name": "cover",
+          "iou": 0.9985151022483543
+        },
+        {
+          "name": "circlip",
+          "iou": 0.9950662283030283
+        }
+      ]
+    }
+  }
+}

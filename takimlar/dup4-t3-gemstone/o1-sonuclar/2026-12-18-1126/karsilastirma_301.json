@@ -1,0 +1,25 @@
+{
+  "goruntu_pc": 301,
+  "goruntu_kart": 301,
+  "birebir_ayni_kare": 301,
+  "sinif_listesi_ayni_kare": 301,
+  "kutu_ve_sinif_ayni_kare": 301,
+  "guven_max_mutlak_fark": 8.940696716308594e-07,
+  "eslesen_kutu_min_iou": 1.0,
+  "aci_fark_adedi": 0,
+  "farkli_kare_sayisi": 0,
+  "pc_hatali": [
+    "s59_v4_kare_0013.jpg",
+    "s59_v8_kare_0055.jpg",
+    "v1_kare_0004.jpg",
+    "yesil.png"
+  ],
+  "kart_hatali": [
+    "s59_v4_kare_0013.jpg",
+    "s59_v8_kare_0055.jpg",
+    "v1_kare_0004.jpg",
+    "yesil.png"
+  ],
+  "hatali_listeler_ayni": true,
+  "fark_ornekleri": []
+}

@@ -1,0 +1,35 @@
+# V19, V20 pilot ve V20 aday
+
+Aynı 120 sentetik test karesi. Güven 0.5, IoU 0.50. Test, model seçimine girmedi.
+Fiziksel montaj başarısı değildir. Resmî yarışma skoru değildir. Ürün modeli değildir.
+
+## v19
+
+Genel P 0.022 R 0.006 F1 0.009 mAP50 0.032 mAP50-95 0.012 TP 3 FP 135 FN 527
+
+- shaft: P 0.036 R 0.017 F1 0.023 mAP50 0.029 mAP50-95 0.007 TP 2 FP 54 FN 118
+- bearing: P 0.000 R 0.000 F1 0.000 mAP50 0.090 mAP50-95 0.030 TP 0 FP 0 FN 120
+- washer: P 0.000 R 0.000 F1 0.000 mAP50 0.000 mAP50-95 0.000 TP 0 FP 0 FN 80
+- circlip: P 0.012 R 0.010 F1 0.011 mAP50 0.003 mAP50-95 0.001 TP 1 FP 81 FN 99
+- cover: P 0.000 R 0.000 F1 0.000 mAP50 0.036 mAP50-95 0.021 TP 0 FP 0 FN 110
+
+## v20_pilot
+
+Genel P 0.055 R 0.009 F1 0.016 mAP50 0.100 mAP50-95 0.048 TP 5 FP 86 FN 525
+
+- shaft: P 0.000 R 0.000 F1 0.000 mAP50 0.000 mAP50-95 0.000 TP 0 FP 70 FN 120
+- bearing: P 0.000 R 0.000 F1 0.000 mAP50 0.172 mAP50-95 0.073 TP 0 FP 0 FN 120
+- washer: P 0.000 R 0.000 F1 0.000 mAP50 0.001 mAP50-95 0.000 TP 0 FP 1 FN 80
+- circlip: P 0.167 R 0.030 F1 0.051 mAP50 0.081 mAP50-95 0.013 TP 3 FP 15 FN 97
+- cover: P 1.000 R 0.018 F1 0.036 mAP50 0.245 mAP50-95 0.157 TP 2 FP 0 FN 108
+
+## v20_aday
+
+Genel P 0.975 R 0.966 F1 0.971 mAP50 0.979 mAP50-95 0.832 TP 512 FP 13 FN 18
+
+- shaft: P 1.000 R 1.000 F1 1.000 mAP50 1.000 mAP50-95 0.897 TP 120 FP 0 FN 0
+- bearing: P 1.000 R 1.000 F1 1.000 mAP50 1.000 mAP50-95 0.957 TP 120 FP 0 FN 0
+- washer: P 0.976 R 1.000 F1 0.988 mAP50 0.998 mAP50-95 0.786 TP 80 FP 2 FN 0
+- circlip: P 1.000 R 0.940 F1 0.969 mAP50 0.997 mAP50-95 0.707 TP 94 FP 0 FN 6
+- cover: P 0.899 R 0.891 F1 0.895 mAP50 0.899 mAP50-95 0.814 TP 98 FP 11 FN 12
+

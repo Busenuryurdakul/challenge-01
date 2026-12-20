@@ -1,0 +1,11 @@
+{
+  "ssh_kesilmedi": true,
+  "canli_kamera": false,
+  "kaynak": "kayitli_gercek_goruntu",
+  "dis_baglanti": false,
+  "dis_hata": "OSError",
+  "yerel_cikarim": true,
+  "tespit_sayisi": 4,
+  "durum": "PASS",
+  "yontem": "user"
+}

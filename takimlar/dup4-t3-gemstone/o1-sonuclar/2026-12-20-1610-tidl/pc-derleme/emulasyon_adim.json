@@ -1,0 +1,26 @@
+{
+  "model": "/is/model_tidl/v19_best_sekilli.onnx",
+  "artifacts": "/is/cikti/artifacts_v19_8bit_bas16",
+  "profil": false,
+  "is_parcacigi": 0,
+  "tidl_secenek": {
+    "artifacts_folder": "/is/cikti/artifacts_v19_8bit_bas16",
+    "debug_level": 0
+  },
+  "saglayicilar": [
+    "TIDLExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "tidl_ort_ms": 902.2836679499999,
+  "tidl_p95_ms": 945.8259390000005,
+  "cikti_sekil": [
+    [
+      1,
+      9,
+      2100
+    ]
+  ],
+  "cpu_tidl_max_abs_fark": [
+    69.35214233398438
+  ]
+}

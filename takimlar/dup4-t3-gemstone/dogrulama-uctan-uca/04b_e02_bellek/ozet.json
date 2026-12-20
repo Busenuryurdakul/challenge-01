@@ -1,0 +1,21 @@
+{
+  "senaryo": "04b_e02_bellek",
+  "kaynak": "bellek toleransi; fiziksel olcum degil",
+  "temsil": true,
+  "fiziksel_basari": false,
+  "error_codes": [
+    "E02"
+  ],
+  "risk": "FAULTY",
+  "assembly_state": [
+    "UNKNOWN"
+  ],
+  "kurtarma_neden": "unknown_hedef",
+  "kurtarma_status": null,
+  "verify_neden": "unknown_hedef",
+  "verify_result": null,
+  "adg_kenar": [],
+  "dama_processed": [
+    "S4b"
+  ]
+}

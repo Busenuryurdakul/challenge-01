@@ -1,0 +1,13 @@
+﻿Model,mAP50–95,Grup,Doğru,Fazla,Kaçan,F1
+18,0.92253,veri/images/test,1295,4,2,0.997689
+18,0.92253,veri/images/val,740,0,0,1.0
+18,0.92253,ek/images,4,1,2,0.727273
+18,0.92253,veri/images/train,25,2,12,0.78125
+19_best,0.92883,veri/images/test,1295,3,2,0.998073
+19_best,0.92883,veri/images/val,740,0,0,1.0
+19_best,0.92883,ek/images,4,1,2,0.727273
+19_best,0.92883,veri/images/train,25,4,12,0.757576
+19,0.91697,veri/images/test,1295,5,2,0.997305
+19,0.91697,veri/images/val,740,0,0,1.0
+19,0.91697,ek/images,5,1,1,0.833333
+19,0.91697,veri/images/train,26,3,11,0.787879

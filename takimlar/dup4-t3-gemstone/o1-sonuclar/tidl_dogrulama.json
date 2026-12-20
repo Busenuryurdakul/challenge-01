@@ -1,0 +1,20 @@
+{
+  "kart": {
+    "sistem": "Linux",
+    "makine": "aarch64",
+    "python": "3.10.12",
+    "linux": true,
+    "aarch64": true,
+    "edgeai_env": false,
+    "o1_uzerinde": false,
+    "uid": 20043
+  },
+  "mevcut_saglayicilar": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "tidl_listelendi": false,
+  "tidl_aktif": false,
+  "o1_olcumu": false,
+  "neden": "tidl_saglayici_yok"
+}

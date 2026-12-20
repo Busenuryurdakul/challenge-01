@@ -1,0 +1,161 @@
+APP: Init ... !!!
+166063.270063 s: MEM: Init ... !!!
+166063.270177 s: MEM: Initialized DMA HEAP (fd=5) !!!
+166063.270403 s: MEM: Init ... Done !!!
+166063.270415 s: IPC: Init ... !!!
+166063.278226 s: IPC: Init ... Done !!!
+REMOTE_SERVICE: Init ... !!!
+REMOTE_SERVICE: Init ... Done !!!
+166063.287475 s: GTC Frequency = 200 MHz
+APP: Init ... Done !!!
+166063.287629 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_ERROR
+166063.287636 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_WARNING
+166063.287640 s:  VX_ZONE_INFO: Globally Enabled VX_ZONE_INFO
+166063.288599 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-0 
+166063.288787 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-1 
+166063.288933 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-2 
+166063.289095 s:  VX_ZONE_INFO: [tivxPlatformCreateTargetId:169] Added target MPU-3 
+166063.289101 s:  VX_ZONE_INFO: [tivxInitLocal:202] Initialization Done !!!
+166063.289112 s:  VX_ZONE_INFO: Globally Disabled VX_ZONE_INFO
+166063.289581 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.289639 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.289663 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.289679 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.289697 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.289713 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.289731 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.289748 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.289765 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.289782 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.289799 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.289813 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.289825 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.289846 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.290087 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.290104 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.290119 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.290128 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.290142 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.290156 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.290169 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.290183 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.290197 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.290210 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.290224 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.294138 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.294205 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.294330 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.294386 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.294446 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.294505 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.294571 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.294624 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.294676 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.294733 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.294787 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.294839 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.294890 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.294941 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.294992 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.295044 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.295098 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.295152 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.295204 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.295255 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.295393 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.295410 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.295426 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.295730 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.295855 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.295918 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.295974 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.296034 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.296092 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.296151 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.296211 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.296270 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.296329 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.296389 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.296448 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.296507 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.296566 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.296625 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.296683 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.296734 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.296789 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.296840 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.296892 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.296943 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.296994 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.297045 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.297096 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.297148 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.297201 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.297255 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.297304 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.297356 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.297406 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.297491 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.297509 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.297817 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.297939 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.298089 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.298148 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.298207 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.298266 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.298326 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.298385 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.298444 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.298503 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.298562 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.298622 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.298681 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.298739 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.298798 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.298857 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.298909 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.298960 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.299013 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.299062 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.299112 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.299162 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.299214 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.29926
+Clean up and exit while handling signal 15
+Application did not close some rpmsg_char devices
+6 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.299454 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.299515 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.299568 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.299620 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.299670 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.299710 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.299728 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000e
+166063.299747 s: IPC: RX: mcu2_0 -> mpu1_0 (port 13) msg = 0xdead000f
+166063.300034 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0000
+166063.300153 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0001
+166063.300211 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0002
+166063.300271 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0003
+166063.300329 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0004
+166063.300388 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0005
+166063.300447 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0006
+166063.300505 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0007
+166063.300565 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0008
+166063.300643 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead0009
+166063.300700 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000a
+166063.300761 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000b
+166063.300820 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000c
+166063.300880 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000d
+166063.300937 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000e
+APP IPC: Waiting for all messages to get echoed from remote core...
+166063.300952 s: IPC: RX: c7x_2 -> mpu1_0 (port 13) msg = 0xdead000f
+APP IPC: Waiting for all messages to get echoed ... Done.
+APP IPC: Running remote service test ... 
+166073.300901 s: REMOTE_SERVICE_TEST: Running test for CPU mcu2_0 !!!
+166073.301454 s: REMOTE_SERVICE_TEST: Test passed !!!
+166073.301802 s: REMOTE_SERVICE_TEST: Running test @ 0x8a0000000 of 1024 bytes size for CPU mcu2_0 !!!
+166073.302490 s: REMOTE_SERVICE_TEST: Test passed !!!
+166073.302501 s: REMOTE_SERVICE_TEST: Running test for timer of 10000 msecs for CPU mcu2_0 !!!
+166083.302466 s: REMOTE_SERVICE_TEST: Timer test of 10000 msecs for CPU mcu2_0 ... DONE !!!
+166083.302490 s: REMOTE_SERVICE_TEST: Test passed !!!
+166083.302497 s: REMOTE_SERVICE_TEST: Running test for CPU c7x_1 !!!

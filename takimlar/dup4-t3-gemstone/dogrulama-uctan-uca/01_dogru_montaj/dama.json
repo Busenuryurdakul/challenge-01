@@ -1,0 +1,21 @@
+{
+  "session_id": "session_001",
+  "session_status": "ACTIVE",
+  "processed": [
+    "S1"
+  ],
+  "history": [
+    {
+      "decision_point_id": "S1",
+      "timestamp_ms": 1000,
+      "event_type": "OBSERVE"
+    }
+  ],
+  "part_ids": [
+    "bearing_1",
+    "circlip_1",
+    "cover_1",
+    "shaft_1",
+    "washer_1"
+  ]
+}
