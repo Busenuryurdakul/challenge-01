@@ -169,7 +169,7 @@ Takım iç belgeleri, veri sözleşmesi ve bu README, Cursor içindeki Grok ile 
 
 - **Takım:** DUP4 T3 GEMSTONE
 - **Takım Kaptanı:** Busenuryurdakul
-- **Üyeler:** gokayys, bpengineer, tabareksaa
+- **Üyeler:** gokayys (görsel bulma desteği), bpengineer, tabareksaa
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
 - **Üçüncü taraf model, veri seti ve kütüphaneler:** Takım kodu MIT lisansındadır. Ultralytics YOLO11n başlangıç ağırlığı ve ondan türeyen ONNX dosyaları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkların lisansını değiştirmez. Birlikte dağıtım çözülmedi. Görüntü yığını OpenCV ve NumPy'dir. Aktarım yığını ONNX ve ONNX Runtime'dır. Üçüncü taraf veri seti kullanılmadı. Ayrıntı `docs/LICENSE_AND_DEPENDENCIES.md` içindedir.
