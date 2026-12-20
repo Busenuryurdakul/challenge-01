@@ -1,6 +1,6 @@
 # AssemblyVision
 
-AssemblyVision, DUP4 T3 GEMSTONE takımının projesidir. Redüktör alt montajında eksik pul veya segman, kısmi oturmuş rulman, sıra ihlali ve doğrulanmadan kapatmayı kart üzerinde, ağ bağlantısı olmadan ayırt etmeyi hedefler. Kısmi oturmuş rulman (E02) geliştirme aşamasındadır. Ölçüm kodu vardır; kalibrasyon ve rulman toleransı ölçülmediği için üretim yolunda E02 yazılmaz ve rulmanın oturma durumu `UNKNOWN` kalır.
+AssemblyVision, DUP4 T3 GEMSTONE takımının projesidir. Redüktör alt montajında eksik pul veya segman, kısmi oturmuş rulman, sıra ihlali ve doğrulanmadan kapatmayı kart üzerinde, ağ bağlantısı olmadan ayırt etmeyi hedefler. Kısmi oturmuş rulman (E02) geliştirme aşamasındadır. Ölçüm kodu vardır; kalibrasyon ve rulman toleransı ölçülmediği için üretim yolunda E02 yazılmaz ve rulmanın oturma durumu `UNKNOWN` kalır. Geliştirme yolunda operatör onaylı E02 vardır: `src/decision/operator_onay.py`, demo `py -3 src/evaluation/rulman_onay_demo.py`.
 
 ## Problem ve kullanım senaryosu
 
