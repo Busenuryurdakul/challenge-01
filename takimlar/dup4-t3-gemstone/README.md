@@ -95,7 +95,7 @@ Teslim belgeleri `MODEL_KARSILASTIRMA.md`, `TEST_RAPORU.md`, `O1_TEST_RAPORU.md`
 ## Model
 
 - **Mimari:** YOLO11n. Giriş 320×320. Parça sınıfları mil, rulman, pul, segman ve kapaktır. Montaj durumu model sınıfı değildir. Kısmi oturma, kalibrasyon doğrulanırsa OpenCV ile ölçülecektir. Kalibrasyon yokken `gap_mm` null kalır.
-- **Model biçimi:** Eğitim PyTorch ve Ultralytics ile yapıldı. Kart aktarımı ONNX ve ONNX Runtime, hızlandırıcı yolu TIDL olarak seçildi. TIDL derlemesi bu depoda yoktur.
+- **Model biçimi:** Eğitim PyTorch ve Ultralytics ile yapıldı. Kart aktarımı ONNX ve ONNX Runtime, hızlandırıcı yolu TIDL olarak seçildi. TIDL artefaktları PC'de derlendi; artefakt dosyaları depoda yoktur, SHA-256 özetleri `o1-sonuclar/2026-12-20-1640-c7x-tidl-cozum/pc-emulasyon/` altındadır.
 - **Model dosyaları ve komut eşlemesi:**
   - V19 jüri ve kutu değerlendirmesi: `model/v19_best.onnx`, SHA256 `a83b130f5a8a6d924443677f83c9f02dcc7f1b1151b33be21776d7303e35229d`. `degerlendir.sh` ve `src/degerlendir.py` bu dosyayı çalıştırır. Eğitim ağırlığı `model/v19_best.pt` dosyasıdır.
   - V20 pul demonstrasyonu: `gelistirme/v20/v20_cpu/v20_best.onnx`, SHA256 `9027b27b68c531c20fd871dc2c35c9cae3e50bd9b227b87354a3f3fee33939af`. `src/vision/donanim.py` bu dosyaya sabitlenmiştir. `ui/demo.html` bu modeli kullanır.
@@ -104,10 +104,10 @@ Teslim belgeleri `MODEL_KARSILASTIRMA.md`, `TEST_RAPORU.md`, `O1_TEST_RAPORU.md`
 - **Görev türü:** Parça kutusu tespiti. Jüri betiği kutu F1 yazar. Karar noktası hata kodu ayrı katmandadır.
 - **Başarım metriği ve gerekçesi:** Jüri `degerlendir.sh` kutu F1 kullanır; IoU 0,50 ve güven eşiği 0,50. Ürün hedefi karar noktası bazlı Micro F1 olarak durur. Aynı anda birden fazla hata kodu olabildiği için tek oturum etiketi kullanılmaz. MCRA başarısı ve Verify F1 dışındadır. Kutu F1, karar Micro F1 değildir.
 - **Eğitim verisi:** V19 eğitim verisi 2.026 eğitim ve 172 doğrulama görüntüsüdür. Video paylaşım izinleri doğrulanmadığı için bu görüntüler depoya konmaz; yerelde `training/v19/veri` altında durur. Ayrıntı `training/v19/OKU.md` içindedir.
-- **Test verisi:** `test-seti/` V19 test bölümünün 301 görüntüsüdür. Karar noktası Micro F1 için sıralı oturum ve `expected.json` henüz yoktur.
+- **Test verisi:** `test-seti/` V19 test bölümünün 301 görüntüsüdür; biçim YOLO kutu etiketidir (`goruntuler/`, `etiketler/`, `siniflar.txt`). Test bölümü eğitimden ve doğrulamadan ayrı tutuldu. 20 Aralık 2026'da 2.026 eğitim ve 172 doğrulama görüntüsüyle SHA-256 ve dosya adı karşılaştırması yapıldı; ortak dosya 0'dır. Bu karşılaştırma birebir kopyayı dışlar, aynı çekimden gelen benzer kareleri dışlamaz. Karar noktası Micro F1 için sıralı oturum ve `expected.json` henüz yoktur.
 - **Eğitim süreci:** Şartname eğitimi kişisel bilgisayar, GPU veya bulutta serbest bırakır. Ortam, donanım, süre ve parametreler `docs/EGITIM_VE_KART.md` içindedir. V19 jüri modeli CPU üzerinde, V18 ağırlıklarından iki epoch ek eğitimdir. İlk 15 katman sabittir. Kayıtlı süre 190,573 saniyedir. V20 pul modeli kişisel bilgisayar CPU’sunda 30 epoch sürmüştür. V21 aktif modeli kişisel bilgisayar CPU’sunda 30 epoch sürmüştür: batch 16, imgsz 320, freeze 5, AdamW, lr0 0.0003, kayıtlı süre 6422,54 saniye. V21 Colab çıktısı ayrı bir ağırlıktır ve ürün modeli değildir. V22 hedef adayı RTX 5070 Ti Laptop GPU üzerinde eğitilmiştir; ürün modeli değildir. Betikler `training/v19` içindedir. Kartta eğitim zorunlu değildir. Eğitim bağımlılıkları `training/v19/requirements.txt` ve `requirements-egitim.txt` içindedir.
-- **Hızlandırıcıya derleme:** Seçilen yol TIDL'dir. Derleme yapılmadı. Eğitim GPU’su bu derlemenin yerine geçmez.
-- **Hızlandırıcıda / CPU'da çalışan kısım:** Bugün hızlandırıcıda çalışan katman yoktur. TIDL derlemesi yapılmadığı için O1 jüri koşusunda YOLO çıkarımı dahil tüm adımlar ARM CPU üzerinde ONNX Runtime ile çalışır. Hedef ayrım, YOLO çıkarımının TIDL'e taşınması ve geometri, DAMA, ADG ve MCRA'nın ARM CPU'da kalmasıdır. Kart çıkarımı ve hızlandırıcı performansı eğitim ortamından ayrı değerlendirilir.
+- **Hızlandırıcıya derleme:** Seçilen yol TIDL'dir. V19 ONNX, PC'de `tidl_tools` 11_00_00_00 ile 8-bit nicemlemeyle derlendi (aday A). 320 düğümün 293'ü iki alt grafta C7x'e, kalanı ARM CPU'ya düştü. Yedek aday B, `model.10` C2PSA dikkat bloğunu CPU'da bırakır (281/320). Aynı model `tidl_tools` 11_00_06_00 ile 16-bit çıkış başlarıyla da derlendi; bu artefakt kartta C7x'i kilitlediği için bırakıldı. Ayrıntı ve kök neden `o1-sonuclar/2026-12-20-1640-c7x-tidl-cozum/analiz/KOK_NEDEN.md` içindedir.
+- **Hızlandırıcıda / CPU'da çalışan kısım:** Teslimdeki jüri yolunda hızlandırıcıda çalışan katman yoktur. O1 jüri koşusunda YOLO çıkarımı dahil tüm adımlar ARM CPU üzerinde ONNX Runtime `CPUExecutionProvider` ile çalışır. TIDL aday A'da hedef ayrım şudur: YOLO grafının 293/320 düğümü iki alt grafta C7x'te; kalan 27 düğüm, kutu süzme, geometri, DAMA, ADG ve MCRA ARM CPU'da. Düğüm listesi derleme çıktısındaki `allowedNode.txt` dosyasıdır. Aday A kartta doğrulanamadı: 20 Aralık'taki ikinci kart oturumunda (`o1-05`) C7x_2 IPC kanalı açılmadı ve TI'ın hazır zoo modeli bile çalışmadı; V19'a geçilmedi. Kayıt `o1-sonuclar/2026-12-20-2025-o1-05-tidl-baska-oturum/` içindedir. Kart çıkarımı ve hızlandırıcı performansı eğitim ortamından ayrı değerlendirilir.
 - **Hazır model kullanıldıysa:** Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. AGPL-3.0 koşulları geçerlidir.
 
 ## Sonuçlar
@@ -129,7 +129,8 @@ Satırlar ölçüm yerini yazar. O1 satırları kart üzerindeki jüri koşusund
 | FPS (yerel CPU, kayıtlı koşu) | 57,0 |
 | Gecikme ortalama / p95 (ms, yerel CPU) | 17,5 / 30,2 |
 | Süreç tepe belleği (yerel, MiB) | 136 |
-| TIDL | ölçülmedi |
+| TIDL (O1 kartı) | ölçülmedi; C7x oturumu tamamlanmadı |
+| Kutu F1, TIDL aday A (PC, x86 TIDL emülasyonu) | 0,99614 (1291 / 4 / 6) |
 | Karar noktası Micro F1 | ölçülmedi |
 
 ### V20 pul demonstrasyonu
@@ -149,7 +150,7 @@ Güncel ürün modeli V21'dir. Dosya `gelistirme/v21/kosu/v21_best.onnx`, SHA256
 
 Kanıt yetmeyen karede arayüz hata kodu yazmadan gözlem talebi gösterir. Talep E01 veya MCRA planı değildir.
 
-Hızlandırıcılı ve yalnız CPU karşılaştırması kartta yapılmadı. Kart çıkarımı eğitim ortamından ayrı bekler.
+Hızlandırıcılı ve yalnız CPU karşılaştırması kartta yapılmadı. PC'deki x86 TIDL emülasyonunda aynı 301 görüntüde 8-bit aday A, CPU ONNX'e göre F1'i 0,99884'ten 0,99614'e düşürdü (doğru kutu 1296'dan 1291'e). Emülasyon sayısal doğruluğu gösterir; süresi kart hızını göstermediği için hız kazanımı yazılmaz. Kayıt `o1-sonuclar/2026-12-20-1640-c7x-tidl-cozum/kart-disi-test/README.md` içindedir. Kart çıkarımı eğitim ortamından ayrı bekler.
 
 ## Demo videosu
 

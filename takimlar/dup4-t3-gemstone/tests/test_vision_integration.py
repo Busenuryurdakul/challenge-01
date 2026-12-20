@@ -4,6 +4,7 @@
 """
 
 import sys
+import unittest
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
@@ -55,6 +56,8 @@ def test_senaryo_hata_yazmaz():
 
 
 def test_test_egitim_kesisimi_yok():
+    if not (KOK / "training" / "v19" / "veri" / "images" / "train").is_dir():
+        raise unittest.SkipTest("eğitim görüntüleri depoda yok (.gitignore)")
     assert sum(1 for yol in (KOK / "training" / "v19" / "veri" / "images" / "train").glob("*") if yol.suffix.lower() in {".jpg", ".jpeg", ".png"}) == 2026
     assert sum(1 for yol in (KOK / "test-seti" / "goruntuler").glob("*") if yol.suffix.lower() in {".jpg", ".jpeg", ".png"}) == 301
     sonuc = kesisim(
