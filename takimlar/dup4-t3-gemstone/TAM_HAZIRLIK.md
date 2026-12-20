@@ -32,7 +32,7 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 
 | Madde | Durum | Yapılacak |
 | --- | --- | --- |
-| Üye GitHub kullanıcı adları | README'de yazılmadı | Üç rolün kullanıcı adı `README.md` takım bölümüne yazılır |
+| Üye GitHub kullanıcı adları | README'de yazıldı: Busenuryurdakul (kaptan), gokayys, bpengineer, tabareksaa | Tamam |
 | Demo videosu | Yerel taslak `DUP4_Montaj_Demo.mp4`, 35,6 sn, sentetik | YouTube'a yüklenir, bağlantı README demo başlığına yazılır. Sentetik olduğu açıklamada kalır |
 | Başvuru formu | Gönderilmedi | Fork bağlantısı ve video bağlantısı forma girilir |
 | Geliştirme verisi | Yerel `teslim/final` üç commit'te yaklaşık 30 bin dosya taşır: `gelistirme/` 730 MB, `training/v19/veri` 123 MB. Uzak dalda yalnız çalışma zamanı alt kümesi vardır: V20 ve V21 ONNX, `gelistirme/v21/sabit-roi/` pul ve kalibrasyon kareleri, `gelistirme/v20/referans`, `gelistirme/v20/on-gorunum/profiller` ve `referans`; 224 dosya, yaklaşık 27 MB | Kalan veri gönderilmez. Kalan 10 test ve 2 test dosyası bu veriye bağlıdır. Jüri yolu bu dosyalara bağlı değildir |
