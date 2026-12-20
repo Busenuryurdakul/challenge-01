@@ -96,6 +96,28 @@ def _onkosul(durum, kosullar):
     return True
 
 
+def _sonraki_parcalar(recete, part_id):
+    """Bu parçaya bağımlı olanlar. Üst parça MISSING değilse alta takma kenarı açılmaz."""
+    sonraki = []
+    for kenar in recete.get("dependencies") or []:
+        if part_id in (kenar.get("depends_on") or []):
+            sonraki.append(kenar.get("part_id"))
+    return sonraki
+
+
+def ihlaller(recete, durum):
+    """Tam görünen parça, öncülü tam değilse ihlaldir. Başlangıç hatası ara adımda büyütülmez."""
+    bulunan = set()
+    for kenar in recete.get("dependencies") or []:
+        bagimli = kenar.get("part_id")
+        if durum.durum(bagimli) != "FULL":
+            continue
+        for once in kenar.get("depends_on") or []:
+            if durum.durum(once) != "FULL":
+                bulunan.add((bagimli, once))
+    return bulunan
+
+
 def _onculer(recete, part_id):
     baglar = {}
     for kenar in recete.get("dependencies") or []:
@@ -133,6 +155,14 @@ def _kenar(recete, durum, islem):
         return None
     if not bolge_acik(recete, durum, region_id):
         return None
+    if action == "REMOVE":
+        for kenar in recete.get("dependencies") or []:
+            if part_id in (kenar.get("depends_on") or []) and durum.durum(kenar.get("part_id")) == "FULL":
+                return None
+    if action == "INSTALL":
+        for sonraki in _sonraki_parcalar(recete, part_id):
+            if durum.durum(sonraki) in ("FULL", "PARTIAL"):
+                return None
     if action in ("INSTALL", "CLOSE"):
         for once in _onculer(recete, part_id):
             if durum.durum(once) != "FULL":

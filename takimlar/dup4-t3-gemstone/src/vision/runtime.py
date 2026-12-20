@@ -10,6 +10,11 @@ Ultralytics agirliklari AGPL-3.0. Pip onnxruntime O1 ortamina kurulmaz.
 import cv2 as cv, numpy as np, time, json, argparse, os, hashlib
 from pathlib import Path
 NAMES=['shaft','bearing','washer','circlip','cover']
+_SON={'on_islem_ms':0.0,'yolo_ms':0.0,'son_islem_ms':0.0}
+_TESBIT={'on_islem_ms':0.0,'yolo_ms':0.0,'son_islem_ms':0.0}
+def son_sure():
+    """Son tespit çağrısının aşama süreleri. O1 ölçümü değildir."""
+    return dict(_TESBIT)
 def prep(img):
     h,w=img.shape[:2];r=min(320/w,320/h)
     a,b=round(w*r),round(h*r);x,y=(320-a)//2,(320-b)//2
@@ -35,8 +40,11 @@ def session(model,mode='cpu',directory='artifacts',frames=20):
     if list(s.get_inputs()[0].shape)!=[1,3,320,320]:raise ValueError('input shape')
     return s
 def detect(s,img,threshold=.25):
+    t0=time.perf_counter()
     data,(x,y,sx,sy)=prep(img);h,w=img.shape[:2]
+    t1=time.perf_counter()
     raw=s.run(None,{s.get_inputs()[0].name:data})[0]
+    t2=time.perf_counter()
     if raw.shape!=(1,9,2100):raise ValueError(raw.shape)
     result=[]
     for k,name in enumerate(NAMES):
@@ -56,7 +64,87 @@ def detect(s,img,threshold=.25):
                 _,v,e=cv.PCACompute2(pts.reshape(-1,2).astype('float32'),mean=None)
                 if e[0,0]>2*e[1,0]:angle=round(float(np.degrees(np.arctan2(v[0,1],v[0,0]))%180),2)
             result.append(dict(name=name,bbox=[l,t,r,q],center=[(l+r)/2,(t+q)/2],axis_deg=angle,confidence=float(rows[i,k+4])))
+    t3=time.perf_counter()
+    _SON['on_islem_ms']+=(t1-t0)*1000
+    _SON['yolo_ms']+=(t2-t1)*1000
+    _SON['son_islem_ms']+=(t3-t2)*1000
     return result
+
+def _kutu_iou(a,b):
+    kesisim=max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
+    birlesim=max(0,a[2]-a[0])*max(0,a[3]-a[1])+max(0,b[2]-b[0])*max(0,b[3]-b[1])-kesisim
+    return kesisim/birlesim if birlesim else 0.
+
+def _ayni_sinif(dets,esik=.4):
+    """Aynı sınıfın örtüşen kutularından yüksek güvenli olan kalır. Doğrulama setinde aynı sınıf çifti yoktur."""
+    kalan=[]
+    for aday in sorted(dets,key=lambda kayit:-kayit['confidence']):
+        if any(eski['name']==aday['name'] and _kutu_iou(eski['bbox'],aday['bbox'])>=esik for eski in kalan):
+            continue
+        kalan.append(aday)
+    return kalan
+
+def _geri_kutu(yon,kutu,yukseklik,genislik):
+    x,y,u,v=kutu
+    return [y,yukseklik-u,v,yukseklik-x] if yon==0 else [genislik-v,x,genislik-y,u]
+
+def _sinirla(kutu,genislik,yukseklik):
+    x,y,u,v=[int(round(deger)) for deger in kutu]
+    x,y=max(0,x),max(0,y)
+    u,v=min(genislik,u),min(yukseklik,v)
+    if u<=x or v<=y:return None
+    return [x,y,u,v]
+
+def tespit(s,img,threshold=.5):
+    """Tek geçiş. Rulman yoksa zayıf kutu, dönüşle doğrulanırsa eklenir.
+
+    Eşik doğrulama setinde 0,50 ile seçildi. Dönüş her karede çalışmaz.
+    """
+    global _TESBIT
+    for anahtar in _SON:
+        _SON[anahtar]=0.0
+    try:
+        return _tespit_govde(s,img,threshold)
+    finally:
+        _TESBIT=dict(_SON)
+
+def _tespit_govde(s,img,threshold):
+    taban=_ayni_sinif(detect(s,img,threshold))
+    if any(aday['name']=='bearing' for aday in taban):
+        return taban
+    zayif=[aday for aday in detect(s,img,.3) if aday['name']=='bearing']
+    if not zayif:
+        return taban
+    yukseklik,genislik=img.shape[:2]
+    oylar=[]
+    for yon in (0,2):
+        for aday in detect(s,cv.rotate(img,yon),threshold):
+            if aday['name']!='bearing':
+                continue
+            kutu=_sinirla(_geri_kutu(yon,aday['bbox'],yukseklik,genislik),genislik,yukseklik)
+            if kutu is None:
+                continue
+            oylar.append((float(aday['confidence']),kutu))
+    ek=[]
+    for aday in zayif:
+        uygun=[oy for oy in oylar if oy[0]>=.75 and _kutu_iou(oy[1],aday['bbox'])>=.5]
+        if not uygun:
+            continue
+        if any(eski['name']=='bearing' and _kutu_iou(eski['bbox'],aday['bbox'])>=.5 for eski in taban+ek):
+            continue
+        guven,kutu=max(uygun,key=lambda oy:oy[0])
+        ek.append(dict(name='bearing',bbox=kutu,center=[(kutu[0]+kutu[2])/2,(kutu[1]+kutu[3])/2],axis_deg=None,confidence=float(min(aday['confidence'],guven)),method='cok_acili'))
+    return taban+ek
+
+_OTURUM={}
+def oturum_al(model,mode='cpu',directory='artifacts',frames=20):
+    """CPU oturumunu bir kez açar. TIDL derlemesi önbelleğe yazılmaz."""
+    if mode!='cpu':
+        return session(model,mode,directory,frames)
+    anahtar=(str(Path(model).resolve()),mode)
+    if anahtar not in _OTURUM:
+        _OTURUM[anahtar]=session(model,mode,directory,frames)
+    return _OTURUM[anahtar]
 
 def gap(frame,cal):
     if not cal or not cal.get('validated') or list(frame.shape[1::-1])!=cal['size']:return None
@@ -69,26 +157,38 @@ def gap(frame,cal):
     if len(groups)!=2:return None
     return round(float(np.median(groups[1])-np.median(groups[0]))*scale,4)
 
+def _bolge(slot,cfg,img):
+    x,y,r,b=slot['roi']
+    hedef=list(img.shape[1::-1])
+    if cfg['size']==hedef:
+        return x,y,r,b
+    sx=hedef[0]/cfg['size'][0]
+    sy=hedef[1]/cfg['size'][1]
+    return x*sx,y*sy,r*sx,b*sy
+
 def observe(img,dets,cfg,index,ms,event='OBSERVE',visible=None):
     if event not in ['OBSERVE','INSTALL','REMOVE','CHANGE','CLOSE','RECHECK']:raise ValueError(event)
-    if cfg['size']!=list(img.shape[1::-1]):raise ValueError('Recalibrate ROI resolution')
+    if not cfg.get('size') or len(cfg['size'])!=2:raise ValueError('Recalibrate ROI resolution')
     out=[];sid=cfg['session_id']
     for pid,slot in cfg['slots'].items():
-        x,y,r,b=slot['roi']
+        x,y,r,b=_bolge(slot,cfg,img)
         candidates=[d for d in dets if d['name']==slot['name'] and x<=d['center'][0]<r and y<=d['center'][1]<b]
         d=candidates[0] if len(candidates)==1 else None
-        vis=(visible or {}).get(pid,'UNKNOWN')
+        if visible and pid in visible:
+            vis=visible[pid]
+        else:
+            vis='VISIBLE' if d and d['confidence']>=cfg['min_conf'] else 'UNKNOWN'
         if vis not in ['VISIBLE','OCCLUDED','UNKNOWN']:raise ValueError(vis)
-        if len(candidates)>1 or (d and d['confidence']<cfg['min_conf']):vis='UNKNOWN'
+        if len(candidates)!=1 or (d and d['confidence']<cfg['min_conf']):vis='UNKNOWN'
         g=gap(img,cfg.get('calibration')) if d and slot['name']=='bearing' and vis=='VISIBLE' else None
-        out.append(dict(session_id=sid,frame_id=index,timestamp_ms=ms,part_id=pid,bbox=d['bbox'] if d else None,
-            confidence=d['confidence'] if d else 0.,visibility=vis,gap_mm=g,evidence_id=f'{sid}-{index}-{pid}',event_type=event))
+        out.append(dict(session_id=sid,frame_id=index,timestamp_ms=ms,part_id=pid,bbox=d['bbox'] if d and vis=='VISIBLE' else None,
+            confidence=d['confidence'] if d and vis=='VISIBLE' else 0.,visibility=vis,gap_mm=g,evidence_id=f'{sid}-{index}-{pid}',event_type=event))
     return out
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('source',help='image, video, camera index or calibration folder')
-    p.add_argument('--model',default='model/pilot.onnx')
+    p.add_argument('--model',default='model/v19_best.onnx')
     p.add_argument('--mode',choices=['compile','tidl','cpu'],default='cpu')
     p.add_argument('--artifacts',default='artifacts')
     p.add_argument('--config',default='configs/vision.json')
@@ -113,7 +213,7 @@ def main():
         imgs=sorted(f for f in Path(a.source).rglob('*') if f.suffix.lower() in ('.png','.jpg','.jpeg'))[:50]
         if len(imgs)<20: raise ValueError('Provide >=20 representative train images')
         s=session(a.model,a.mode,a.artifacts,len(imgs))
-        for f in imgs:detect(s,cv.imread(str(f)))
+        for f in imgs:tespit(s,cv.imread(str(f)))
         if not any(Path(a.artifacts).iterdir()):raise RuntimeError('no TIDL artifacts')
         (Path(a.artifacts)/'sha256.txt').write_text(hashlib.sha256(Path(a.model).read_bytes()).hexdigest())
         print(s.end_profiling());return
@@ -122,7 +222,7 @@ def main():
     import uuid
     cfg['session_id']=a.session_id or uuid.uuid4().hex
     events=read_events(a.events,cfg['slots'])
-    s=session(a.model,a.mode,a.artifacts)
+    s=oturum_al(a.model,a.mode,a.artifacts)
     still=Path(a.source).suffix.lower() in ['.png','.jpg','.jpeg']
     live=a.source.isdigit() or a.gst
     if live and a.events:raise ValueError('Use operator annotations on recorded frames only')
@@ -139,7 +239,7 @@ def main():
             ok,img=cap.read() if cap else (True,cv.imread(a.source))
             if not ok or img is None:break
             ms=round((time.perf_counter()-start)*1000 if live else cap.get(cv.CAP_PROP_POS_MSEC) if cap else 0)
-            dets=detect(s,img)
+            dets=tespit(s,img,cfg.get('min_conf',.5))
             event,vis=events.pop(i,('OBSERVE',{}))
             obs=observe(img,dets,cfg,i,ms,event,vis)
             handle.write(json.dumps(dict(observations=obs,detections=dets))+'\n')

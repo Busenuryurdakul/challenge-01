@@ -17,6 +17,7 @@ class AssemblyState:
 
     parcalar: tuple
     kanit: tuple = ()
+    kapatma: tuple = ()
 
     @classmethod
     def olustur(cls, durumlar, gorunurluk=None):
@@ -76,7 +77,7 @@ class AssemblyState:
                 kayitlar.append((kimlik, deger, gor))
         if not bulundu:
             raise KeyError(part_id)
-        return AssemblyState(tuple(kayitlar), self.kanit)
+        return AssemblyState(tuple(kayitlar), self.kanit, self.kapatma)
 
     def sira_baslat(self, ciftler):
         """E03 çifti: bağımlı FULL, öncül FULL değil. Kanıt henüz yoktur."""
@@ -84,7 +85,7 @@ class AssemblyState:
         for bagimli, oncul in ciftler:
             if self.durum(bagimli) == "FULL" and self.durum(oncul) != "FULL":
                 kayitlar.append((bagimli, oncul, "acik"))
-        return AssemblyState(self.parcalar, tuple(sorted(kayitlar)))
+        return AssemblyState(self.parcalar, tuple(sorted(kayitlar)), self.kapatma)
 
     def sira_guncelle(self, kenar):
         """Sıra kanıtı yalnız uygulanmış reçete geçişinden ilerler."""
@@ -110,10 +111,33 @@ class AssemblyState:
             ):
                 sonraki = "cozuldu"
             kayitlar.append((bagimli, oncul, sonraki))
-        return AssemblyState(self.parcalar, tuple(kayitlar))
+        return AssemblyState(self.parcalar, tuple(kayitlar), self.kapatma)
+
+    def kapatma_baslat(self, kapaklar):
+        """E04: kapak FULL iken ön koşul eksik. Kanıt kapak sökülmeden tamamlanmaz."""
+        kayitlar = []
+        for kapak in kapaklar:
+            if self.durum(kapak) == "FULL":
+                kayitlar.append((kapak, "acik"))
+        return AssemblyState(self.parcalar, self.kanit, tuple(sorted(kayitlar)))
+
+    def kapatma_guncelle(self, kenar):
+        if not self.kapatma:
+            return self
+        kayitlar = []
+        for kapak, asama in self.kapatma:
+            sonraki = asama
+            if kenar.part_id == kapak and kenar.action == "REMOVE" and asama == "acik":
+                sonraki = "acildi"
+            elif kenar.part_id == kapak and kenar.action == "CLOSE" and asama == "acildi":
+                sonraki = "cozuldu"
+            kayitlar.append((kapak, sonraki))
+        return AssemblyState(self.parcalar, self.kanit, tuple(kayitlar))
 
     def kanit_tam(self):
-        return all(asama == "cozuldu" for _bagimli, _oncul, asama in self.kanit)
+        sira = all(asama == "cozuldu" for _bagimli, _oncul, asama in self.kanit)
+        kapak = all(asama == "cozuldu" for _kapak, asama in self.kapatma)
+        return sira and kapak
 
 
 def _gorunurluk(deger, part_id, gorunurluk):

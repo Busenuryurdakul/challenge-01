@@ -3,161 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Montaj Zekası · DUP4</title>
+  <title>DUP4 · Montaj tezgâhı</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="kabuk">
-    <aside class="menu">
-      <p class="marka">T3 Gemstone</p>
-      <p class="marka-alt">DUP4 Assembly Intelligence</p>
-      <nav aria-label="Ekranlar">
-        <button type="button" class="menu-oge aktif" data-ekran="genel">Genel Bakış</button>
-        <button type="button" class="menu-oge" data-ekran="denetim">Canlı Denetim</button>
-        <button type="button" class="menu-oge" data-ekran="tahmin">Tahmin</button>
-        <button type="button" class="menu-oge" data-ekran="tespit">Hata Tespiti <span id="hata-sayisi" class="nufus" hidden></span></button>
-        <button type="button" class="menu-oge" data-ekran="duzeltme">Düzeltme</button>
-        <button type="button" class="menu-oge" data-ekran="hafiza">Montaj Hafızası</button>
-        <button type="button" class="menu-oge" data-ekran="recete">Montaj Reçeteleri</button>
-        <button type="button" class="menu-oge" data-ekran="analitik">Analitik</button>
-        <button type="button" class="menu-oge" data-ekran="cihaz">Cihaz İzleme</button>
-        <button type="button" class="menu-oge" data-ekran="ayarlar">Ayarlar</button>
-      </nav>
-      <p class="kenar-not">Canlı kayıt yalnız bu bilgisayardaki JSON dosyasıdır. Kamera ve model çıkarımı bu ekranda yoktur.</p>
-    </aside>
+  <div class="sayfa">
+    <header class="ust">
+      <div class="kimlik">
+        <p class="marka">T3 Gemstone</p>
+        <h1>DUP4</h1>
+        <p class="alt-baslik">Tek kamera. Predict, Detect, Recover, Verify.</p>
+        <p id="model-ozet" class="alt-baslik">Model bekleniyor</p>
+        <label class="model-sec">Model
+          <select id="model-sec">
+            <option value="v19">V19</option>
+            <option value="v20">V20</option>
+            <option value="v21">V21</option>
+          </select>
+        </label>
+      </div>
+      <div class="ust-durum">
+        <p id="mod" class="rozet notr">Kayıt yok</p>
+        <p id="baglanti-ozet" class="rozet notr">Bağlantı kaydı yok</p>
+        <button type="button" id="canli-izle">Canlı kaydı izle</button>
+        <button type="button" id="ornek-yukle">Temsilî örnekleri yükle</button>
+        <a class="demo-link" href="/ui/demo.html">Pul demonstrasyonu</a>
+      </div>
+    </header>
 
-    <div class="alan">
-      <header class="ust">
-        <div>
-          <h1>Montaj Zekası</h1>
-          <p class="alt-baslik">Yerel JSON kaydı veya elle yüklenen dosya. Yeni sonuç üretilmez.</p>
-        </div>
-        <div class="ust-durum">
-          <p id="mod" class="rozet notr">Kayıt yok</p>
-          <p id="baglanti-ozet" class="rozet notr">Bağlantı kaydı yok</p>
-          <button type="button" id="canli-izle">Canlı kaydı izle</button>
-          <button type="button" id="ornek-yukle">Temsilî örnekleri yükle</button>
-        </div>
-      </header>
+    <p id="yukleme-notu" class="not"></p>
+    <div class="kpi" id="kpi"></div>
 
-      <p id="yukleme-notu" class="not"></p>
-
-      <section class="gorunum" data-gorunum="genel">
-        <div class="kpi" id="kpi"></div>
-        <div class="orta">
-          <section class="kart kamera" id="panel-kamera">
-            <div class="kart-baslik">
-              <h2>Canlı montaj denetimi</h2>
-              <p id="kamera-kaynak" class="soluk"></p>
-            </div>
-            <div id="kamera"></div>
-            <div id="ilerleme"></div>
-          </section>
-          <div class="yan">
-            <section class="kart">
-              <h2>Öncelikli uyarılar</h2>
-              <div id="uyarilar"></div>
-            </section>
-            <section class="kart">
-              <h2>Önerilen düzeltme</h2>
-              <div id="oneri"></div>
-            </section>
-          </div>
-        </div>
-        <div class="alt-grid">
-          <section class="kart">
-            <h2>Hata dağılımı</h2>
-            <div id="dagilim"></div>
-          </section>
-          <section class="kart" id="panel-durumlar">
-            <h2>Montaj durumları</h2>
-            <div id="durumlar"></div>
-          </section>
-        </div>
+    <main class="tezgah">
+      <section class="omurga">
+        <h2>Montaj sırası</h2>
+        <div id="sira"></div>
+        <div id="durumlar"></div>
+        <div id="ilerleme"></div>
       </section>
 
-      <section class="gorunum" data-gorunum="denetim" hidden>
-        <section class="kart" id="panel-parcalar">
+      <section class="sahne">
+        <div class="kart-baslik">
+          <h2>Kamera</h2>
+          <p id="kamera-kaynak" class="soluk"></p>
+        </div>
+        <div class="araclar kamera-arac">
+          <label>Kamera
+            <select id="kamera-sec"><option value="0">0</option></select>
+          </label>
+          <button type="button" id="kamera-ac">Kamerayı aç</button>
+          <button type="button" id="kamera-kapat">Kamerayı kapat</button>
+          <button type="button" id="oturum-baslat">Oturumu başlat</button>
+          <button type="button" id="oturum-bitir">Oturumu bitir</button>
+          <button type="button" id="video-baslat">Videoyu kaydet</button>
+          <button type="button" id="video-bitir">Kaydı durdur</button>
+          <button type="button" id="yeniden-kontrol">Yeniden kontrol</button>
+          <button type="button" id="roi-katman" aria-pressed="false">ROI katmanı</button>
+        </div>
+        <div class="araclar kamera-arac" aria-label="Görsel oynatma">
+          <label class="dosya">Görsel dosyası<input id="gorsel-dosya" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><span>Dosya seçilmedi</span></label>
+          <label class="dosya">Görsel klasörü<input id="gorsel-klasor-sec" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" webkitdirectory multiple><span>Klasör seçilmedi</span></label>
+          <label class="dosya">Video dosyası<input id="video-dosya" type="file" accept="video/avi,video/mp4,video/quicktime,.avi,.mp4,.mov,.mkv"><span>Dosya seçilmedi</span></label>
+          <label>Klasör
+            <select id="gorsel-klasor"><option value="test-seti">Test görselleri</option></select>
+          </label>
+          <button type="button" id="gorsel-pul-demo">Eksik pul düzeltmesi</button>
+          <button type="button" id="gorsel-yukle">Klasörü yükle</button>
+          <button type="button" id="gorsel-baslat">Başlat</button>
+          <button type="button" id="gorsel-durdur">Durdur</button>
+          <button type="button" id="gorsel-geri">Geri</button>
+          <button type="button" id="gorsel-ileri">İleri</button>
+          <button type="button" id="gorsel-sifirla">Sıfırla</button>
+          <label>Reçete
+            <select id="gorsel-recete">
+              <option value="uretim">Üretim reçetesi</option>
+              <option value="test">Test reçetesi</option>
+            </select>
+          </label>
+        </div>
+        <p id="kamera-hata" class="bos"></p>
+        <p id="gozlem-talebi" class="not" hidden></p>
+        <div id="kamera"></div>
+        <section class="kart">
           <h2>Algılanan parçalar</h2>
           <div id="parcalar"></div>
         </section>
-      </section>
-
-      <section class="gorunum" data-gorunum="tahmin" hidden>
-        <section class="kart" id="panel-predict">
-          <h2>Predict risk</h2>
-          <div id="predict"></div>
-        </section>
-      </section>
-
-      <section class="gorunum" data-gorunum="tespit" hidden>
-        <section class="kart" id="panel-detect">
-          <h2>Detect</h2>
-          <div id="detect"></div>
-        </section>
-      </section>
-
-      <section class="gorunum" data-gorunum="duzeltme" hidden>
-        <section class="kart" id="panel-plan">
-          <h2>MCRA düzeltme planı</h2>
-          <div id="plan"></div>
-        </section>
-        <section class="kart" id="panel-islemler">
-          <h2>Sıralı Recovery işlemleri</h2>
-          <div id="islemler"></div>
-        </section>
-      </section>
-
-      <section class="gorunum" data-gorunum="hafiza" hidden>
-        <section class="kart" id="panel-oturum">
+        <section class="kart">
           <h2>Oturum ve karar noktası</h2>
           <div id="oturum"></div>
+          <h2>Montaj geçmişi</h2>
+          <div id="gecmis"></div>
         </section>
       </section>
 
-      <section class="gorunum" data-gorunum="recete" hidden>
-        <section class="kart" id="panel-recete">
-          <h2>Reçete doğrulama</h2>
-          <div id="recete"></div>
-        </section>
-      </section>
-
-      <section class="gorunum" data-gorunum="analitik" hidden>
-        <section class="kart" id="panel-verify">
-          <h2>Verify</h2>
+      <section class="dongu">
+        <article class="asama">
+          <h2><span>1</span> Predict</h2>
+          <div id="predict"></div>
+          <div id="uyarilar"></div>
+        </article>
+        <article class="asama">
+          <h2><span>2</span> Detect <span id="hata-sayisi" class="nufus" hidden></span></h2>
+          <div id="detect"></div>
+          <div id="dagilim"></div>
+        </article>
+        <article class="asama">
+          <h2><span>3</span> Recover · MCRA</h2>
+          <div id="oneri"></div>
+          <div id="plan"></div>
+          <div id="islemler"></div>
+        </article>
+        <article class="asama">
+          <h2><span>4</span> Verify</h2>
           <div id="verify"></div>
-        </section>
-        <p class="dipnot">Micro F1 bu ekranda hesaplanmaz. Temsilî kayıt yarışma skoru değildir.</p>
-      </section>
-
-      <section class="gorunum" data-gorunum="cihaz" hidden>
-        <section class="kart" id="panel-baglanti">
-          <h2>Sistem bağlantısı</h2>
+          <p class="dipnot">Micro F1 bu ekranda hesaplanmaz.</p>
+        </article>
+        <article class="asama">
+          <h2>Reçete</h2>
+          <div id="recete"></div>
+        </article>
+        <article class="asama">
+          <h2>Fiziksel doğrulama</h2>
+          <div id="fiziksel-form"></div>
+        </article>
+        <article class="asama">
+          <h2>Bağlantı</h2>
           <div id="baglanti"></div>
-        </section>
+        </article>
       </section>
+    </main>
 
-      <section class="gorunum" data-gorunum="ayarlar" hidden>
-        <section class="kart">
-          <h2>Kayıt yükleme</h2>
-          <p class="bos">Bu ekran yeni karar, plan veya doğrulama üretmez. Yalnız yüklenen kayıtları gösterir.</p>
-          <div class="araclar">
-            <button type="button" id="kayitlari-temizle">Kayıtları temizle</button>
-            <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-            <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-            <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-            <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-            <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
-          </div>
-          <div class="araclar ikinci" aria-label="Eksik veri görünümü">
-            <button type="button" data-kaldir="gozlem">Gözlemi kaldır</button>
-            <button type="button" data-kaldir="karar">Kararı kaldır</button>
-            <button type="button" data-kaldir="recovery">Recovery kaydını kaldır</button>
-            <button type="button" data-kaldir="dogrulama">Doğrulama kaydını kaldır</button>
-          </div>
-        </section>
-      </section>
-    </div>
+    <details class="yukle">
+      <summary>Kayıt yükle veya kaldır</summary>
+      <p class="bos">Bu ekran yeni karar, plan veya doğrulama üretmez. Yalnız yüklenen kayıtları gösterir.</p>
+      <div class="araclar">
+        <button type="button" id="kayitlari-temizle">Kayıtları temizle</button>
+        <label class="dosya">Gözlem<input id="dosya-gozlem" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+        <label class="dosya">Karar<input id="dosya-karar" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+        <label class="dosya">Recovery<input id="dosya-recovery" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+        <label class="dosya">Doğrulama<input id="dosya-dogrulama" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+        <label class="dosya">Reçete<input id="dosya-recete" type="file" accept="application/json,.json"><span>Dosya seçilmedi</span></label>
+      </div>
+      <div class="araclar ikinci" aria-label="Eksik veri görünümü">
+        <button type="button" data-kaldir="gozlem">Gözlemi kaldır</button>
+        <button type="button" data-kaldir="karar">Kararı kaldır</button>
+        <button type="button" data-kaldir="recovery">Recovery kaydını kaldır</button>
+        <button type="button" data-kaldir="dogrulama">Doğrulama kaydını kaldır</button>
+      </div>
+    </details>
   </div>
   <script src="app.js"></script>
 </body>

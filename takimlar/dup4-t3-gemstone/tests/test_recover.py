@@ -85,7 +85,9 @@ def test_ornek_karar_mesaji():
     assert sonuc.mesaj["cost_model"] == "UNIFORM_BFS"
     assert [(adim["action"], adim["part_id"]) for adim in sonuc.mesaj["ordered_actions"]] == [
         ("ADJUST", "bearing_1"),
+        ("REMOVE", "circlip_1"),
         ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
     ]
     assert sonuc.mesaj["target_state"]["cover_1"] == "MISSING"
     assert sonuc.mesaj["addressed_error_codes"] == ["E01", "E02"]
@@ -103,8 +105,8 @@ def test_e03_recete_gecidi_ve_eksik_gecit():
         ortam="test",
     )
     assert [(adim["action"], adim["part_id"]) for adim in pul.mesaj["ordered_actions"]] == [
-        ("INSTALL", "bearing_1"),
         ("REMOVE", "washer_1"),
+        ("INSTALL", "bearing_1"),
         ("INSTALL", "washer_1"),
     ]
     assert pul.mesaj["target_state"]["circlip_1"] == "MISSING"
@@ -118,11 +120,26 @@ def test_e03_recete_gecidi_ve_eksik_gecit():
         ),
         ortam="test",
     )
-    assert segman.mesaj["status"] == "NO_VALID_PLAN"
-    assert segman.neden == "e03_kanit_yok"
-    assert segman.cozum_yok is True
-    assert segman.arama_tamam is True
+    assert segman.mesaj["status"] == "PLAN_FOUND"
+    assert [(adim["action"], adim["part_id"]) for adim in segman.mesaj["ordered_actions"]] == [
+        ("REMOVE", "circlip_1"),
+        ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
+    ]
     assert segman.montaj_dogrulandi is False
+    kapali = kurtar(
+        temsil(),
+        karar(
+            taban(shaft_1="FULL", bearing_1="FULL", circlip_1="FULL", cover_1="FULL"),
+            [{"error_code": "E03", "part_id": "circlip_1"}],
+            ["E03"],
+        ),
+        ortam="test",
+    )
+    assert kapali.mesaj["status"] == "NO_VALID_PLAN"
+    assert kapali.neden == "e03_kanit_yok"
+    assert kapali.cozum_yok is True
+    assert kapali.montaj_dogrulandi is False
 
 
 def test_e04_dogrulanmis_sayilmaz():

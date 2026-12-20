@@ -132,6 +132,25 @@
       "status": "REPRESENTATIVE"
     },
     {
+      "action": "INSTALL",
+      "part_id": "circlip_1",
+      "region_id": "circlip_seat",
+      "preconditions": [
+        { "part_id": "washer_1", "assembly_state": "FULL" },
+        { "part_id": "cover_1", "assembly_state": "MISSING" }
+      ],
+      "transition": { "from_state": "MISSING", "to_state": "FULL" },
+      "status": "REPRESENTATIVE"
+    },
+    {
+      "action": "REMOVE",
+      "part_id": "circlip_1",
+      "region_id": "circlip_seat",
+      "preconditions": [{ "part_id": "cover_1", "assembly_state": "MISSING" }],
+      "transition": { "from_state": "FULL", "to_state": "MISSING" },
+      "status": "REPRESENTATIVE"
+    },
+    {
       "action": "ACCESS",
       "region_id": "circlip_seat",
       "preconditions": [{ "part_id": "cover_1", "assembly_state": "MISSING" }],

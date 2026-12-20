@@ -96,8 +96,9 @@ def test_bagimsiz_oturum_ve_kronoloji():
 
 
 def test_eski_deneme_duruyor_ve_cevap_sizmiyor():
-    assert (KOK / "test-seti" / "goruntuler" / "kare").is_dir()
-    assert (KOK / "test-seti" / "goruntuler" / "daire").is_dir()
+    assert (KOK / "test-seti" / "goruntuler").is_dir()
+    assert (KOK / "test-seti" / "etiketler").is_dir()
+    assert not (KOK / "test-seti" / "goruntuler" / "kare").exists()
     assert not (KOK / "test-seti" / "session_001").exists()
     assert not (KOK / "test-seti" / "manifest.json").exists()
     for yol in (KOK / "src" / "recovery").glob("*.py"):

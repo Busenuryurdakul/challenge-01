@@ -47,6 +47,8 @@ def resmi_kosullar(test_koku=None, model_koku=None):
         )
         if not bagimsiz:
             neden = "bagimsiz_test_yok"
+    # goruntuler klasörü kutu tespit setidir. Eski kare/daire denemesi de bu adla kapanır.
+    # Sıralı montaj oturumu bu klasörde resmî Micro F1 açmaz.
     if (test_koku / "goruntuler").is_dir():
         bagimsiz = False
         neden = "kare_daire_seti"

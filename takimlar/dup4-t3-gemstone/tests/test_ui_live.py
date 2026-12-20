@@ -137,6 +137,13 @@ def test_ekran_kaynagi():
     assert "Uygulanmadı" in metin
     assert "dosya-gozlem" in metin
     assert "expected.json" not in metin
+    assert "/docs/FIZIKSEL_DOGRULAMA_FORMU.json" in metin
+    form = json.loads((KOK / "docs" / "FIZIKSEL_DOGRULAMA_FORMU.json").read_text(encoding="utf-8"))
+    assert form["approved"] is False
+    assert form["production_write_allowed"] is False
+    recete = json.loads((KOK / "configs" / "assembly_recipe.json").read_text(encoding="utf-8"))
+    assert recete["production_plan_allowed"] is False
+    assert recete["verification"]["status"] == "UNVERIFIED"
 
 
 def _ornek_yaz(klasor, dugum_siniri=None):

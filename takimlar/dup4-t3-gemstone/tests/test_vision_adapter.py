@@ -45,6 +45,7 @@ def test_sema_ve_kutu():
     assert pul["bbox"] is None
     assert pul["visibility"] == "UNKNOWN"
     assert "assembly_state" not in pul
+    assert pul["evidence_id"] != _bul(mesaj, "circlip_1")["evidence_id"]
 
 
 def test_tekrar_ve_bosluk():
@@ -144,12 +145,61 @@ def test_model_kutu_kalibrasyon_sema():
     else:
         raise AssertionError("karar motoru bağlandı")
     juri = (KOK / "requirements.txt").read_text(encoding="utf-8")
-    assert "onnxruntime" not in juri
-    assert "opencv" not in juri
+    assert "numpy==" in juri
+    assert "opencv-python-headless==" in juri
+    assert "jsonschema==" in juri
+    assert "onnxruntime==" in juri
+    assert 'platform_machine != "aarch64"' in juri
     gelistirme = (KOK / "requirements-vision.txt").read_text(encoding="utf-8")
     assert "numpy>=1.24,<3" in gelistirme
     assert "onnxruntime>=1.16" in gelistirme
     assert "O1" in gelistirme
+
+
+def test_bilinmeyen_kanit_kareyi_korur():
+    """UNKNOWN satırın kanıt kimliği düşmez. Kutu yokluğu eksiklik yazılmaz."""
+    ilk = uyarla(
+        [_satir("C1", None, 0.0, "UNKNOWN", None)],
+        decision_point_id="T04",
+        source="representative",
+        image={"width": 320, "height": 320},
+        frame_id=4,
+    )
+    segman = _bul(ilk, "circlip_1")
+    assert segman["visibility"] == "UNKNOWN"
+    assert segman["bbox"] is None
+    assert segman["evidence_id"] == "ev-C1"
+    assert "assembly_state" not in segman
+
+    ikinci_satir = _satir("C1", None, 0.0, "UNKNOWN", None)
+    ikinci_satir["frame_id"] = 5
+    ikinci_satir["evidence_id"] = "session_001-5-C1"
+    ikinci = uyarla(
+        [ikinci_satir],
+        decision_point_id="T05",
+        source="representative",
+        image={"width": 320, "height": 320},
+        frame_id=5,
+    )
+    sonraki = _bul(ikinci, "circlip_1")
+    assert sonraki["evidence_id"] == "session_001-5-C1"
+    assert sonraki["evidence_id"] != segman["evidence_id"]
+    assert sonraki["visibility"] == "UNKNOWN"
+
+    kimliksiz = _satir("C1", None, 0.0, "OCCLUDED", None)
+    kimliksiz["evidence_id"] = ""
+    kimliksiz["frame_id"] = 6
+    ucuncu = uyarla(
+        [kimliksiz],
+        decision_point_id="T06",
+        source="representative",
+        image={"width": 320, "height": 320},
+        frame_id=6,
+    )
+    ortulu = _bul(ucuncu, "circlip_1")
+    assert ortulu["visibility"] == "OCCLUDED"
+    assert ortulu["evidence_id"] == "ev_session_001_circlip_1_6"
+    assert ortulu["bbox"] is None
 
 
 def test_baglanti_ve_olay():
@@ -196,5 +246,6 @@ if __name__ == "__main__":
     test_sema_ve_kutu()
     test_tekrar_ve_bosluk()
     test_model_kutu_kalibrasyon_sema()
+    test_bilinmeyen_kanit_kareyi_korur()
     test_baglanti_ve_olay()
     print("goruntu uyarlama testleri gecti")

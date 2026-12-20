@@ -260,9 +260,22 @@ def _e03_neden(recete, plan, karar, gozlemler):
                 damga = gozlem.get("timestamp_ms")
                 if type(damga) is not int or damga >= takilma:
                     continue
-                if gozlem.get("event_type") == "REMOVE" and _gorunur(gozlem, once):
+                if gozlem.get("event_type") == "REMOVE" and not _kutulu(gozlem, once):
                     return "bagimlilik_sirasi"
     return None
+
+
+def _kutulu(gozlem, part_id):
+    for parca in gozlem.get("parts") or []:
+        kutu = parca.get("bbox")
+        if (
+            parca.get("part_id") == part_id
+            and parca.get("visibility") == "VISIBLE"
+            and isinstance(kutu, list)
+            and len(kutu) == 4
+        ):
+            return True
+    return False
 
 
 def _gorunur(gozlem, part_id):

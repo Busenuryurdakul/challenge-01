@@ -6,6 +6,7 @@ OpenCV Apache-2.0, NumPy BSD-3-Clause ve ONNX Runtime MIT bu modülde içe aktar
 """
 
 from pathlib import Path
+from math import isfinite
 
 from core.contracts import mesaj_dogrula
 from core.init import UygulamaHatasi
@@ -72,7 +73,7 @@ def kutuyu_cevir(kutu):
         return None
     if not isinstance(kutu, (list, tuple)) or len(kutu) != 4:
         return None
-    if any(type(deger) not in (int, float) for deger in kutu):
+    if any(type(deger) not in (int, float) or not isfinite(deger) for deger in kutu):
         return None
     sol, ust, sag, alt = kutu
     genislik = sag - sol
@@ -97,6 +98,8 @@ def _grupla(satirlar):
 
 
 def _kimlik(ham):
+    if not isinstance(ham, str):
+        return None
     if ham in YUVALAR:
         return YUVALAR[ham]
     if ham in PARCALAR:
@@ -143,11 +146,22 @@ def _parca(kimlik, sinif, sira, bolge, satirlar, oturum, kare, kalibrasyon):
     satir = satirlar[0]
     gorunur = satir.get("visibility")
     kutu = kutuyu_cevir(satir.get("bbox"))
+    if satir.get("yuva") == "bos" and gorunur == "VISIBLE" and satir.get("bbox") is None:
+        return _bos_yuva(kimlik, sinif, sira, bolge, oturum, kare, satir)
     if gorunur not in ("VISIBLE", "OCCLUDED", "UNKNOWN") or kutu is None or gorunur != "VISIBLE":
-        return _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN")
+        return _bos(
+            kimlik,
+            sinif,
+            sira,
+            bolge,
+            oturum,
+            kare,
+            gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN",
+            satir,
+        )
     guven = satir.get("confidence")
     if type(guven) not in (int, float) or isinstance(guven, bool) or not 0 <= guven <= 1:
-        return _bos(kimlik, sinif, sira, bolge, oturum, kare)
+        return _bos(kimlik, sinif, sira, bolge, oturum, kare, satir=satir)
     return {
         "part_id": kimlik,
         "region_id": bolge,
@@ -176,7 +190,36 @@ def _olculmus(kalibrasyon):
     return type(olcek) in (int, float) and not isinstance(olcek, bool) and olcek > 0
 
 
-def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
+def _bos_yuva(kimlik, sinif, sira, bolge, oturum, kare, satir):
+    """Doğrulanmış boş yuva. Kutu yokluğu tek başına bu kaydı açmaz."""
+    return {
+        "part_id": kimlik,
+        "region_id": bolge,
+        "class_id": sira,
+        "class_name": sinif,
+        "bbox": None,
+        "confidence": None,
+        "visibility": "VISIBLE",
+        "gap_mm": None,
+        "evidence_id": satir.get("evidence_id") if isinstance(satir.get("evidence_id"), str) and satir.get("evidence_id") else "ev_{0}_{1}".format(kimlik, kare),
+    }
+
+
+def _kanit_kimligi(satir, oturum, kimlik, kare):
+    """Kaynak satırın kanıt kimliği kareyle birlikte korunur.
+
+    Eski kayıt kare numarasını atıyordu. Aynı parçanın UNKNOWN kareleri
+    aynı evidence_id ile birleşiyor, karar bulgusu hangi kareye ait olduğunu
+    kaybediyordu. Kutu yokluğu bu düzeltmeyle eksiklik sayılmaz.
+    """
+    if isinstance(satir, dict):
+        aday = satir.get("evidence_id")
+        if isinstance(aday, str) and aday:
+            return aday
+    return "ev_{0}_{1}_{2}".format(oturum, kimlik, kare)
+
+
+def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN", satir=None):
     return {
         "part_id": kimlik,
         "region_id": bolge,
@@ -186,7 +229,7 @@ def _bos(kimlik, sinif, sira, bolge, oturum, kare, gorunur="UNKNOWN"):
         "confidence": None,
         "visibility": gorunur if gorunur in ("OCCLUDED", "UNKNOWN") else "UNKNOWN",
         "gap_mm": None,
-        "evidence_id": "ev_{0}_{1}".format(oturum, kimlik),
+        "evidence_id": _kanit_kimligi(satir, oturum, kimlik, kare),
     }
 
 

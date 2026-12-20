@@ -273,7 +273,7 @@ def test_verify_f1_disinda():
 def test_resmi_sonuc_yazilmaz():
     kosul = resmi_kosullar()
     assert kosul["bagimsiz_test"] is False
-    assert kosul["calisan_model"] is False
+    assert kosul["calisan_model"] is True
     metrik = hesapla(
         [_beklenen(["E01"])],
         [_tahmin(["E01"], "D", "decision_engine")],

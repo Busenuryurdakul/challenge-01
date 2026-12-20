@@ -13,7 +13,7 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
 sys.path.insert(0, str(KOK / "tests"))
 
-from recovery.mcra import planla, planla_karardan, recovery_govdesi, uretim_kapisi_acik
+from recovery.mcra import inceleme_listesi, planla, planla_karardan, recovery_govdesi, uretim_kapisi_acik
 from recovery.state import AssemblyState
 from test_assembly_recipe import uretimde_kullanilabilir
 from test_contracts import plan_capraz
@@ -121,7 +121,9 @@ def test_ornek_karar_iki_adim():
     assert sonuc.temsil
     assert [(kenar.action, kenar.part_id) for kenar in sonuc.adimlar] == [
         ("ADJUST", "bearing_1"),
+        ("REMOVE", "circlip_1"),
         ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
     ]
     hedef = sonuc.hedef_sozlugu()
     assert hedef["cover_1"] == "MISSING"
@@ -136,7 +138,7 @@ def test_ornek_karar_iki_adim():
     )
     dogrula(kayit)
     assert kayit["addressed_error_codes"] == ["E01", "E02"]
-    assert kayit["operation_count"] == 2
+    assert kayit["operation_count"] == 4
 
 
 def test_erisim_engeli_plani_yok():
@@ -163,8 +165,8 @@ def test_bagimlilik_ihlali():
         ortam="test",
     )
     assert [(kenar.action, kenar.part_id) for kenar in sonuc.adimlar] == [
-        ("INSTALL", "bearing_1"),
         ("REMOVE", "washer_1"),
+        ("INSTALL", "bearing_1"),
         ("INSTALL", "washer_1"),
     ]
     assert sonuc.hedef_sozlugu()["washer_1"] == "FULL"
@@ -182,12 +184,24 @@ def test_e03_gecis_yoksa_basari_yok():
         karar(taban, [{"error_code": "E03", "part_id": "circlip_1"}], ["E03"]),
         ortam="test",
     )
-    assert sonuc.durum == "NO_VALID_PLAN"
-    assert sonuc.neden == "e03_kanit_yok"
-    assert sonuc.adimlar == ()
+    assert sonuc.durum == "PLAN_FOUND"
+    assert [(kenar.action, kenar.part_id) for kenar in sonuc.adimlar] == [
+        ("REMOVE", "circlip_1"),
+        ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
+    ]
     kayit = govde(sonuc)
     dogrula(kayit)
-    assert kayit["status"] == "NO_VALID_PLAN"
+    assert kayit["status"] == "PLAN_FOUND"
+    taban["cover_1"] = "FULL"
+    kapali = planla_karardan(
+        temsil(),
+        karar(taban, [{"error_code": "E03", "part_id": "circlip_1"}], ["E03"]),
+        ortam="test",
+    )
+    assert kapali.durum == "NO_VALID_PLAN"
+    assert kapali.neden == "e03_kanit_yok"
+    assert kapali.adimlar == ()
 
 
 def test_e04_ve_belirsizlik_not_required_degil():
@@ -306,6 +320,24 @@ def test_uretim_recetesi_plan_kurmaz():
     assert planla_karardan(gercek(), ornek, ortam="test").neden == "uretim_kapisi"
 
 
+def test_unknown_inceleme_durumu_degistirmez():
+    taban = {part_id: "UNKNOWN" for part_id in PARCALAR}
+    taban["washer_1"] = "MISSING"
+    taban["circlip_1"] = "FULL"
+    kayit = karar(taban, [{"error_code": "E01", "part_id": "washer_1"}, {"error_code": "E03", "part_id": "circlip_1"}], ["E01", "E03"])
+    liste = inceleme_listesi(temsil(), kayit)
+    kimlikler = {oge["part_id"] for oge in liste}
+    assert "shaft_1" in kimlikler
+    assert "bearing_1" in kimlikler
+    assert "cover_1" not in kimlikler
+    assert all(oge["action"] == "INSPECT" for oge in liste)
+    assert taban["shaft_1"] == "UNKNOWN"
+    assert taban["washer_1"] == "MISSING"
+    bilinen = {part_id: "MISSING" for part_id in PARCALAR}
+    bilinen.update({"shaft_1": "FULL", "bearing_1": "FULL", "cover_1": "UNKNOWN"})
+    assert inceleme_listesi(temsil(), karar(bilinen, [{"error_code": "E01", "part_id": "washer_1"}], ["E01"])) == ()
+
+
 def test_gecersiz_hedef_reddedilir():
     sonuc = planla(temsil(), durum(bearing_1="PARTIAL"), {"bearing_1": "PARTIAL"}, ortam="test")
     assert sonuc.neden == "gecersiz_hedef"
@@ -332,6 +364,7 @@ def main():
     test_gecersiz_kapatma_ulasilamaz()
     test_unknown_guvenli()
     test_unknown_diger_parcaya_yayilmaz()
+    test_unknown_inceleme_durumu_degistirmez()
     test_zaten_dogru()
     test_coklu_yol_en_kisa_ve_deterministik()
     test_arama_siniri_ayri()

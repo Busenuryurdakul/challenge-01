@@ -55,6 +55,7 @@ def anlik(kayit_koku, simdi=None, eski_saniye=120):
         "karar": karar,
         "kurtarma": kurtarma,
         "dogrulama": dogrulama,
+        "gecmis": _gecmis(klasor.parent if klasor is not None else None),
         "hata": None,
     }
 
@@ -75,6 +76,7 @@ def _bos():
         "karar": None,
         "kurtarma": None,
         "dogrulama": None,
+        "gecmis": [],
         "hata": None,
     }
 
@@ -95,6 +97,38 @@ def _son_klasor(kok):
                 secilen = nokta
                 damga = zaman
     return secilen, damga
+
+
+def _gecmis(oturum):
+    if oturum is None or not oturum.is_dir():
+        return []
+    satirlar = []
+    for nokta in oturum.iterdir():
+        if not nokta.is_dir() or not _guvenli_ad(nokta.name):
+            continue
+        try:
+            dosyalar = _oku(nokta)
+        except _Okuma:
+            continue
+        gozlem = dosyalar.get("observation.json") or {}
+        karar = dosyalar.get("decision.json") or {}
+        if not isinstance(gozlem, dict) and not isinstance(karar, dict):
+            continue
+        satirlar.append(
+            {
+                "decision_point_id": karar.get("decision_point_id") or gozlem.get("decision_point_id"),
+                "timestamp_ms": gozlem.get("timestamp_ms") if isinstance(gozlem, dict) else None,
+                "event_type": gozlem.get("event_type") if isinstance(gozlem, dict) else None,
+                "error_codes": list(karar.get("error_codes") or []) if isinstance(karar, dict) else [],
+                "assembly_state": [
+                    {"part_id": parca.get("part_id"), "assembly_state": parca.get("assembly_state")}
+                    for parca in (karar.get("parts") or [])
+                    if isinstance(parca, dict)
+                ] if isinstance(karar, dict) else [],
+            }
+        )
+    satirlar.sort(key=lambda kayit: (kayit["timestamp_ms"] is None, kayit["timestamp_ms"] or 0))
+    return satirlar
 
 
 def _damga(klasor):
@@ -165,7 +199,9 @@ def _tutarlilik(gozlem, karar, kurtarma, dogrulama):
             zamanlar.append((kayit.get("timestamp_ms"), kayit.get("decision_point_id")))
     if len(set(kimlikler)) > 1:
         return "oturum_farkli"
-    if len(set(noktalar)) > 1:
+    gozlem_nokta = gozlem.get("decision_point_id") if isinstance(gozlem, dict) else None
+    karar_nokta = karar.get("decision_point_id") if isinstance(karar, dict) else None
+    if gozlem_nokta and karar_nokta and gozlem_nokta != karar_nokta:
         return "karar_noktasi_farkli"
     son = None
     son_nokta = None
@@ -173,8 +209,6 @@ def _tutarlilik(gozlem, karar, kurtarma, dogrulama):
         if type(zaman) is not int:
             return "kronoloji"
         if son is not None and zaman < son:
-            return "kronoloji"
-        if son is not None and zaman == son and nokta != son_nokta:
             return "kronoloji"
         son = zaman
         son_nokta = nokta

@@ -46,7 +46,8 @@ def test_bu_makine_cikarim_yazmaz():
     assert sonuc["o1_iz"]["tidl_dogrulandi"] is False
     assert sonuc["o1_iz"]["metrik"] is None
     assert sonuc["giris_beyani"]["beyan_320"] is True
-    assert sonuc["model"]["durum"] == "MODEL_YOK"
+    assert sonuc["model"]["durum"] == "OKUNDU"
+    assert sonuc["model"]["giris_320"] is True
     assert sonuc["model"]["cikarim_yapildi"] is False
     assert sonuc["kamera"]["durum"] == "NOT_TESTED"
     assert sonuc["kamera"]["gstreamer_acildi"] is False
@@ -113,7 +114,12 @@ def test_giris_beyani():
 
 def test_model_yok_ve_meta_cikarim_degil():
     ayar = _kopya()
+    ayar["model"]["path"] = None
     assert model_denetimi(ayar)["durum"] == "MODEL_YOK"
+    okunan = model_denetimi(_kopya())
+    assert okunan["durum"] == "OKUNDU"
+    assert okunan["giris_320"] is True
+    assert okunan["cikarim_yapildi"] is False
     with tempfile.TemporaryDirectory() as klasor:
         yol = Path(klasor) / "aday.onnx"
         yol.write_bytes(b"")

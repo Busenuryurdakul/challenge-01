@@ -6,9 +6,9 @@
     "height": 320
   },
   "model": {
-    "path": null,
+    "path": "model/v19_best.onnx",
     "format": "onnx",
-    "present": false
+    "present": true
   },
   "camera": {
     "connected": false,

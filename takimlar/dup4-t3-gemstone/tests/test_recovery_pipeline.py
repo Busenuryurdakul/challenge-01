@@ -155,7 +155,9 @@ def test_e01_zinciri_skor_degildir():
     kurtarma = kurtar(temsil(), ilk, ortam="test", plan_id="plan_001")
     assert kurtarma.mesaj["status"] == "PLAN_FOUND"
     assert [(adim["action"], adim["part_id"]) for adim in kurtarma.mesaj["ordered_actions"]] == [
-        ("INSTALL", "washer_1")
+        ("REMOVE", "circlip_1"),
+        ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
     ]
     assert kurtarma.mesaj["addressed_error_codes"] == ["E01"]
     assert kurtarma.montaj_dogrulandi is False
@@ -181,7 +183,9 @@ def test_ornek_karar_toleranssiz_basari_degildir():
     assert kurtarma.mesaj["addressed_error_codes"] == ["E01", "E02"]
     assert [(adim["action"], adim["part_id"]) for adim in kurtarma.mesaj["ordered_actions"]] == [
         ("ADJUST", "bearing_1"),
+        ("REMOVE", "circlip_1"),
         ("INSTALL", "washer_1"),
+        ("INSTALL", "circlip_1"),
     ]
     sonuc = dogrula_plani(
         temsil(),
@@ -242,8 +246,8 @@ def test_zaman_tolerans_kanit_hata_ve_recete():
     )
     sira_plani = kurtar(temsil(), e03, ortam="test", plan_id="plan_e03")
     assert [(adim["action"], adim["part_id"]) for adim in sira_plani.mesaj["ordered_actions"]] == [
-        ("INSTALL", "bearing_1"),
         ("REMOVE", "washer_1"),
+        ("INSTALL", "bearing_1"),
         ("INSTALL", "washer_1"),
     ]
     eksik = dogrula_plani(

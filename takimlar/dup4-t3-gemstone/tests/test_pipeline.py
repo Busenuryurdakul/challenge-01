@@ -57,7 +57,7 @@ def test_gercek_mod_durur():
         assert "recete_dogrulanmadi" in kayit["nedenler"]
         assert "gorsel_modul_yok" in kayit["nedenler"]
         assert "karar_motoru_yok" in kayit["nedenler"]
-        assert "model_yok" in kayit["nedenler"]
+        assert "model_yok" not in kayit["nedenler"]
         assert "kamera_yok" in kayit["nedenler"]
         assert kayit["o1"]["cikarim_yapildi"] is False
         assert list(Path(klasor).rglob("*.json")) == []

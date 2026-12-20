@@ -165,6 +165,25 @@ def test_kenarlar_deterministik_sirada():
     assert ("REMOVE", "washer_1", "washer_seat") in sira
 
 
+def test_bagli_parca_takiliyken_sokulmez():
+    from recovery.state import AssemblyState
+    from recovery.state_graph import gecerli_kenarlar
+
+    recete = json.loads((KOK / "tests" / "fixtures" / "assembly_recipe_test.json").read_text(encoding="utf-8"))
+    durum = AssemblyState.olustur(
+        {
+            "shaft_1": "FULL",
+            "bearing_1": "FULL",
+            "washer_1": "FULL",
+            "circlip_1": "FULL",
+            "cover_1": "MISSING",
+        }
+    )
+    kenarlar = [(kenar.action, kenar.part_id) for kenar in gecerli_kenarlar(recete, durum)]
+    assert ("REMOVE", "washer_1") not in kenarlar
+    assert ("REMOVE", "circlip_1") in kenarlar
+
+
 def main():
     test_durum_degismez_ve_ayni_anahtar()
     test_gorunurluk_montajdan_ayri()
@@ -176,6 +195,7 @@ def main():
     test_tanimsiz_kimlik_kenar_olmaz()
     test_sokup_takma_ayni_duruma_doner()
     test_kenarlar_deterministik_sirada()
+    test_bagli_parca_takiliyken_sokulmez()
     print("durum grafigi testleri gecti")
 
 

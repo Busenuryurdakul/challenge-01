@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from app import KararBaglanti, ac
+from core.contracts import mesaj_dogrula
 from core.init import UygulamaHatasi
 from recovery.mcra import uretim_kapisi_acik
 
@@ -128,25 +129,79 @@ def _kronoloji_bozuk(noktalar):
 def _motor_hazir(karar_motoru):
     if karar_motoru is None:
         karar_motoru = KararBaglanti()
-    if not hasattr(karar_motoru, "karar"):
-        return False
-    try:
-        karar_motoru.karar({"frames": []})
-    except UygulamaHatasi as exc:
-        return exc.kod != "karar_motoru_yok"
-    except DegerlendirmeHatasi:
-        return False
-    return True
+    if hasattr(karar_motoru, "hazir"):
+        return karar_motoru.hazir() is True
+    return hasattr(karar_motoru, "karar")
+
+
+def oturum_gozlemleri(test_koku, oturum_adi):
+    """Oturumdaki gözlem dosyaları. expected.json ve kare adları okunmaz."""
+    kok = Path(test_koku) / oturum_adi / "observations"
+    if not kok.is_dir():
+        return []
+    kayitlar = []
+    for yol in kok.glob("*.json"):
+        if yol.name == "expected.json":
+            continue
+        try:
+            kayit = json.loads(yol.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DegerlendirmeHatasi("gozlem_gecersiz") from exc
+        if not isinstance(kayit, dict):
+            raise DegerlendirmeHatasi("gozlem_gecersiz")
+        if "error_codes" in kayit or "expected" in kayit or kayit.get("role") == "evaluation_only":
+            raise DegerlendirmeHatasi("gercek_cevap_sizintisi")
+        kayitlar.append(kayit)
+    return kayitlar
+
+
+def karar_noktalarini_isle(karar_motoru, gozlemler):
+    """Her gözlem ayrı çağrıdır. Aynı motor nesnesi oturum hafızasını tutar.
+
+    Kayıtlar zaman damgasına göre sıralanır. Beklenen hata kodu buraya girmez.
+    """
+    if karar_motoru is None or not hasattr(karar_motoru, "karar"):
+        raise DegerlendirmeHatasi("karar_motoru_yok")
+    if not isinstance(gozlemler, list):
+        raise DegerlendirmeHatasi("gozlem_gecersiz")
+    sirali = []
+    for gozlem in gozlemler:
+        if not isinstance(gozlem, dict):
+            raise DegerlendirmeHatasi("gozlem_gecersiz")
+        try:
+            sirali.append(mesaj_dogrula("observation", gozlem))
+        except UygulamaHatasi as exc:
+            if exc.kod == "gercek_cevap_sizintisi":
+                raise DegerlendirmeHatasi("gercek_cevap_sizintisi") from exc
+            raise DegerlendirmeHatasi("gozlem_gecersiz") from exc
+    sirali.sort(key=lambda kayit: kayit["timestamp_ms"])
+    onceki = None
+    kimlikler = set()
+    oturum = None
+    sonuclar = []
+    for gozlem in sirali:
+        kimlik = gozlem["decision_point_id"]
+        zaman = gozlem["timestamp_ms"]
+        if kimlik in kimlikler or (onceki is not None and zaman <= onceki):
+            raise DegerlendirmeHatasi("oturum_gecersiz")
+        if oturum is None:
+            oturum = gozlem["session_id"]
+        elif gozlem["session_id"] != oturum:
+            raise DegerlendirmeHatasi("oturum_gecersiz")
+        kimlikler.add(kimlik)
+        onceki = zaman
+        sonuclar.append(karar_motoru.karar(gozlem))
+    return sonuclar
 
 
 def _motor_paketini_dene(test_koku, beklenen, karar_motoru):
     if karar_motoru is None:
         return
     for kayit in beklenen:
-        paket = cikarim_paketi(test_koku, kayit["session_id"])
-        if "error_codes" in paket or "expected" in paket or paket.get("role") == "evaluation_only":
-            raise DegerlendirmeHatasi("gercek_cevap_sizintisi")
-        karar_motoru.karar(paket)
+        gozlemler = oturum_gozlemleri(test_koku, kayit["session_id"])
+        if not gozlemler:
+            continue
+        karar_noktalarini_isle(karar_motoru, gozlemler)
 
 
 def _eski_sonucu_kaldir(cikti):

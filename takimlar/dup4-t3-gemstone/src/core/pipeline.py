@@ -43,11 +43,42 @@ class GorselBaglanti:
 
 
 class KararBaglanti:
-    """Birce karar motorunun yeri. DAMA ve ADG bu sınıfta yoktur."""
+    """Tek Observation alır. Reçete ve hafıza kurucudadır.
+
+    decision_engine.py yoktur. Reçete verilmeden karar üretilmez.
+    """
+
+    def __init__(self, recete=None, hafiza=None):
+        self.recete = recete
+        self.hafiza = hafiza
+
+    def hazir(self):
+        """Reçete ve mevcut karar_uret varsa karar üretilebilir.
+
+        Bu, doğrulanmış üretim reçetesi veya resmî Micro F1 değildir.
+        decision_engine.py adında ayrı bir dosya yoktur.
+        """
+        if not isinstance(self.recete, dict):
+            return False
+        try:
+            from decision.karar import karar_uret
+        except ImportError:
+            return False
+        return callable(karar_uret)
 
     def karar(self, gozlem):
-        del gozlem
-        raise UygulamaHatasi("karar_motoru_yok")
+        if self.recete is None:
+            raise UygulamaHatasi("karar_motoru_yok")
+        from decision.karar import karar_uret
+
+        if isinstance(self.hafiza, dict) and gozlem.get("session_id") != self.hafiza.get("session_id"):
+            raise UygulamaHatasi("oturum_farkli")
+        self.hafiza, karar = karar_uret(self.recete, gozlem, self.hafiza)
+        return karar
+
+    def yeni_oturum(self):
+        """Önceki oturum belleği yeni oturuma taşınmaz."""
+        self.hafiza = None
 
 
 class Hatti:
@@ -60,6 +91,9 @@ class Hatti:
         self.gorsel = gorsel
         self.karar_motoru = karar_motoru
         self.oturum = Oturum()
+        self.son_plan = None
+        self.son_hata_gozlem = None
+        self.son_hata_karar = None
 
     def isle(self, gozlem, karar, yeni_gozlemler=None, yeni_karar=None, dugum_siniri=None):
         if self.mod == "production":
@@ -74,13 +108,39 @@ class Hatti:
             raise UygulamaHatasi("oturum_farkli")
         if gozlem["decision_point_id"] != karar["decision_point_id"]:
             raise UygulamaHatasi("karar_noktasi_farkli")
+        onceki_plan = self.son_plan
+        onceki_gozlem = self.son_hata_gozlem
+        onceki_karar = self.son_hata_karar
         sonuc = kurtar(
             self.recete,
             karar,
             ortam="test",
             dugum_siniri=dugum_siniri,
         )
-        dogrulama = _dogrulama(self.recete, sonuc, gozlem, karar, yeni_gozlemler, yeni_karar, self.oturum)
+        dogrulama_sonuc = sonuc
+        dogrulama_gozlem = gozlem
+        dogrulama_karar = karar
+        if gozlem.get("event_type") == "RECHECK" and onceki_plan is not None:
+            dogrulama_sonuc = onceki_plan
+            dogrulama_gozlem = onceki_gozlem
+            dogrulama_karar = onceki_karar
+            if yeni_gozlemler is None:
+                yeni_gozlemler = [gozlem]
+            if yeni_karar is None:
+                yeni_karar = karar
+        if sonuc.mesaj is not None and sonuc.mesaj.get("status") == "PLAN_FOUND":
+            self.son_plan = sonuc
+            self.son_hata_gozlem = gozlem
+            self.son_hata_karar = karar
+        dogrulama = _dogrulama(
+            self.recete,
+            dogrulama_sonuc,
+            dogrulama_gozlem,
+            dogrulama_karar,
+            yeni_gozlemler,
+            yeni_karar,
+            self.oturum,
+        )
         kayit = _paket(gozlem, karar, sonuc, dogrulama, temsil=True)
         self._sakla(kayit)
         return kayit
@@ -133,11 +193,19 @@ def _dogrulama(recete, sonuc, gozlem, karar, yeni_gozlemler, yeni_karar, oturum)
         mesaj_dogrula("observation", kayit)
         if kayit["timestamp_ms"] <= karar["timestamp_ms"]:
             raise UygulamaHatasi("kronoloji")
-        oturum.ekle(kayit, "observation")
+        try:
+            oturum.ekle(kayit, "observation")
+        except UygulamaHatasi as exc:
+            if exc.kod != "olay_tekrarli":
+                raise
     mesaj_dogrula("decision", yeni_karar)
     if yeni_karar["timestamp_ms"] <= karar["timestamp_ms"]:
         raise UygulamaHatasi("kronoloji")
-    oturum.ekle(yeni_karar, "decision")
+    try:
+        oturum.ekle(yeni_karar, "decision")
+    except UygulamaHatasi as exc:
+        if exc.kod != "olay_tekrarli":
+            raise
     dogrulama = dogrula_plani(recete, sonuc.mesaj, [gozlem, *yeni_gozlemler], yeni_karar, ortam="test")
     return {
         "mesaj": dogrulama.mesaj,

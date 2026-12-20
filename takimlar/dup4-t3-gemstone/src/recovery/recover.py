@@ -11,7 +11,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 
-from recovery.mcra import planla_karardan, recovery_govdesi, uretim_kapisi_acik
+from recovery.mcra import inceleme_listesi, plan_girdisi, planla_karardan, recovery_govdesi, uretim_kapisi_acik
 from recovery.state import AssemblyState
 from recovery.state_graph import gecerli_kenarlar, uygula
 
@@ -32,22 +32,24 @@ class RecoverSonucu:
     montaj_dogrulandi: bool
     montaj_tamamlandi: bool
     temsil: bool
+    inceleme: tuple = ()
 
 
-def kurtar(recete, karar, *, ortam="production", plan_id=None, dugum_siniri=None):
+def kurtar(recete, karar, *, ortam="production", plan_id=None, dugum_siniri=None, hafiza=None):
     if not _karar_gecerli(karar):
         return _sonuc(None, "karar_gecersiz", "CALISMADI", False, False, recete)
     if (ortam != "test" or recete.get("role") != "representative") and not uretim_kapisi_acik(recete):
         return _sonuc(None, "uretim_kapisi", "CALISMADI", False, False, recete)
-    arama = planla_karardan(recete, karar, ortam=ortam, dugum_siniri=dugum_siniri)
+    arama = planla_karardan(recete, karar, ortam=ortam, dugum_siniri=dugum_siniri, hafiza=hafiza)
+    inceleme = inceleme_listesi(recete, plan_girdisi(karar, hafiza)) if arama.neden in ("unknown_hedef", "erisim_belirsiz") else ()
     if arama.durum == "PLAN_FOUND":
         baslangic = AssemblyState.karardan(
-            karar, [parca["part_id"] for parca in recete.get("parts") or []]
+            plan_girdisi(karar, hafiza), [parca["part_id"] for parca in recete.get("parts") or []]
         )
         if not gecisleri_dogrula(recete, baslangic, arama.adimlar):
-            return _sonuc(None, "gecis_uyusmadi", arama.durum, False, True, recete)
+            return _sonuc(None, "gecis_uyusmadi", arama.durum, False, True, recete, inceleme)
         if not arama.adreslenen:
-            return _sonuc(None, "adres_yok", arama.durum, False, True, recete)
+            return _sonuc(None, "adres_yok", arama.durum, False, True, recete, inceleme)
     mesaj = _mesaj(arama, karar, plan_id)
     if mesaj is None:
         return _sonuc(
@@ -57,9 +59,10 @@ def kurtar(recete, karar, *, ortam="production", plan_id=None, dugum_siniri=None
             arama.neden in COZUM_YOK_NEDENLERI,
             arama.neden != "arama_siniri",
             recete,
+            inceleme,
         )
     if not _sema_uygun(mesaj):
-        return _sonuc(None, "sema_uyusmadi", arama.durum, False, True, recete)
+        return _sonuc(None, "sema_uyusmadi", arama.durum, False, True, recete, inceleme)
     return _sonuc(
         mesaj,
         arama.neden,
@@ -67,6 +70,7 @@ def kurtar(recete, karar, *, ortam="production", plan_id=None, dugum_siniri=None
         arama.neden in COZUM_YOK_NEDENLERI,
         True,
         recete,
+        inceleme,
     )
 
 
@@ -111,7 +115,7 @@ def _kapatma_uygun(recete, durum, part_id):
 def _mesaj(arama, karar, plan_id):
     if arama.durum == "ARAMA_SINIRI":
         return None
-    if arama.neden not in ("plan", "hedef_zaten", "ulasilamaz", "e03_kanit_yok"):
+    if arama.neden not in ("plan", "hedef_zaten", "ulasilamaz", "e03_kanit_yok", "erisim_belirsiz"):
         return None
     kimlik = plan_id or "plan-{0}".format(karar.get("decision_point_id") or "yok")
     return recovery_govdesi(
@@ -150,7 +154,7 @@ def _sema(ad):
     return json.loads((KOK / "schemas" / ad).read_text(encoding="utf-8"))
 
 
-def _sonuc(mesaj, neden, arama_durumu, cozum_yok, arama_tamam, recete):
+def _sonuc(mesaj, neden, arama_durumu, cozum_yok, arama_tamam, recete, inceleme=()):
     return RecoverSonucu(
         mesaj=mesaj,
         neden=neden,
@@ -160,4 +164,5 @@ def _sonuc(mesaj, neden, arama_durumu, cozum_yok, arama_tamam, recete):
         montaj_dogrulandi=False,
         montaj_tamamlandi=False,
         temsil=recete.get("role") == "representative",
+        inceleme=tuple(inceleme or ()),
     )
