@@ -1,7 +1,7 @@
 # Sınırlılıklar
 
 - Kamera bağlı değildir. Fiziksel montaj kaydı yoktur.
-- O1 kartında çıkarım, TIDL, FPS, P95 ve RAM ölçülmedi.
+- O1 kartında yalnız V19 jüri koşusu ARM CPU üzerinde ölçüldü: 2,27 FPS, P95 759,9 ms. TIDL ölçülmedi. Karar döngüsünün kart süresi ölçülmedi.
 - Eğitim kişisel bilgisayar CPU’sunda ve bir aday koşuda RTX 5070 Ti Laptop GPU üzerinde kayıtlıdır. Bu donanım kart çıkarım performansı değildir. Ayrıntı `docs/EGITIM_VE_KART.md` içindedir.
 - Bazı Colab koşularının GPU adı sonuç dosyasında yoktur. Eksik ad tahmin edilmez.
 - Üretim reçetesi `UNVERIFIED` kalır. Doğrulanmış üretim planı yazılmaz.

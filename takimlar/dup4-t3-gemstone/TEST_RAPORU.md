@@ -56,7 +56,7 @@ Kanıt yetmeyince ekran hata kodu yazmadan gözlem talebi gösterir. Aynı mesaj
 
 ## Eğitim ve kart ayrımı
 
-Kayıtlı V19, V20 ve V21 ürün koşuları kişisel bilgisayar CPU’sundadır. V22 hedef adayı RTX 5070 Ti Laptop GPU üzerindedir ve ürün modeli değildir. Bu eğitim kayıtları aşağıdaki sentetik çıkarım tablosunun yerine geçmez. O1 kartında çıkarım, TIDL, FPS, P95 ve RAM ölçülmedi.
+Kayıtlı V19, V20 ve V21 ürün koşuları kişisel bilgisayar CPU’sundadır. V22 hedef adayı RTX 5070 Ti Laptop GPU üzerindedir ve ürün modeli değildir. Bu eğitim kayıtları aşağıdaki sentetik çıkarım tablosunun yerine geçmez. O1 kartında yalnız V19 jüri koşusu ARM CPU üzerinde ölçüldü; değerler README sonuç tablosundadır. TIDL ölçülmedi.
 
 ## Beş parça uçtan uca testi
 

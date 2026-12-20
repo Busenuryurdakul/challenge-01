@@ -11,7 +11,8 @@ Teslim tarihi depoda 20 Aralık 2026 23.59 olarak yazılıdır. Çelişkide şar
 | `python3 olcum/kontrol.py --takim dup4-t3-gemstone` | WSL Ubuntu, commit'li LF kopya | `uygun` |
 | Aynı denetim | Windows çalışma kopyası | Hata. `olcum/kontrol.py` Windows yolunu bash'e ters bölüyle verir. Resmî betik değiştirilmez |
 | `src/degerlendir.py`, V19, 301 görüntü | Windows, yerel CPU | Kutu F1 0,99884, 1296/2/1, `o1_olcumu` 0 |
-| `pytest tests` | Windows, Python 3.14 | 259 geçti, 7 atlandı, 0 hata |
+| `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone` | O1 `o1-02`, fork'taki `teslim/final` (`b3a3b94`) | `basarili`, kutu F1 0,99884, 2,27 FPS, P95 759,9 ms |
+| `pytest tests` | Windows, Python 3.14 | 260 geçti, 7 atlandı, 0 hata |
 
 Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan çekilen kopya etkilenmez.
 
@@ -20,6 +21,8 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 - `.gitattributes`: `*.sh` her çıkışta LF olur. Windows çalışma kopyasında `core.autocrlf=true` iken `degerlendir.sh` CRLF çıkıyordu. Bu kopyadan alınan `git archive` Linux bash'te `unexpected end of file` verdi. Karta Windows'tan aktarılan paket de bu yoldan geçer.
 - `tests/test_segman_geometri.py`: `gelistirme/v24/` `.gitignore` içindedir. Kareler yokken beş test hata yerine atlanır. Doğrudan çalıştırmadaki atlama mesajı korunur.
 - `tests/test_yuva_otomatik.py`: `yuva_otomatik.calistir()` izlenen `gelistirme/kalibrasyon_aday/` dosyalarının üzerine yazıyordu. Test bitince dosyalar önceki baytlarına döner.
+- `src/degerlendir.py`: `o1_olcumu` sabit 0 idi. Artık Linux, aarch64 ve `/opt/t3-edgeai-env` birlikteyse 1 olur. Ölçüt `src/vision/donanim.py` ile aynıdır. Kartta `o1_uzerinde True` döndü. Test: `tests/test_v19.py::test_o1_izi`.
+- README, `SINIRLILIKLAR.md`, `TEST_RAPORU.md`, `docs/EGITIM_VE_KART.md`, `docs/O1_CPU_KAYITLARI.md`: kart jüri ölçümü yazıldı. TIDL ve karar Micro F1 ölçülmedi olarak kaldı.
 
 ## Teslimden önce: insan işi
 
@@ -33,16 +36,16 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 
 ## Kart oturumu: jüri ortamının birebir denemesi
 
-`olcum/calistir.py` O1 kartında hiç çalıştırılmadı. Jüri bu komutu `sudo` ile ve `degerlendir.sh` için internetsiz çalıştırır.
+20 Aralık 2026, 14.38–14.41. Kart `o1-02`: Ubuntu 22.04.5, Python 3.10.12, `t3-gem-o1-edgeai` 11.0-3, `t3-onnxruntime` 1.15.0-3, `/opt/t3-edgeai-env` var. Kart boştaydı.
 
-1. Kartta `sudo apt-get update && sudo apt-get install -y t3-gem-o1-edgeai git`.
-2. Fork GitHub'dan klonlanır, `teslim/final` çıkarılır. Windows arşivi kullanılmaz.
-3. Repo kökünden `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone`.
-4. `kurulum.log` okunur: aarch64 üzerinde `opencv-python-headless==4.10.0.84` ve `jsonschema==4.23.0` kurulumu, sistem NumPy 1.26.4 ile uyum.
-5. `calistirma.log` ve `sonuc.json` okunur. Kart FPS, ortalama ve P95 gecikme, RAM yalnız bu koşudan README'ye yazılır. `o1_olcumu` değeri bu koşuda ayrıca kontrol edilir.
-6. Çıktılar kapanmadan önce SHA256 ile bilgisayara alınır: `o1-sonuclar/`.
+1. Fork'tan `teslim/final` klonlandı: `b3a3b94`, 69 MB. Windows arşivi kullanılmadı.
+2. `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone --cikti ~/juri-tam-2026-12-20/cikti`.
+3. Kurulum: pip `opencv-python-headless` 4.10.0.84 ve `jsonschema` 4.23.0 ile bağımlılıklarını kurdu. NumPy ve ONNX Runtime kartın sistem paketinden geldi. Sabah görülen `jsonschema` eksikliği jüri kurulumunda kapanıyor.
+4. Çalıştırma internetsiz ağ ad alanında, root olarak yapıldı. `commit_disi_degisiklik` false.
+5. Sonuç: kutu F1 0,99884, 1296/2/1, 2,27 FPS, ortalama 440,1 ms, P95 759,9 ms, RAM 123617280 bayt. Kurulum 25,7 sn, çalıştırma 136,5 sn. Jüri zaman sınırı 1800 sn'dir.
+6. Kayıtlar `o1-sonuclar/2026-12-20-juri-tam/` altına alındı. Arşiv SHA256 kartta ve bilgisayarda aynı: `a1370c29a27ff9aa0c8ff156a4f1b0a62923aca21d53f1cb741c759d5f2255e7`.
 
-20 Aralık sabah oturumunda temiz kartta `jsonschema` yoktu. `teslim/final` bu paketi `requirements.txt` içinde sabitler; jüri kurulumunun bunu kurduğu kartta doğrulanmadı.
+Kart hızı için öneri, ölçülmedi: `src/vision/runtime.py` oturumu `intra_op_num_threads=2` ile açar; kartta dört çekirdek vardır. Değişiklik yapılırsa jüri koşusu kartta tekrarlanır ve README yalnız yeni ölçümle güncellenir.
 
 ## Teslimden sonra: ölçülmemiş kısım
 
@@ -50,7 +53,6 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 - Üretim reçetesinin fiziksel doğrulaması. E02 toleransı ölçülmeden yazılmaz.
 - Gerçek kamera bağlantısı ve düzenek fotoğrafı.
 - TIDL derlemesi ve hızlandırıcı ile CPU karşılaştırması.
-- Python 3.10 ve Ubuntu 22.04 üzerinde `requirements.txt` kurulumunun ayrıca denenmesi. Bu makinedeki WSL Ubuntu 26.04 ve Python 3.14'tür; jüri ortamını temsil etmez.
 
 ## Birleştirme ölçütü
 

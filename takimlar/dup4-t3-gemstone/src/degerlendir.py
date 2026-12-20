@@ -74,6 +74,16 @@ def _yerel_olcum():
     return _yukle("gemstone_olcum", "olcum.py")
 
 
+def o1_uzerinde():
+    import platform
+
+    return (
+        platform.system() == "Linux"
+        and platform.machine() in ("aarch64", "arm64")
+        and Path("/opt/t3-edgeai-env").is_file()
+    )
+
+
 def olc(test_seti, model_yolu, esik=0.5):
     import cv2 as cv
     runtime = _yukle("gemstone_runtime", "runtime.py")
@@ -131,7 +141,7 @@ def olc(test_seti, model_yolu, esik=0.5):
         "iou": 0.5,
         "guven_esigi": esik,
         "kosullu_rulman": 1,
-        "o1_olcumu": 0,
+        "o1_olcumu": 1 if o1_uzerinde() else 0,
     }
     ram = bellek_bayt()
     if isinstance(ram, (int, float)) and not isinstance(ram, bool):

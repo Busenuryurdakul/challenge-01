@@ -112,17 +112,20 @@ Teslim belgeleri `MODEL_KARSILASTIRMA.md`, `TEST_RAPORU.md`, `O1_TEST_RAPORU.md`
 
 ## Sonuçlar
 
-Aşağıdaki sayılar geliştirme makinesindeki çıkarımdır. Eğitim süresi ve eğitim GPU’su bu tablolara yazılmaz. Fiziksel ölçüm, sentetik oturum ve O1 ölçümü birbirine karıştırılmaz. Kart FPS, TIDL ve karar noktası Micro F1 ölçülmedi. Ölçülmeyen değer yazılmaz. Eğitim ortamı `docs/EGITIM_VE_KART.md` içindedir.
+Satırlar ölçüm yerini yazar. O1 satırları kart üzerindeki jüri koşusundandır; diğerleri geliştirme makinesindeki çıkarımdır. Eğitim süresi ve eğitim GPU’su bu tablolara yazılmaz. Fiziksel ölçüm, sentetik oturum ve O1 ölçümü birbirine karıştırılmaz. TIDL ve karar noktası Micro F1 ölçülmedi. Ölçülmeyen değer yazılmaz. Eğitim ortamı `docs/EGITIM_VE_KART.md` içindedir.
 
 ### V19 jüri kutu F1
 
-O1 kartında `olcum/calistir.py` sonucu yoktur. Ubuntu 22.04 ve Python 3.10 üzerindeki ayrı jüri kopyasında aynı komut V19 kutu F1 değerini 0,99884 verdi; 301 görüntü, doğru/fazla/kaçan 1296/2/1. Bu koşu O1 veya TIDL ölçümü değildir. Aşağıdaki tablo daha önceki yerel kayıtla aynı kutu F1 değerini taşır ve karar Micro F1 değildir.
+20 Aralık 2026'da jüri komutu `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone` O1 kartında çalıştı: `o1-02`, Ubuntu 22.04.5, `t3-gem-o1-edgeai` 11.0, `t3-onnxruntime` 1.15.0, internetsiz `degerlendir.sh`, commit `b3a3b94`. Durum `basarili`. Kurulum 25,7 sn, çalıştırma 136,5 sn. Çıkarım ARM CPU üzerindedir; TIDL kullanılmadı. Kutu F1 karar Micro F1 değildir.
 
 | | Değer |
 |---|---|
 | Kutu F1 (IoU 0,50, güven 0,50, koşullu rulman dönüşü) | 0,99884 |
 | Doğru / fazla / kaçan kutu | 1296 / 2 / 1 |
 | Önceki tek geçiş | 0,99807 ve 1295 / 3 / 2 |
+| FPS (O1 ARM CPU, jüri koşusu) | 2,27 |
+| Gecikme ortalama / p95 (ms, O1 ARM CPU) | 440,1 / 759,9 |
+| Süreç tepe belleği (O1, MiB) | 117,9 |
 | FPS (yerel CPU, kayıtlı koşu) | 57,0 |
 | Gecikme ortalama / p95 (ms, yerel CPU) | 17,5 / 30,2 |
 | Süreç tepe belleği (yerel, MiB) | 136 |

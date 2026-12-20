@@ -64,12 +64,12 @@ Planlanan ayrım: YOLO çıkarımı TIDL üzerinde, geometri, karar, MCRA ve do�
 
 | Kart maddesi | Durum |
 | --- | --- |
-| O1 oturumu | yok |
+| O1 oturumu | 20 Aralık 2026, `o1-02`, `t3-gem-o1-edgeai` 11.0 |
 | Kamera | bağlanmadı |
 | TIDL derlemesi | yapılmadı |
 | TIDL katman yerleşimi | ölçülmedi |
-| Kart FPS, P95, RAM | ölçülmedi |
-| Kartta `degerlendir.sh` ve `sonuc.json` | yok |
+| Kart FPS, P95, RAM (V19, ARM CPU) | 2,27 FPS, 759,9 ms, 117,9 MiB |
+| Kartta `degerlendir.sh` ve `sonuc.json` | `olcum/calistir.py` ile `basarili`, kutu F1 0,99884 |
 | Yerel CPU süresi | O1 süresi değildir |
 
 Yerel V19 kaydı, ayrı bir Ubuntu 22.04 kopyasında kutu F1 0,99884 verdi. Bu koşu O1 veya TIDL ölçümü değildir. V20 pul demonstrasyonunun 4,40 FPS ve 319,99 ms P95 değeri bu bilgisayarın CPU kaydıdır. V22 hedefin 90,9 saniyelik eğitim süresi çıkarım gecikmesi değildir.

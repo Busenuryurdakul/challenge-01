@@ -13,6 +13,9 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK / "src"))
 sys.path.insert(0, str(KOK / "training" / "v19"))
 
+from unittest import mock
+
+import degerlendir
 from degerlendir import esle, kutu_iou, olc
 
 
@@ -68,9 +71,24 @@ def test_degerlendirme_bir_ornek():
     assert (KOK / "degerlendir.sh").read_text(encoding="utf-8").find("v19_best.onnx") > 0
 
 
+def test_o1_izi():
+    with mock.patch("platform.system", return_value="Linux"), \
+            mock.patch("platform.machine", return_value="aarch64"), \
+            mock.patch.object(degerlendir.Path, "is_file", return_value=True):
+        assert degerlendir.o1_uzerinde()
+    with mock.patch("platform.system", return_value="Linux"), \
+            mock.patch("platform.machine", return_value="x86_64"):
+        assert not degerlendir.o1_uzerinde()
+    with mock.patch("platform.system", return_value="Linux"), \
+            mock.patch("platform.machine", return_value="aarch64"), \
+            mock.patch.object(degerlendir.Path, "is_file", return_value=False):
+        assert not degerlendir.o1_uzerinde()
+
+
 if __name__ == "__main__":
     test_model_ozetleri()
     test_windows_etiket_yolu()
     test_kutu_esleme()
     test_degerlendirme_bir_ornek()
+    test_o1_izi()
     print("v19 testleri gecti")
