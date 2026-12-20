@@ -30,7 +30,7 @@ Bu belge mevcut kodun ne yaptığını ayırır. Yeni karar kuralı yazılmaz. K
 
 ### Karar motoru
 
-`KararBaglanti.karar` `karar_motoru_yok` üretir. Predict, Detect, DAMA ve ADG bu depoda yoktur. E01–E04 kümesi bu bağlantıdan üretilmez. Görünürlük `OCCLUDED` veya `UNKNOWN` ise karar durumu yalnız `UNKNOWN` olabilir. Bu kural sözleşme belgesindedir. Uygulama karar modülünü bekler.
+`KararBaglanti.karar`, reçete verildiğinde mevcut `karar_uret` yolunu çağırır. Ayrı bir `decision_engine.py` yoktur. Reçetesiz çağrı `karar_motoru_yok` üretir. `hazir()` reçete ve bu yol varsa doğrudur; doğrulanmış üretim veya resmî Micro F1 değildir. Tek görünür kare montaj durumu yazmaz. Aynı parçanın iki tutarlı görünür kaydı `FULL` veya `MISSING` olur. Çelişki `UNKNOWN` kalır. `OCCLUDED` ve `UNKNOWN` görünürlük `UNKNOWN` durumdadır. E01, sıradaki `washer_1` veya `circlip_1` için iki tutarlı görünür yokluk ister. Üretim reçetesinde sıra doğrulanmadan E01 ve E03 yazılmaz. Temsilî test reçetesinde `REPRESENTATIVE` sıra ve bağımlılık yalnız test grafiğidir. E02 ölçülmüş `gap_mm` karşılaştırmasıdır. E03, bağımlı parça görünür ve öncül görünür yokken yazılır. E04 doğrulanmış kapatma koşulunda `CLOSE` olayıdır. Aynı `frame_id` ikinci kanıt sayılmaz. Montaj durumu son iki farklı karenin tutarlı kaydından okunur. Geçmiş silinmez.
 
 ### E02 ölçüsü
 
@@ -38,7 +38,7 @@ Bu belge mevcut kodun ne yaptığını ayırır. Yeni karar kuralı yazılmaz. K
 
 ### TIDL ve kamera
 
-YOLO çıkarımının TIDL üzerinde, geometri ve karar döngüsünün ARM CPU üzerinde kalması planlandı. Ayrım ölçülmedi. Kamera kapısı akış açmaz. Belirli bir GStreamer boru hattı bu depoda yoktur.
+YOLO çıkarımının TIDL üzerinde, geometri ve karar döngüsünün ARM CPU üzerinde kalması planlandı. Ayrım ölçülmedi. Eğitim donanımı bu ayrımın ölçümü değildir. Kamera kapısı akış açmaz. Belirli bir GStreamer boru hattı bu depoda yoktur.
 
 ### Jüri betiği
 

@@ -1,5 +1,9 @@
 # Yarışma uygunluk denetimi
 
+19 Aralık 2026 akşam notu: `gelistirme/karar-testi` içindeki 3 oturum ve 13 kare insan tarafından etiketlendi. Bu kayıtlar sentetiktir, `physical_data_collected` false değerindedir ve geliştirme ölçümünde kullanıldı. Resmî bağımsız test değildir. E01, E02, E03 ve E04 için beklenen pozitif örnek sayısı 0 olduğu için recall tanımsızdır. V21 ve eski V22 bu oturumlarda aynı iki yanlış kodu üretti: `session_k03_eksik_pul` T02 üzerinde E01 ve E03. Micro F1 bu yüzden 0 çıktı; pozitif örnek yokken %100 yazılmaz. `session_k03_eksik_pul` T01 ve T02 için insan pul etiketi sahne görünürlük kaydıyla çelişir. Etiket değiştirilmedi; kareler `gelistirme/karar-inceleme` kuyruğunda yeniden incelemeye açıldı. Yeni sentetik senaryoların `expected.json` dosyası insan incelemesi bitmeden yazılmaz. Kartta `sonuc.json`, fiziksel oturum, O1 FPS/P95/RAM ve demo videosu hâlâ eksiktir. Resmî kapı `kare_daire_seti` ile kapalıdır.
+
+19 Aralık 2026 ek notu: eğitim kişisel bilgisayar, GPU veya bulutta yapılabilir. Kart çıkarımı ve TIDL bu eğitim kaydından ayrıdır. Güncel kayıt `docs/EGITIM_VE_KART.md` içindedir. Aşağıdaki tablo eski `feature/full-integration` izlenen ağacının denetimidir.
+
 Bu not `feature/full-integration` üzerindeki izlenen takım ağacını referans repo ile karşılaştırır. Şartname ile referans repo çelişirse şartname geçerlidir. Şartname PDF bu oturumda yeniden açılmadı. Eski kare/daire denemesi kanıt değildir. `olcum/kontrol.py` bu çalışma kopyasında değiştirilmiş olduğu için çalıştırılmadı.
 
 Kaynaklar: repo kökü `README.md`, `sablon/README.md`, `sablon/LICENSE`, `olcum/README.md`, `olcum/calistir.py`.

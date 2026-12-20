@@ -1,12 +1,13 @@
 # Operatör arayüzü
 
-Ekran `ui/` altındadır. Statik HTML, CSS ve JavaScript'tir. Algoritma çalıştırmaz ve dört mesajın şemasını değiştirmez. Yerleşim, Stitch projesindeki Montaj Zekası panosunun menü ve kart düzenini izler. O panodaki yüzde, FPS, kullanıcı ve üretim adetleri bu ekrana yazılmaz.
+Ekran `ui/` altındadır. Statik HTML, CSS ve JavaScript'tir. Algoritma çalıştırmaz ve dört mesajın şemasını değiştirmez. Yerleşim tek sayfadır. Üst çubuk sabit kalır. Beş parçanın kart rengi montaj durumundan gelir: tam yeşil, kısmi amber, yok kırmızı. Altta kamera ve 1–4 sıra ile Predict, Detect, Recover, Verify durur. Ayrı menü sekmeleri ve parça şeması yoktur. Stitch taslağındaki yüzde, FPS, kullanıcı ve üretim adetleri bu ekrana yazılmaz.
 
 Kayıtlar üç yoldan gelir:
 
 - Canlı izleme, ana uygulamanın `oturum/karar_noktasi/` altındaki JSON kayıtlarını `src/ui_server.py` üzerinden okur. Sunucu yalnız `127.0.0.1` adresindedir.
 - Temsilî düğme, `examples/` altındaki dört örneği ve `configs/assembly_recipe.json` reçetesini okur. Bu düğme canlı izlemeyi durdurur.
 - Dosya seçiciler, operatörün seçtiği Observation, Decision, Recovery, Verification ve reçete dosyasını okur. Elle yükleme canlı izlemeyi durdurur.
+- Görsel dosyası, proje klasörü veya seçilen klasör `src/vision/oynatici.py` ile YOLO V19 üzerinden işlenir. Rozet gerçek görüntü dosyası, temsilî senaryo ve fiziksel kamerayı ayırır. Mevcut klasörlerdeki kareler bağımsızdır; ilişkisiz görüntüler tek montaj oturumu sayılmaz ve geri sarma o karenin belleğini yeniden kurar. Durdurma, yolda kalan kare isteğinin indeksi ilerletmesini engeller. Görüntü dosyası açıkken yeniden kontrol aynı kareyi yeni kanıt diye çoğaltmaz. Kare süresi okuma, model yükleme, ön işleme, YOLO, son işleme ve karar aşamalarını ayrı gösterir. Model yükleme yalnız ilk karede büyür. Bu süre bu bilgisayarın ölçümüdür; O1 ölçümü değildir.
 
 Boş alan boş kalır. Ölçü, kutu, risk, hata, plan veya doğrulama uydurulmaz. Kayıtlardaki oturum veya karar noktası farklıysa ekran bunu gösterir ve birleştirmez.
 

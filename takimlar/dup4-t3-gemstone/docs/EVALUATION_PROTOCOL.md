@@ -30,6 +30,8 @@ Precision, recall, kod bazlı F1, geçerli plan oranı, işlem tasarrufu, Verify
 
 FPS, P95 ve RAM O1 üzerinde ölçülür ve kabul raporuna yazılır. Sabit sayısal eşik zorunlu kabul kapısı değildir.
 
+Fiziksel kayıt kameradan gelir. Sentetik kayıt temsilî veya Blender oturumudur ve resmî skora girmez. O1 kaydı kartta, kurulum bittikten sonra internetsiz alınır. Bu üç sayının aynı tabloda birleşmesi bir ölçüm değildir. Yerel CPU süresi O1 süresi diye yazılmaz.
+
 ## Test seti
 
 `test-seti/` altında sıralı oturum: `frames/`, `expected.json`, `manifest.json`. `degerlendir.sh` çevrimdışı `sonuc.json` üretir. Alanlar `metrik_adi`, `metrik_degeri` ve `ek_metrikler`.

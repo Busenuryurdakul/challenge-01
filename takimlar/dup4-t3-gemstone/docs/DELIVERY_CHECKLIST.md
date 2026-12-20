@@ -1,5 +1,7 @@
 # Teslim paketi
 
+19 Aralık 2026 güncellemesi: insan doğrulaması biten 13 kare geliştirme ölçümüdür. Sentetik oldukları, hata pozitifi içermedikleri ve daha önce geliştirmede kullanıldıkları için resmî bağımsız Micro F1 yerine geçmez. k03 T01 ve T02 etiket çelişkisi yeniden insan incelemesindedir. Fiziksel çekim listesi `docs/FIZIKSEL_CEKIM_SENARYOLARI.md` içindedir. Kalan teslim işi fiziksel sıralı oturum, kart `sonuc.json` değeri, O1 FPS/P95/RAM ve demo videosudur.
+
 Bu liste izlenen `feature/full-integration` ağacına bakar. Eski kare/daire denemesi teslim kanıtı değildir. Fiziksel kart sonucu yoktur.
 
 ## Zorunlu teslim dosyaları ve klasörleri

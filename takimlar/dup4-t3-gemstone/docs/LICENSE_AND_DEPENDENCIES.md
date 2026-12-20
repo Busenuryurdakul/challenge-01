@@ -13,27 +13,27 @@ Depoda Ultralytics, OpenCV, NumPy veya ONNX Runtime kaynak ağacı yoktur. `src/
 | Parça | Lisans adı | Bu depoda |
 | --- | --- | --- |
 | Python | PSF License Agreement | Jüri ve kart yorumlayıcısı. Metin bu depoya konmadı |
-| NumPy | BSD-3-Clause | `requirements-vision.txt` aralığı. Sabit sürüm yok |
-| OpenCV | Apache-2.0 | Aynı dosyada `opencv-python`. Tekerlek içi ek bileşenler taranmadı |
-| ONNX Runtime pip paketi | MIT | Aynı dosyada `onnxruntime`. Karttaki TI derlemesi bu paket değildir |
-| jsonschema | MIT | Yalnız yerel şema testi. Jüri dosyasına yazılmaz |
+| NumPy | BSD-3-Clause | `requirements.txt` içinde `numpy==2.2.6` |
+| OpenCV | Apache-2.0 | `requirements.txt` içinde `opencv-python-headless==4.10.0.84`. Tekerlek içi ek bileşenler taranmadı |
+| ONNX Runtime pip paketi | MIT | `requirements.txt` içinde `onnxruntime==1.19.2`, aarch64 üzerinde kurulmaz. Karttaki TI derlemesi bu paket değildir |
+| jsonschema | MIT | `requirements.txt` içinde `jsonschema==4.23.0`. Karar ve doğrulama şema denetimi bunu kullanır |
 | Ultralytics YOLO paketi ve yayınladığı başlangıç ağırlıkları | AGPL-3.0 | Depoda ne paket ne ağırlık vardır |
 
 PyTorch, Colab not defterinde adıyla geçer. Bu denetim sabit bir PyTorch sürümünün lisans dosyasını okumadı.
 
 ## Ağırlıklar
 
-Yazılım lisansı ile ağırlık lisansı ayrıdır. MIT `LICENSE`, bir ONNX veya `.pt` dosyasının lisansını değiştirmez. Ultralytics başlangıç ağırlığı kullanılırsa AGPL-3.0 koşulları o ağırlık ve ondan türeyen model için ayrıca durur. Bu depoda `pilot.onnx` ve `pilot.pt` yoktur. Dış arşivdeki sentetik pilot, bu klasörün MIT metnine girmez.
+Yazılım lisansı ile ağırlık lisansı ayrıdır. MIT `LICENSE`, bir ONNX veya `.pt` dosyasının lisansını değiştirmez. Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. V19, V20 CPU ve V21 ONNX dosyaları bu ağırlıktan türemiştir ve AGPL-3.0 kapsamında kalır. `pilot.onnx` bu notun konusu değildir.
 
 AGPL-3.0 güçlü copyleft lisansıdır. Takımın MIT metni onun yerine geçmez. Birlikte dağıtımın nasıl yapılacağı bu notta çözülmedi.
 
 ## Kurulum dosyaları
 
-`requirements.txt` yalnız açıklama satırı taşır. Jüri `pip install -r requirements.txt` çalıştırdığında kurulacak paket yoktur.
+`requirements.txt` sabit sürümlü çalışma zamanı paketlerini taşır. Jüri `pip install -r requirements.txt` çalıştırır. Eğitim paketleri `training/v19/requirements.txt` ve `requirements-egitim.txt` içindedir.
 
 `apt.txt` boştur. Kurulacak sistem paketi yazılmaz.
 
-`requirements-vision.txt` geliştirme makinesi içindir. Aralıklar şunlardır: `numpy>=1.24,<3`, `opencv-python>=4.8`, `onnxruntime>=1.16`, `jsonschema>=4.17`. Jüri dosyasına ve O1 kurulumuna bağlanmaz.
+`requirements-vision.txt` geliştirme aralıklarını ayrıca tutar. Jüri bu dosyayı kurmaz. O1 kurulumu da kurmaz.
 
 ## O1
 
@@ -50,4 +50,4 @@ Ağ isteyen işler şunlardır:
 - Ultralytics başlangıç ağırlığının ilk indirilmesi
 - Kartta bir kez `sudo apt install t3-gem-o1-edgeai git`
 
-`requirements.txt` paket satırı içermediği için jüri kurulumunda indirilecek takım paketi yoktur. Uygulama kodu çalışırken model indirmez. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde planlanır. Bu plan kartta uygulanmadı.
+Jüri kurulumu `requirements.txt` paketlerini takıma özel sanal ortama kurar. aarch64 üzerinde pip `onnxruntime` satırı atlanır. Uygulama kodu çalışırken model indirmez. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde planlanır. Bu plan kartta uygulanmadı.

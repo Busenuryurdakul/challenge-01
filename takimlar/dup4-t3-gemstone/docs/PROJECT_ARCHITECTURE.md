@@ -20,11 +20,11 @@ Puan, karar noktasındaki hata kodu kümesinin Micro F1 değeridir. MCRA başar�
 | Katman | Seçim | Bu depodaki durum |
 | --- | --- | --- |
 | Dil | Python 3.10 | Geliştirme komutları `py -3` ile çalışır |
-| Eğitim | PyTorch, Ultralytics, YOLO, Colab | Ortam not defteri var. Fiziksel eğitim yok |
-| Görüntü | OpenCV, NumPy | Uyarlama kodu var. Jüri `requirements.txt` boş |
+| Eğitim | PyTorch, Ultralytics, YOLO. Kişisel bilgisayar CPU ve bir GPU koşusu kayıtlı. Colab defterleri var | Eğitim kayıtları `docs/EGITIM_VE_KART.md` içindedir. Fiziksel montaj verisi yok |
+| Görüntü | OpenCV, NumPy | Uyarlama kodu var. Jüri `requirements.txt` sabit sürüm kurar |
 | Kart | ONNX, ONNX Runtime, TIDL, AM67A O1 | Kapılar var. Derleme ve kart oturumu yok |
 | Ekran | Statik HTML, CSS ve JavaScript | `127.0.0.1` üzerinden kayıt okur |
-| Sözleşme denetimi | jsonschema | Yalnız yerel test. Jüri kurulumuna yazılmaz |
+| Sözleşme denetimi | jsonschema | Karar ve doğrulama şeması. `requirements.txt` içinde |
 
 TensorFlow, Keras, TFLite, MobileNet, Next.js, FastAPI ve SQLite bu sürümde yoktur. Arama Dijkstra veya A* değildir.
 
@@ -47,23 +47,36 @@ O1 kaydı `src/edge/healthcheck.py` içindedir. `cikarim_yapildi` false ve `metr
 
 Değerlendirme `src/evaluation/` altındadır. A, B, C ve D aynı karar noktalarında puanlanır. Hazır `sonuc.json` gövdesi D deneyinin Micro F1 değeridir. Jüri hâlâ `degerlendir.sh` çağırır. Hazırlık betiği `degerlendir_v13.sh` dosyasıdır.
 
+## Ölçüm sınıfları
+
+Üç kayıt birbirinin yerine yazılmaz.
+
+| Sınıf | Ne sayılır | Bu depodaki durum |
+| --- | --- | --- |
+| Fiziksel | Kameradan alınan montaj ve doğrulanmış reçete | Kamera bağlı değil. Üretim reçetesi `UNVERIFIED`. `gercek_basari` yazılmaz |
+| Sentetik | Blender veya temsilî oturum | V20 CPU pul demonstrasyonu bu sınıftadır. Resmî skor değildir |
+| O1 | Kartta, internetsiz, jüri veya kart kaydı | Kart oturumu yoktur. Yerel FPS, P95 ve RAM bu sınıfa girmez |
+
+## Model ayrımı
+
+Jüri betiği `model/v19_best.onnx` kullanır. Pul demonstrasyonu `gelistirme/v20/v20_cpu/v20_best.onnx` dosyasına sabitlenir. `configs/gelistirme_model.json` içindeki `aktif: v21` seçimi bu demonstrasyonu değiştirmez. V21 aday paketi ayrıdır ve demo videosuna girmez.
+
 ## Tamamlanan modüller
 
 - Dört mesaj şeması, sınıf eşlemesi ve sözleşme testleri
+- Karar paketi `src/decision` altındadır. Pul demonstrasyonu onu temsilî reçeteyle kullanır. Üretim kapısı doğrulanmamış reçeteyle açılmaz. Çekirdek kapı model veya reçete yokken durur
 - Montaj reçetesi. Üretim kapısı doğrulanmamış reçeteyle açılmaz
 - Durum grafiği, MCRA, Recover ve Verify
-- Oturum veri denetimi
-- O1 ve kenar kapıları
+- V19 ONNX ve `degerlendir.sh` kutu değerlendirmesi
+- V20 CPU ve sabit ROI pul demonstrasyonu. Sentetiktir
+- Oturum veri denetimi, O1 ve kenar kapıları
 - A–D metrikleri ve değerlendirme çalıştırıcısı
 - Merkezi uygulama ve canlı operatör ekranı
-- Görüntü satırlarının Observation şemasına uyarlanması
-- O1 test kontrol listesi
 
 ## Bekleyen modüller
 
-- Karar motoru: Predict, Detect, DAMA ve ADG
-- Fiziksel eğitim verisi ve bağımsız sıralı test oturumları
-- Depoda V1.3 ONNX dosyası, TIDL derlemesi ve kart oturumu
-- Tek kamera bağlantısı ve doğrulanmış piksel–milimetre ölçeği
-- `degerlendir.sh` dosyasının V1.3 hattına bağlanması
-- Karar noktası Micro F1, FPS, P95 ve RAM ölçümü
+- Fiziksel kamera oturumu ve doğrulanmış piksel–milimetre ölçeği
+- Bağımsız sıralı test oturumu ve `expected.json`
+- TIDL derlemesi ve O1 kart oturumu
+- Karar noktası Micro F1 ölçümü
+- Kartta üretilmiş `sonuc.json`

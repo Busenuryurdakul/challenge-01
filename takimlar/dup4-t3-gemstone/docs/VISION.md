@@ -14,7 +14,7 @@ Pilot kutusu sol, üst, sağ, alttır. Şema sol, üst, genişlik, yükseklik is
 
 ## Bağımlılık ve lisans
 
-Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez. O1 üzerindeki TI ONNX Runtime yerine pip paketi kurulmaz. Geliştirme aralıkları `requirements-vision.txt` dosyasındadır. Kaynak `origin/feature/ai-vision` dalındaki aynı dosyadır. Aralıklar sabit sürüm diye yazılmadı.
+Jüri `requirements.txt` dosyasını kurar. `apt.txt` kurulacak satır içermez. O1 üzerindeki TI ONNX Runtime yerine pip paketi kurulmaz. Geliştirme aralıkları `requirements-vision.txt` dosyasındadır.
 
 | Paket | Lisans | Kullanım |
 | --- | --- | --- |
@@ -23,6 +23,6 @@ Jüri `requirements.txt` ve `apt.txt` kurulacak satır içermez. O1 üzerindeki 
 | onnxruntime | MIT | geliştirme makinesindeki ONNX oturumu |
 | jsonschema | MIT | yerel şema denetimi |
 
-Ultralytics YOLO ağırlıkları AGPL-3.0 kapsamındadır. Bu depoda ONNX dosyası yoktur. Model dosyası yoksa oturum açılmaz. Sentetik F1, FPS, P95 ve RAM pilot notudur. O1 ölçümü ve yarışma sonucu değildir.
+Ultralytics YOLO ağırlıkları AGPL-3.0 kapsamındadır. Ürün dosyası `model/v19_best.onnx` dosyasıdır. Model dosyası yoksa oturum açılmaz. Yerel FPS, P95 ve RAM O1 ölçümü ve yarışma sonucu değildir.
 
 `events.py` `expected.json` okumaz. Olay listesinde bu alan varsa satır reddedilir.

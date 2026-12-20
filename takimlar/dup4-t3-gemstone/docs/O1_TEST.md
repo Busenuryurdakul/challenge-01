@@ -1,8 +1,8 @@
 # O1 test hazırlığı
 
-Bu liste kartta yapılacak işi ayırır. Bu makinede kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir.
+Bu liste kartta yapılacak işi ayırır. Bu makinede kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir. Eğitim ortamı bu listenin dışındadır ve `docs/EGITIM_VE_KART.md` içindedir.
 
-Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` ve `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz.
+Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` sabit sürümlü çalışma zamanı paketlerini taşır. `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz; aarch64 üzerinde `onnxruntime` satırı atlanır.
 
 Bu makinede `sistemi_hazirla()` şu kaydı verdi: `o1_uzerinde` false, `tidl_dogrulandi` false, model `MODEL_YOK`, kamera `NOT_TESTED`, `cikarim_yapildi` false, `metrik` null. `cikarim_iste(None, False)` `model_yok` üretir.
 
@@ -17,7 +17,7 @@ Takım klasörünün izlenen ağacı kopyalanır. Ağırlık dosyası eklenmez. 
 | `edge/o1_probe.py` | Dosya izi. `tidl_dogrulandi` false kalır |
 | `docs/O1.md`, `docs/hardware_setup.md`, `docs/EDGE_INTEGRATION.md`, bu dosya | Kart adımları |
 | `tests/test_o1_probe.py`, `tests/test_edge.py` | Kapıların bu makinedeki denetimi |
-| `requirements.txt`, `apt.txt` | Boş kurulum. Jüri bu dosyaları kullanır |
+| `requirements.txt`, `apt.txt` | Jüri `requirements.txt` dosyasını kurar. `apt.txt` boştur |
 
 Pakete konmaz: `pilot.onnx`, `pilot.pt`, `mobile_roi.onnx`, sentetik eğitim arşivi, `requirements-vision.txt` kurulumu, eski kare/daire denemesi, ölçülmemiş FPS, P95 veya RAM. Resmî `olcum/`, dondurulmuş şemalar ve `degerlendir.sh` bu hazırlıkta değiştirilmez.
 
@@ -121,3 +121,34 @@ Her satır kartta evet olmadan boş kalır.
 - [ ] `free` ve `nproc` notu alındı; FPS ve P95 boş
 - [ ] Kalibrasyon `validated` değil; `gap_mm` null
 - [ ] `tidl_dogrulandi` false
+
+## V20 CPU pul adayı
+
+Bu bölüm jüri `degerlendir.sh` koşusunun yerine geçmez. Model `gelistirme/v20/v20_cpu/v20_best.onnx` dosyasıdır. V21 paketi bu komutlarda kullanılmaz. Kart oturumunda kullanılacak güncel paket `DUP4_O1_V20_OTURUM.zip` dosyasıdır. Önceki adaylar `DUP4_O1_V20_ROI_ADAY.zip` ve `DUP4_O1_V20_ROI_ADAY_V2.zip` korunur; üzerlerine yazılmaz. V1 ve V2 aynı V20 ONNX dosyasını taşır. Hash farkı model değişimi değildir. V2, FPS/P95/RAM ölçümü ile CLOSE/RECHECK sırasını ekledi. Oturum paketi bunların üzerine ekranda model, donanım, FPS, P95, RAM, CPU, montaj hatası, düzeltme planı ve Verify sonucunu gösterir.
+
+Kurulum internet açıkken, ölçüm internet kapalıyken yapılır. Pip ONNX Runtime kurulmaz. Önce `source /opt/t3-edgeai-env` çalıştırılır.
+
+```bash
+unzip -d /tmp/dup4-o1-oturum DUP4_O1_V20_OTURUM.zip
+cd /tmp/dup4-o1-oturum/dup4-o1-oturum
+bash kontrol.sh
+bash kurulum.sh
+bash test.sh
+bash performans.sh
+bash baslat.sh
+bash sonuclari_paketle.sh
+```
+
+`kontrol.sh` makine adını, Python sürümünü, model dosyasını ve `cv2`, `numpy`, `onnxruntime` varlığını yazar. `performans.sh` `cikti/pul-performans.json` üretir. Alanlar `fps`, `p95_ms`, `ram_bayt` ve `verify` olur. Dosyadaki `o1_basari` ve `kart_olcumu` ancak koşu gerçekten O1 üzerinde yapıldıysa true yazılır. Bu depodaki mevcut dosya bu bilgisayarın kaydıdır ve ikisi de false kalır.
+
+`baslat.sh` arayüzü kartta `http://127.0.0.1:8791/ui/demo.html` adresinde açar. Bu bilgisayardan tünel `8891` yerel portunu kullanır: `http://127.0.0.1:8891/ui/demo.html`. Ekran sentetik demonstrasyon der. Üç senaryo ayrı ayrı açılır. Sonuçlar `bash sonuclari_paketle.sh` ile `cikti/DUP4_OTURUM_SONUC.zip` ve `cikti/sonuclar.tgz` içine toplanır.
+
+Saklanacak kart notu:
+
+- `uname -m` çıktısı
+- `kontrol.sh` çıktısı
+- `cikti/pul-performans.json`
+- sağlayıcı listesi
+- `sonuclar.tgz`
+
+Bu notlar yerel V19 kutu F1 tablosuna ve sentetik başarı cümlesine eklenmez. `tidl_dogrulandi` bu koşuda kendiliğinden true olmaz.
