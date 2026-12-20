@@ -7,7 +7,7 @@ Bu liste kullanılan veya belgede adı geçen üçüncü taraf parçaları topla
 - Kaynak: Ultralytics YOLO11, `yolo11n.pt`
 - Belgeler: `https://docs.ultralytics.com/models/yolo11/`, `https://www.ultralytics.com/license`, `https://huggingface.co/Ultralytics/YOLO11`
 - Lisans: AGPL-3.0. Metin `licenses/AGPL-3.0.txt` içindedir.
-- Türev: `v19_best.onnx`. Jüri değerlendirmesi için `model/v19_best.onnx` ve eğitim ağırlığı `model/v19_best.pt` depodadır; ikisi de AGPL-3.0 kapsamındadır. `training/` ve `gelistirme/` altındaki `.pt` ağırlıkları depoya konmaz.
+- Türevler: V19, V20 CPU ve V21. Depoda `model/v19_best.onnx` (jüri), `model/v19_best.pt` (V19 eğitim ağırlığı), `gelistirme/v20/v20_cpu/v20_best.onnx` (pul demonstrasyonu) ve `gelistirme/v21/kosu/v21_best.onnx` (operatör ekranı) vardır; hepsi AGPL-3.0 kapsamındadır. `training/` ve `gelistirme/` altındaki `.pt` ağırlıkları depoya konmaz.
 - Atıf, YOLO11 belgesindeki biçimledir:
 
 ```

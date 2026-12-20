@@ -14,7 +14,7 @@ Aynı kayıt şunları eksik bırakır:
 - `TIDLCompilationProvider` yok
 - `libtivision_apps.so` kırık bağ
 
-Bu yüzden `o1_olcumu` false ve `tidl_aktif` false kalır. CPU çıkarımı kart üzerinde koşmuş olsa da resmi O1 ölçümü değildir.
+Bu yüzden 18 Aralık `o1-01` kaydında `o1_olcumu` false ve `tidl_aktif` false kalır. Bu CPU çıkarımı kart üzerinde koşmuş olsa da referans ortam eksik olduğu için resmi O1 ölçümü değildir. Referans ortamdaki jüri koşusu aşağıdaki 20 Aralık başlığındadır.
 
 ## 301 görüntü, CPU
 

@@ -31,4 +31,4 @@ Her senaryo için:
 
 ## Ayrım
 
-Sentetik oturum, tek görüntü YOLO ölçümü ve O1 kart ölçümü bu kayıtlara karışmaz. Kartta bu sürüm henüz çalıştırılmamıştır.
+Sentetik oturum, tek görüntü YOLO ölçümü ve O1 kart ölçümü bu kayıtlara karışmaz. Bu fiziksel oturum hattı kartta henüz çalıştırılmamıştır. O1 üzerinde yalnız V19 jüri kutu değerlendirmesi çalıştı (`docs/O1_CPU_KAYITLARI.md`).

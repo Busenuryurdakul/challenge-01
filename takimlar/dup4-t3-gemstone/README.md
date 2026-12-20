@@ -4,7 +4,7 @@ AssemblyVision, DUP4 T3 GEMSTONE takımının projesidir. Redüktör alt montaj�
 
 ## Problem ve kullanım senaryosu
 
-Manuel montajda eksik, yanlış veya kısmi yerleşen parça sonraki katmanın altında kalır. Son kontrolde ortaya çıkan hata gereksiz söküm ve yeniden işleme üretir. Sistem tek kamerayla operatöre hata kodu, gerekçe ve en az işlemli düzeltme adımı gösterir. Çıkarım T3 Gemstone O1 üzerinde kalacaktır. Sistem emniyet kontrolünün yerine geçmez.
+Manuel montajda eksik, yanlış veya kısmi yerleşen parça sonraki katmanın altında kalır. Son kontrolde ortaya çıkan hata gereksiz söküm ve yeniden işleme üretir. Sistem tek kamerayla operatöre hata kodu, gerekçe ve en az işlemli düzeltme adımı gösterir. Çıkarım T3 Gemstone O1 üzerinde, ağ bağlantısı olmadan yapılır. Sistem emniyet kontrolünün yerine geçmez.
 
 Karar döngüsü Predict, Detect, Recover ve Verify'dır. Ana metrik karar noktası bazlı Micro F1'dir. Bir oturumda birden fazla hata kodu bulunabildiği için oturumun tamamına tek etiket verilmez. Protokol `docs/EVALUATION_PROTOCOL.md` içindedir. Mimari `docs/PROJECT_ARCHITECTURE.md`, algoritma sınırları `docs/ALGORITHMS.md` dosyasındadır.
 
@@ -12,7 +12,7 @@ Karar döngüsü Predict, Detect, Recover ve Verify'dır. Ana metrik karar nokta
 
 Tek enerjisiz montaj düzeneği ve tek sabit kamera hedeflenir. Kamera USB UVC veya MIPI olacaktır. Kamera henüz bağlanmadığı için düzenek fotoğrafı `docs/` altında yoktur.
 
-Kart: T3 Gemstone O1, AM67A. Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Kart oturumu bu makinede yoktur. Ayrıntı `docs/O1.md` ve `docs/O1_TEST.md` içindedir.
+Kart: T3 Gemstone O1, AM67A. Referans ortam: T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve t3-gem-o1-edgeai 11.0. Jüri kutu değerlendirmesi 20 Aralık 2026'da `o1-02` kartında internetsiz çalıştırıldı; kayıt `docs/O1_CPU_KAYITLARI.md` ve `o1-sonuclar/2026-12-20-juri-tam/` içindedir. Kamera kartta henüz denenmedi. Ayrıntı `docs/O1.md` ve `docs/O1_TEST.md` içindedir.
 
 ## Kurulum ve çalıştırma
 
@@ -103,11 +103,11 @@ Teslim belgeleri `MODEL_KARSILASTIRMA.md`, `TEST_RAPORU.md`, `O1_TEST_RAPORU.md`
   - Üç dosya birbirinin yerine geçmez. V21 ürün modeli olması, jüri betiğinin V19 dosyasını kullanmasını değiştirmez. Şartname metriği takımın `degerlendir.sh` betiğine bırakır.
 - **Görev türü:** Parça kutusu tespiti. Jüri betiği kutu F1 yazar. Karar noktası hata kodu ayrı katmandadır.
 - **Başarım metriği ve gerekçesi:** Jüri `degerlendir.sh` kutu F1 kullanır; IoU 0,50 ve güven eşiği 0,50. Ürün hedefi karar noktası bazlı Micro F1 olarak durur. Aynı anda birden fazla hata kodu olabildiği için tek oturum etiketi kullanılmaz. MCRA başarısı ve Verify F1 dışındadır. Kutu F1, karar Micro F1 değildir.
-- **Eğitim verisi:** `training/v19/veri` altında 2.026 eğitim, 172 doğrulama görüntüsü vardır. Ayrıntı `training/v19/OKU.md` içindedir.
+- **Eğitim verisi:** V19 eğitim verisi 2.026 eğitim ve 172 doğrulama görüntüsüdür. Video paylaşım izinleri doğrulanmadığı için bu görüntüler depoya konmaz; yerelde `training/v19/veri` altında durur. Ayrıntı `training/v19/OKU.md` içindedir.
 - **Test verisi:** `test-seti/` V19 test bölümünün 301 görüntüsüdür. Karar noktası Micro F1 için sıralı oturum ve `expected.json` henüz yoktur.
 - **Eğitim süreci:** Şartname eğitimi kişisel bilgisayar, GPU veya bulutta serbest bırakır. Ortam, donanım, süre ve parametreler `docs/EGITIM_VE_KART.md` içindedir. V19 jüri modeli CPU üzerinde, V18 ağırlıklarından iki epoch ek eğitimdir. İlk 15 katman sabittir. Kayıtlı süre 190,573 saniyedir. V20 pul modeli kişisel bilgisayar CPU’sunda 30 epoch sürmüştür. V21 aktif modeli kişisel bilgisayar CPU’sunda 30 epoch sürmüştür: batch 16, imgsz 320, freeze 5, AdamW, lr0 0.0003, kayıtlı süre 6422,54 saniye. V21 Colab çıktısı ayrı bir ağırlıktır ve ürün modeli değildir. V22 hedef adayı RTX 5070 Ti Laptop GPU üzerinde eğitilmiştir; ürün modeli değildir. Betikler `training/v19` içindedir. Kartta eğitim zorunlu değildir. Eğitim bağımlılıkları `training/v19/requirements.txt` ve `requirements-egitim.txt` içindedir.
 - **Hızlandırıcıya derleme:** Seçilen yol TIDL'dir. Derleme yapılmadı. Eğitim GPU’su bu derlemenin yerine geçmez.
-- **Hızlandırıcıda / CPU'da çalışan kısım:** YOLO çıkarımı TIDL üzerinde, geometri, DAMA, ADG ve MCRA ARM CPU üzerinde çalışacak biçimde ayrıldı. Bu ayrım kartta ölçülmedi. Yerel ölçüm CPU üzerindedir. Kart çıkarımı ve hızlandırıcı performansı eğitim ortamından ayrı değerlendirilir.
+- **Hızlandırıcıda / CPU'da çalışan kısım:** Bugün hızlandırıcıda çalışan katman yoktur. TIDL derlemesi yapılmadığı için O1 jüri koşusunda YOLO çıkarımı dahil tüm adımlar ARM CPU üzerinde ONNX Runtime ile çalışır. Hedef ayrım, YOLO çıkarımının TIDL'e taşınması ve geometri, DAMA, ADG ve MCRA'nın ARM CPU'da kalmasıdır. Kart çıkarımı ve hızlandırıcı performansı eğitim ortamından ayrı değerlendirilir.
 - **Hazır model kullanıldıysa:** Ultralytics YOLO11n başlangıç ağırlığı kullanıldı. AGPL-3.0 koşulları geçerlidir.
 
 ## Sonuçlar
@@ -172,4 +172,4 @@ Takım iç belgeleri, veri sözleşmesi ve bu README, Cursor içindeki Grok ile 
 - **Üyeler:** gokayys (görsel bulma desteği), bpengineer ve tabareksaa (YOLO eğitimi, operatör ekranı ve araştırma desteği)
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
-- **Üçüncü taraf model, veri seti ve kütüphaneler:** Takım kodu MIT lisansındadır. Ultralytics YOLO11n başlangıç ağırlığı ve ondan türeyen ONNX dosyaları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkların lisansını değiştirmez. Birlikte dağıtım çözülmedi. Görüntü yığını OpenCV ve NumPy'dir. Aktarım yığını ONNX ve ONNX Runtime'dır. Üçüncü taraf veri seti kullanılmadı. Ayrıntı `docs/LICENSE_AND_DEPENDENCIES.md` içindedir.
+- **Üçüncü taraf model, veri seti ve kütüphaneler:** Takım kodu MIT lisansındadır. Ultralytics YOLO11n başlangıç ağırlığı ve ondan türeyen ONNX dosyaları AGPL-3.0 kapsamındadır. MIT metni bu ağırlıkların lisansını değiştirmez. Depodaki türev ağırlıklar `model/v19_best.onnx`, `model/v19_best.pt`, `gelistirme/v20/v20_cpu/v20_best.onnx` ve `gelistirme/v21/kosu/v21_best.onnx` dosyalarıdır; AGPL-3.0 metni `licenses/AGPL-3.0.txt`, eğitim betikleri `training/v19/` içindedir. Görüntü yığını OpenCV ve NumPy'dir. Aktarım yığını ONNX ve ONNX Runtime'dır. Üçüncü taraf hazır montaj veri seti kullanılmadı. Yardımcı Wikimedia fotoğraflarının atfı `THIRD_PARTY_NOTICES.md` içindedir. Ayrıntı `docs/LICENSE_AND_DEPENDENCIES.md` içindedir.

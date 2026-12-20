@@ -1,6 +1,6 @@
 # Kod kalitesi ve güvenlik denetimi
 
-Denetim `feature/full-integration` ucundaki izlenen `src/` ve `edge/` koduna bakar. Dört bulgu yol bağlama, hata türü ve temsilî kayıt işaretinde giderildi. Çalışma ağacındaki izlenmeyen dosyalar ve `olcum/kontrol.py` değişikliği ürün kodu olarak alınmadı.
+Denetim `feature/full-integration` ucundaki izlenen `src/` ve `edge/` koduna bakar. Dört bulgu yol bağlama, hata türü ve temsilî kayıt işaretinde giderildi. Çalışma ağacındaki izlenmeyen dosyalar ve `olcum/kontrol.py` değişikliği ürün kodu olarak alınmadı. 20 Aralık 2026'da Yüksek tablosundaki jüri yolu satırları `main` teslim ağacına göre güncellendi.
 
 ## Kritik
 
@@ -10,9 +10,9 @@ Kritik bulgu yoktur. İzlenen kod erişim anahtarı, kişisel e-posta veya `expe
 
 | Konu | Kanıt | Sonuç |
 | --- | --- | --- |
-| Eski denemenin jüri betiği sanılması | Çalışma ağacında izlenmeyen `degerlendir.sh` eski denemeyi çağırır. İzlenen jüri betiği yoktur | Bu dosya commit edilirse jüri V1.3 hattını değil eski denemeyi çalıştırır |
+| Eski denemenin jüri betiği sanılması | 20 Aralık itibarıyla izlenen `degerlendir.sh` V19 kutu F1 için `src/degerlendir.py` çağırır. Eski deneme ve V1.3 karar çalıştırıcısı (`degerlendir_v13.sh`) jüri girişi değildir | Jüri sonucu kutu F1'dir, karar noktası Micro F1 değildir |
 | Yerel sürenin kart sonucu sanılması | `src/vision/runtime.py` süre basarsa `yerel_ozet` kayda `o1_olcumu: false` ve `olcum_yeri: yerel` ekler | Sayılar durur. O1 sonucu değildir. Kenar kapısı oturum açmaz ve FPS yazmaz |
-| Resmî skorun erken okunması | `model/` ve bağımsız `test-seti/` izlenen ağaçta yoktur | `src/evaluation` bu halde `sonuc.json` bırakmaz. Eski veya sentetik sayı skor değildir |
+| Resmî skorun erken okunması | `model/v19_best.onnx` ve V19 kutu `test-seti/` izlenir. Karar noktası için bağımsız sıralı oturum yoktur | `src/evaluation` karar çalıştırıcısı bu halde `sonuc.json` bırakmaz. Jüri `sonuc.json` kutu F1'dir. Eski veya sentetik sayı skor değildir |
 
 ## Orta
 

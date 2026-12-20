@@ -1,12 +1,12 @@
 # Model karşılaştırması
 
-Bu belge üç ayrı metriği ayırır. YOLO kutu F1, segman F1 ve karar Micro F1 aynı sayı değildir. Hiçbiri O1 kart ölçümü değildir. Eğitim donanımı ve eğitim süresi bu karşılaştırmaya girmez. Ayrıntı `docs/EGITIM_VE_KART.md` içindedir.
+Bu belge üç ayrı metriği ayırır. YOLO kutu F1, segman F1 ve karar Micro F1 aynı sayı değildir. Aksi yazılmadıkça satırlar O1 kart ölçümü değildir. Eğitim donanımı ve eğitim süresi bu karşılaştırmaya girmez. Ayrıntı `docs/EGITIM_VE_KART.md` içindedir.
 
 ## Metrik ayrımı
 
 | Metrik | Ne ölçer | Bu teslimdeki durum |
 | --- | --- | --- |
-| YOLO kutu F1 | Kutu ile etiket örtüşmesi, IoU 0,50, güven 0,50 | V19 için kayıtlı yerel sonuç 0,99884. V21 için bu teslimde yeni kutu F1 ölçülmedi |
+| YOLO kutu F1 | Kutu ile etiket örtüşmesi, IoU 0,50, güven 0,50 | V19 için 0,99884. Aynı değer 20 Aralık O1 jüri koşusunda ARM CPU üzerinde ölçüldü (`docs/O1_CPU_KAYITLARI.md`). V21 için bu teslimde yeni kutu F1 ölçülmedi |
 | Segman F1 | Segmanın dolu görülmesi | Aşağıdaki sentetik tablolar |
 | Karar Micro F1 | Karar noktasında E01–E04 | Resmî ölçüm yok. `expected.json` taşıyan bağımsız oturum yok |
 

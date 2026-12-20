@@ -22,7 +22,7 @@ Bu plan senaryoları ayırır. Temsilî satırlar örnek reçete ve örnek mesaj
 - **İşlem:** Karar motoru E01 yazar. A ve B deneyleri E01'i kendi evreninde sayabilir.
 - **Beklenen davranış:** `error_codes` ile `findings` aynı kod kümesini taşır. MCRA eksik parça için `INSTALL` yolunu, bölge kapalıysa önce erişim yolunu arar.
 - **Başarı kriteri:** E01 varken boş küme yazılmaz. Görülmeyen parça E01 yapılmaz.
-- **Kanıt:** Temsilî Decision. Fiziksel görüntü ve jüri `sonuc.json` yoktur.
+- **Kanıt:** Temsilî Decision. Fiziksel görüntü yoktur. Jüri `sonuc.json` V19 kutu F1 yazar; bu senaryoyu ölçmez.
 
 ## E02 — Yanlış yerleşim ve tolerans ihlali
 
@@ -142,7 +142,7 @@ Bu plan senaryoları ayırır. Temsilî satırlar örnek reçete ve örnek mesaj
 - **İşlem:** Micro F1 gövdesi `2TP / (2TP + FP + FN)` şeklindedir. Resmî `sonuc.json` gövdesi D deneyinin değeridir.
 - **Beklenen davranış:** Payda sıfırsa gövde yazılmaz. MCRA ve Verify `rapor.json` içinde kalır. Bağımsız set, model veya karar motoru yoksa çalıştırıcı `sonuc.json` bırakmaz.
 - **Başarı kriteri:** A–D paydaları karıştırılmaz. Eski kare/daire seti V1.3 skoru değildir.
-- **Kanıt:** `tests/test_metrics.py` ve `tests/test_evaluation.py`. Jüri `sonuc.json` yoktur.
+- **Kanıt:** `tests/test_metrics.py` ve `tests/test_evaluation.py`. Karar noktası Micro F1 için `sonuc.json` yoktur. Jüri `sonuc.json` V19 kutu F1'dir ve bu deneyin yerine geçmez.
 
 ## Operatör ekranının güncellenmesi
 

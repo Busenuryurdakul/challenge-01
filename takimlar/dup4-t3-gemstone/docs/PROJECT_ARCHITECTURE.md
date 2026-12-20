@@ -22,7 +22,7 @@ Puan, karar noktasındaki hata kodu kümesinin Micro F1 değeridir. MCRA başar�
 | Dil | Python 3.10 | Geliştirme komutları `py -3` ile çalışır |
 | Eğitim | PyTorch, Ultralytics, YOLO. Kişisel bilgisayar CPU ve bir GPU koşusu kayıtlı. Colab defterleri var | Eğitim kayıtları `docs/EGITIM_VE_KART.md` içindedir. Fiziksel montaj verisi yok |
 | Görüntü | OpenCV, NumPy | Uyarlama kodu var. Jüri `requirements.txt` sabit sürüm kurar |
-| Kart | ONNX, ONNX Runtime, TIDL, AM67A O1 | Kapılar var. Derleme ve kart oturumu yok |
+| Kart | ONNX, ONNX Runtime, TIDL, AM67A O1 | Jüri kutu değerlendirmesi O1 ARM CPU üzerinde çalıştı. TIDL derlemesi yok |
 | Ekran | Statik HTML, CSS ve JavaScript | `127.0.0.1` üzerinden kayıt okur |
 | Sözleşme denetimi | jsonschema | Karar ve doğrulama şeması. `requirements.txt` içinde |
 
@@ -55,7 +55,7 @@ Değerlendirme `src/evaluation/` altındadır. A, B, C ve D aynı karar noktalar
 | --- | --- | --- |
 | Fiziksel | Kameradan alınan montaj ve doğrulanmış reçete | Kamera bağlı değil. Üretim reçetesi `UNVERIFIED`. `gercek_basari` yazılmaz |
 | Sentetik | Blender veya temsilî oturum | V20 CPU pul demonstrasyonu bu sınıftadır. Resmî skor değildir |
-| O1 | Kartta, internetsiz, jüri veya kart kaydı | Kart oturumu yoktur. Yerel FPS, P95 ve RAM bu sınıfa girmez |
+| O1 | Kartta, internetsiz, jüri veya kart kaydı | 20 Aralık jüri koşusu: V19 kutu F1, ARM CPU, `docs/O1_CPU_KAYITLARI.md`. Yerel FPS, P95 ve RAM bu sınıfa girmez |
 
 ## Model ayrımı
 

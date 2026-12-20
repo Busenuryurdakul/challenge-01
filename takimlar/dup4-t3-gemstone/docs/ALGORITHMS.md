@@ -24,7 +24,7 @@ Bu belge mevcut kodun ne yaptığını ayırır. Yeni karar kuralı yazılmaz. K
 
 `src/vision/adapter.py` tespit üretmez. Pilot satırını dondurulmuş Observation kaydına çevirir. Sınıf sırası 0 mil, 1 rulman, 2 pul, 3 segman, 4 kapaktır. Giriş hedefi 320×320 olarak durur. Pilot kutusu sol, üst, sağ, alttan sol, üst, genişlik, yüksekliğe döner. Aynı parçaya iki tespit düşerse veya kutu geçersizse görünürlük `UNKNOWN` olur ve kutu yazılmaz. Görülmeyen parça eksik sayılmaz. Kalibrasyon `validated` değilse `gap_mm` null kalır.
 
-`src/vision/runtime.py` pilot oturum kodunu taşır. Bu depoda ONNX dosyası olmadığı için kart başarısı değildir. Kenar kapısı `src/edge/inference.py` model yokken oturum açmaz.
+`src/vision/runtime.py` ONNX Runtime oturum kodunu taşır. Jüri betiği `src/degerlendir.py` bu kodu `cpu` kipinde `model/v19_best.onnx` ile açar; 20 Aralık O1 jüri koşusu bu yolla ARM CPU üzerinde çalıştı. TIDL kipi kartta doğrulanmadı. Kenar kapısı `src/edge/inference.py` model yokken oturum açmaz.
 
 ## Bekleyen
 

@@ -1,6 +1,6 @@
 # O1 test hazırlığı
 
-Bu liste kartta yapılacak işi ayırır. Bu makinede kart oturumu yoktur. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir. Eğitim ortamı bu listenin dışındadır ve `docs/EGITIM_VE_KART.md` içindedir.
+Bu liste kartta yapılacak işi ayırır. Bu makine geliştirme bilgisayarıdır, kart değildir. 20 Aralık jüri koşusunun O1 kaydı `docs/O1_CPU_KAYITLARI.md` içindedir. Aşağıdaki komutlar kayıt üretir; geçmeleri donanım, kamera, ONNX veya TIDL başarısı değildir. Eğitim ortamı bu listenin dışındadır ve `docs/EGITIM_VE_KART.md` içindedir.
 
 Referans ortam T3 Gemstone OS Minimal v2026.1 (Ubuntu 22.04) ve `t3-gem-o1-edgeai` 11.0'dır. Kart AM67A tabanlıdır. Çıkarım, kurulum bittikten sonra internetsiz ve yalnız O1 üzerinde yapılır. `requirements.txt` sabit sürümlü çalışma zamanı paketlerini taşır. `apt.txt` kurulacak satır içermez. Karttaki TI ONNX Runtime üzerine pip paketi kurulmaz; aarch64 üzerinde `onnxruntime` satırı atlanır.
 
@@ -8,7 +8,7 @@ Bu makinede `sistemi_hazirla()` şu kaydı verdi: `o1_uzerinde` false, `tidl_dog
 
 ## Karta giden paket
 
-Takım klasörünün izlenen ağacı kopyalanır. Ağırlık dosyası eklenmez. `configs/edge_config.json` içinde `model.path` null kalır.
+Takım klasörünün izlenen ağacı kopyalanır. Jüri ağırlığı `model/v19_best.onnx` bu ağaçtadır; ayrıca ağırlık eklenmez. `configs/edge_config.json` içinde `model.path` null kalır.
 
 | Dahil | Görevi |
 | --- | --- |
