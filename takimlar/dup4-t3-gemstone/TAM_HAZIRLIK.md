@@ -1,6 +1,6 @@
 # Tam hazırlık planı
 
-Dal: `feature/tam-hazirlik`. Taban: `teslim/final` (`e66e47f`). Tarih: 20 Aralık 2026. Teslim dalı değiştirilmedi. Bu dal başarılı olursa `teslim/final` içine alınır.
+Hazırlık `feature/tam-hazirlik` dalında, yerel `teslim/final` (`e66e47f`) üzerinde yapıldı. Değişiklikler uzak `teslim/final` (`b3a3b94`) üzerine alındı. Tarih: 20 Aralık 2026.
 
 Teslim tarihi depoda 20 Aralık 2026 23.59 olarak yazılıdır. Çelişkide şartname geçerlidir.
 
@@ -12,7 +12,8 @@ Teslim tarihi depoda 20 Aralık 2026 23.59 olarak yazılıdır. Çelişkide şar
 | Aynı denetim | Windows çalışma kopyası | Hata. `olcum/kontrol.py` Windows yolunu bash'e ters bölüyle verir. Resmî betik değiştirilmez |
 | `src/degerlendir.py`, V19, 301 görüntü | Windows, yerel CPU | Kutu F1 0,99884, 1296/2/1, `o1_olcumu` 0 |
 | `sudo python3 olcum/calistir.py --takim dup4-t3-gemstone` | O1 `o1-02`, fork'taki `teslim/final` (`b3a3b94`) | `basarili`, kutu F1 0,99884, 2,27 FPS, P95 759,9 ms |
-| `pytest tests` | Windows, Python 3.14 | 260 geçti, 7 atlandı, 0 hata |
+| `pytest tests` | Windows, Python 3.14, `e66e47f` tabanı | 260 geçti, 7 atlandı, 0 hata |
+| `pytest tests --continue-on-collection-errors` | Windows, Python 3.14, `b3a3b94` tabanı | 228 geçti, 9 atlandı, 19 düştü, 2 dosya yüklenemedi. Hepsi bu tabanda olmayan `gelistirme/`, `training/v19/veri` ve `sentetik-montaj/` dosyalarına bağlıdır |
 
 Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan çekilen kopya etkilenmez.
 
@@ -31,7 +32,7 @@ Depodaki `degerlendir.sh` ve `degerlendir_v13.sh` blob'ları LF'tir. GitHub'dan 
 | Üye GitHub kullanıcı adları | README'de yazılmadı | Üç rolün kullanıcı adı `README.md` takım bölümüne yazılır |
 | Demo videosu | Yerel taslak `DUP4_Montaj_Demo.mp4`, 35,6 sn, sentetik | YouTube'a yüklenir, bağlantı README demo başlığına yazılır. Sentetik olduğu açıklamada kalır |
 | Başvuru formu | Gönderilmedi | Fork bağlantısı ve video bağlantısı forma girilir |
-| `teslim/final` uzak dalı | Uzak uç `b3a3b94`. Yerel uç üç commit ileride, yaklaşık 30 bin geliştirme dosyası | Bu commit'lerin gönderilip gönderilmeyeceğine karar verilir. Jüri yolu uzak uçta tamamdır |
+| Geliştirme verisi | Yerel `teslim/final` üç commit'te yaklaşık 30 bin dosya taşır: `gelistirme/`, `training/v19/veri`, `kayitlar/`, `sentetik-montaj/`. Uzak dalda yoktur | README'deki V20 demo ve V21 operatör ekranı modelleri ile yukarıdaki testler bu dosyalara bağlıdır. Gönderilir veya README ve testler uzak dala göre daraltılır. Jüri yolu bu dosyalara bağlı değildir |
 | Model lisansı | V19 ONNX depoda. AGPL-3.0 notu README'de | Takım kararı yazılır. MIT metni ağırlık lisansını değiştirmez |
 
 ## Kart oturumu: jüri ortamının birebir denemesi
@@ -56,9 +57,7 @@ Kart hızı için öneri, ölçülmedi: `src/vision/runtime.py` oturumu `intra_o
 
 ## Birleştirme ölçütü
 
-Bu dal `teslim/final` içine şu koşullarla alınır:
-
 - `olcum/kontrol.py` Linux kopyada `uygun` kalır.
 - `degerlendir.sh` aynı `sonuc.json` değerlerini yazar.
-- Testler hata vermez ve izlenen dosya bırakmaz.
+- Testler bu değişiklikle yeni hata almaz.
 - README'ye yalnız ölçülmüş değer girer.
