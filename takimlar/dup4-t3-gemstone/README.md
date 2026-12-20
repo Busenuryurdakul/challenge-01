@@ -155,9 +155,7 @@ Hızlandırıcılı ve yalnız CPU karşılaştırması kartta yapılmadı. PC'd
 
 ## Demo videosu
 
-Başvuru formuna konacak 30–90 saniyelik YouTube videosu çekilmedi. Bağlantı yoktur.
-
-Yerel taslak `DUP4_Montaj_Demo.mp4` dosyasıdır. Süre 35,6 saniye, çözünürlük 1370×804. Üç senaryo V20 CPU ONNX ile bu bilgisayarda kaydedildi. Sentetik demonstrasyondur. O1 üzerinde çalıştırılmış kayıt değildir. V21 sonucu değildir.
+[DUP4 T3 GEMSTONE – AssemblyVision O1 canlı çıkarım](https://youtu.be/owXIzwqO_Js)
 
 ## Bu yarışmadaki katkı
 
